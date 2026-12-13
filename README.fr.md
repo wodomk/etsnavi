@@ -23,6 +23,15 @@ L'appareil garde en mémoire une carte vectorielle de l'Europe d'ETS2 et reçoit
 - **Son propre agent au lieu d'ActiveSync/RAPI** : mises à jour par le câble même sur les appareils dont le fabricant a cassé ActiveSync.
 - **Six langues** : polonais, anglais, allemand, espagnol, français et russe, sur le PC comme sur l'appareil.
 
+## D'un vrai trajet
+
+Captures de l'appareil pendant une livraison vers Cracovie dans ETS2 (interface en polonais).
+
+| | |
+|---|---|
+| ![Autoroute : chargement et rémunération dans la barre du haut](docs/img/game/highway.png) | ![Échangeur près de Katowice : délai de livraison](docs/img/game/deadline.png) |
+| ![Station-service et parking devant, autonomie](docs/img/game/range.png) | ![Sortie à Cracovie avec indication de voie](docs/img/game/exit.png) |
+
 ## Fonctionnement
 
 ```

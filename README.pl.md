@@ -23,6 +23,15 @@ Nawigacja ma w pamięci wektorową mapę Europy z ETS2, a pozycję, prędkość 
 - **Własny agent zamiast ActiveSync/RAPI**: aktualizacje po kablu także na nawigacjach, w których producent zepsuł ActiveSync.
 - **Sześć języków**: polski, angielski, niemiecki, hiszpański, francuski i rosyjski, na PC i na nawigacji.
 
+## Z prawdziwej jazdy
+
+Zrzuty z nawigacji w trakcie zlecenia do Krakowa w ETS2.
+
+| | |
+|---|---|
+| ![Autostrada: ładunek i zarobek na górnym pasku](docs/img/game/highway.png) | ![Węzeł pod Katowicami: termin dostawy](docs/img/game/deadline.png) |
+| ![Stacja paliw i parking przed nami, zasięg](docs/img/game/range.png) | ![Zjazd w Krakowie z podpowiedzią pasa](docs/img/game/exit.png) |
+
 ## Jak to działa
 
 ```

@@ -23,6 +23,15 @@ Das Gerät hat eine Vektorkarte der ETS2-Europakarte im Speicher und bekommt Pos
 - **Eigener Agent statt ActiveSync/RAPI**: Updates per Kabel auch auf Geräten, bei denen der Hersteller ActiveSync kaputt gemacht hat.
 - **Sechs Sprachen**: Polnisch, Englisch, Deutsch, Spanisch, Französisch und Russisch, auf dem PC und auf dem Gerät.
 
+## Aus einer echten Fahrt
+
+Screenshots vom Navi während eines Auftrags nach Krakau in ETS2 (Oberfläche auf Polnisch).
+
+| | |
+|---|---|
+| ![Autobahn: Ladung und Lohn in der oberen Leiste](docs/img/game/highway.png) | ![Kreuz bei Katowice: Lieferfrist](docs/img/game/deadline.png) |
+| ![Tankstelle und Parkplatz voraus, Reichweite](docs/img/game/range.png) | ![Ausfahrt in Krakau mit Spurhinweis](docs/img/game/exit.png) |
+
 ## So funktioniert es
 
 ```

@@ -23,6 +23,15 @@ The device keeps a vector map of the ETS2 Europe map in its memory and gets the 
 - **Own agent instead of ActiveSync/RAPI**: updates over the cable even on devices whose maker broke ActiveSync.
 - **Six languages**: Polish, English, German, Spanish, French and Russian, on the PC and on the device.
 
+## From a real drive
+
+Screenshots taken on the device during a job to Kraków in ETS2 (interface in Polish).
+
+| | |
+|---|---|
+| ![Motorway: cargo and pay on the top bar](docs/img/game/highway.png) | ![Junction near Katowice: delivery deadline](docs/img/game/deadline.png) |
+| ![Fuel station and parking ahead, fuel range](docs/img/game/range.png) | ![Exit in Kraków with lane hint](docs/img/game/exit.png) |
+
 ## How it works
 
 ```

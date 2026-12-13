@@ -23,6 +23,15 @@ El dispositivo guarda en su memoria un mapa vectorial de la Europa de ETS2 y rec
 - **Agente propio en lugar de ActiveSync/RAPI**: actualiza por cable incluso en dispositivos cuyo fabricante estropeó ActiveSync.
 - **Seis idiomas**: polaco, inglés, alemán, español, francés y ruso, en el PC y en el dispositivo.
 
+## De un viaje real
+
+Capturas del navegador durante un encargo a Cracovia en ETS2 (interfaz en polaco).
+
+| | |
+|---|---|
+| ![Autopista: carga y pago en la barra superior](docs/img/game/highway.png) | ![Enlace cerca de Katowice: plazo de entrega](docs/img/game/deadline.png) |
+| ![Gasolinera y aparcamiento por delante, autonomía](docs/img/game/range.png) | ![Salida en Cracovia con indicación de carril](docs/img/game/exit.png) |
+
 ## Cómo funciona
 
 ```
