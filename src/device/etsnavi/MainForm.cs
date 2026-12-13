@@ -670,7 +670,7 @@ namespace EtsNavi
                 return;
             }
             DrawManeuver(g, t.NextType, 4, 0);
-            float d = t.NextType == "F" && t.NextDist <= 0 ? t.DistRemain : t.NextDist;
+            float d = t.NextType == "F" && t.NextDist <= 0 ? t.DistRemain : t.NextDist * t.Scale;     // jak w GPS-ie gry
             g.DrawString(FormatDist(d), fBig, bWhite, TopH + 16, 2);
             g.DrawString(t.NextText, fMid, bWhite, new RectangleF(TopH + 16, 31, W - TopH - 70, 20));
         }

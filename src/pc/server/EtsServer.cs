@@ -93,6 +93,7 @@ static class Program
         RouteData newRoute = null;
         bool routing = false;
         double lastRequest = -100, lastGameRoute = 0;
+        double scale = 19, scaleRem = -1, scaleNav = 0;
         IAnnouncer announcer = voice == "tomtom" ? (IAnnouncer)new TomTomAnnouncer() : new AutomapaAnnouncer();
         Action<System.Collections.Generic.List<string>> speak = words =>
         {
@@ -170,7 +171,7 @@ static class Program
             string dest = "";
             if (!string.IsNullOrEmpty(d.JobValues.CityDestination))
                 dest = d.JobValues.CityDestination +
-                       (string.IsNullOrEmpty(d.JobValues.CompanyDestination) ? "" : " - " + d.JobValues.CompanyDestination);
+                       (string.IsNullOrEmpty(d.JobValues.CompanyDestination) ? "" : ", " + d.JobValues.CompanyDestination);
 
             // ---- trasa ----
             double now = sw.Elapsed.TotalSeconds;
@@ -192,7 +193,7 @@ static class Program
             {
                 comp = mComp ?? ""; city = mCity; cityName = "";
                 string cn = catalog != null && catalog.CityNames.ContainsKey(mCity) ? catalog.CityNames[mCity] : mCity;
-                dest = cn + (comp.Length > 0 ? " - " + (catalog != null ? catalog.CompanyName(city, comp) : comp) : "");
+                dest = cn + (comp.Length > 0 ? ", " + (catalog != null ? catalog.CompanyName(city, comp) : comp) : "");
                 key = "manual." + comp + "." + city;
             }
 
@@ -223,6 +224,7 @@ static class Program
             if (got != null && key != null)
             {
                 tracker = new RouteTracker(got);
+                scaleRem = -1;
                 var lines = RouteLines(got);
                 srv.SetWelcome(lines);
                 foreach (string l in lines) srv.Broadcast(l);
@@ -242,6 +244,28 @@ static class Program
                     if (!d.Paused && tracker.OffDist < 2000) speak(announcer.OffRoute());   // nie przy teleporcie
                     requestRoute();
                 }
+                // skala odleglosci gry (mapa ~1:19, miasta mniej): o ile spadaja km w GPS-ie gry na metr przejechany w swiecie
+                if (navDist > 0)
+                {
+                    double rem = tracker.Remaining;
+                    if (scaleRem < 0)
+                    {
+                        scaleRem = rem; scaleNav = navDist;
+                        if (rem > 200) scale = Math.Max(1, Math.Min(40, navDist / rem));
+                    }
+                    else
+                    {
+                        double dw = scaleRem - rem, dg = scaleNav - navDist;
+                        if (dw >= 250)
+                        {
+                            double k = dg / dw;
+                            if (k >= 1 && k <= 40) scale = scale * 0.5 + k * 0.5;
+                            scaleRem = rem; scaleNav = navDist;
+                        }
+                        else if (dw < -100) scaleRem = -1;     // nowa trasa albo zawracanie: liczymy od nowa
+                    }
+                }
+                announcer.Scale = scale;
                 if (!d.Paused) speak(announcer.Next(tracker, kmh / 3.6));
                 // cel reczny osiagniety: kasujemy go
                 if (key.StartsWith("manual.") && tracker.Remaining < 40 && kmh < 10)
@@ -259,7 +283,7 @@ static class Program
                 // gdy gra nie ma trasy: przyblizenie z naszej trasy
                 if (navDist <= 0)
                 {
-                    navDist = (float)(tracker.Remaining * 19);
+                    navDist = (float)(tracker.Remaining * scale);
                     navTime = (float)(tracker.Eta * 19);
                 }
                 routeIdx = tracker.Segment;
@@ -282,7 +306,8 @@ static class Program
                 street,
                 routeIdx.ToString(ci),
                 d.CommonValues.GameTime.Value.ToString(ci),        // czas gry: minuty od poniedzialku dnia 0
-                lanes });                                          // pasy nastepnego manewru (Routing.cs: RouteStep.Lanes)
+                lanes,                                             // pasy nastepnego manewru (Routing.cs: RouteStep.Lanes)
+                scale.ToString("0.00", ci) });                     // skala odleglosci gry: odleglosc do manewru razy skala = km jak w GPS-ie gry                                          // pasy nastepnego manewru (Routing.cs: RouteStep.Lanes)
             srv.Broadcast(line);
 
             if (sw.ElapsedMilliseconds - lastLog > 10000)

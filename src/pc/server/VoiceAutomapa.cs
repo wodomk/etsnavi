@@ -1,4 +1,4 @@
-// Lektor dla glosow AutoMapy (nazwane nagrania, np. "za", "300", "50", "metrow", "w_prawo").
+﻿// Lektor dla glosow AutoMapy (nazwane nagrania, np. "za", "300", "50", "metrow", "w_prawo").
 // Nawigacja dostaje V|za.300.50.metrow.w_prawo i odtwarza pliki <nazwa>.wav z katalogu voice.
 using System;
 using System.Collections.Generic;
@@ -9,6 +9,7 @@ public interface IAnnouncer
     List<string> Next(RouteTracker t, double speedMs);   // komunikat o manewrze albo null
     List<string> OffRoute();                             // zjechanie z trasy
     List<string> Speeding(double kmh, int limit);        // ostrzezenie o predkosci albo null
+    double Scale { get; set; }                           // skala odleglosci gry: mowiona odleglosc = metry swiata razy skala
 }
 
 public class AutomapaAnnouncer : IAnnouncer
@@ -22,6 +23,7 @@ public class AutomapaAnnouncer : IAnnouncer
     static double Now { get { return Environment.TickCount / 1000.0; } }
 
     public void Reset() { done.Clear(); route = null; greeted = false; }
+    public double Scale { get; set; }
 
     public List<string> OffRoute()
     {
@@ -74,12 +76,12 @@ public class AutomapaAnnouncer : IAnnouncer
         }
         else if (d <= nearD)
         {
-            if (!quiet && d >= nearT * 0.75 && done.Add(id + "near")) { done.Add(id + "far"); seq = Distance(d - v * Lead); seq.AddRange(instr); }
+            if (!quiet && d >= nearT * 0.75 && done.Add(id + "near")) { done.Add(id + "far"); seq = Distance((d - v * Lead) * Math.Max(1, Scale)); seq.AddRange(instr); }
             else if (d < nearT * 0.75) { done.Add(id + "near"); done.Add(id + "far"); }
         }
         else if (d <= farD)
         {
-            if (!quiet && d >= farT * 0.85 && d > nearD + v * MinGap && done.Add(id + "far")) { seq = Distance(d - v * Lead); seq.AddRange(instr); }
+            if (!quiet && d >= farT * 0.85 && d > nearD + v * MinGap && done.Add(id + "far")) { seq = Distance((d - v * Lead) * Math.Max(1, Scale)); seq.AddRange(instr); }
             else if (d < farT * 0.85) done.Add(id + "far");
         }
         if (seq == null) return null;
@@ -96,11 +98,20 @@ public class AutomapaAnnouncer : IAnnouncer
 
     static double Clamp(double v, double lo, double hi) { return v < lo ? lo : v > hi ? hi : v; }
 
-    // "za" + liczba + jednostka; ponizej 100 m co 10 m, ponizej 1 km co 50 m, dalej "kilometr"
+    // "za" + liczba + jednostka; ponizej 100 m co 10 m, ponizej 1 km co 50 m, dalej pelne kilometry
     static List<string> Distance(double meters)
     {
         var s = new List<string> { "za" };
-        if (meters >= 950) { s.Add("kilometr"); return s; }
+        if (meters >= 950)
+        {
+            int km = (int)Math.Round(meters / 1000);
+            if (km <= 1) { s.Add("kilometr"); return s; }
+            km = Math.Min(km, 999);
+            s.AddRange(Number(km));
+            int k10 = km % 10, k100 = km % 100;
+            s.Add((k10 >= 2 && k10 <= 4 && (k100 < 12 || k100 > 14)) ? "kilometry" : "kilometrow");
+            return s;
+        }
         int n = meters < 100 ? Math.Max(10, (int)(meters / 10) * 10) : (int)(meters / 50) * 50;
         s.AddRange(Number(n));
         int r10 = n % 10, r100 = n % 100;

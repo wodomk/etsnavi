@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Globalization;
 
@@ -13,6 +13,7 @@ namespace EtsNavi
     public class Telemetry
     {
         public float Speed, Fuel, FuelCap, X, Y, Heading, DistRemain, Eta, NextDist;
+        public float Scale = 1;   // skala odleglosci gry (km w GPS-ie gry na metr swiata); NextDist jest w metrach swiata
         public int Limit, Gear, Rpm, RouteIdx;
         public string NextType = "", NextText = "", Street = "";
         public int Stamp;   // Environment.TickCount przy odbiorze
@@ -200,6 +201,7 @@ namespace EtsNavi
                     t.NextType = f[13]; t.NextText = f[14]; t.Street = f[15]; t.RouteIdx = I(f[16]);
                     t.GameMinutes = f.Length > 17 ? long.Parse(f[17]) : -1;
                     t.Lanes = f.Length > 18 ? ParseLanes(f[18]) : null;
+                    t.Scale = f.Length > 19 ? Math.Max(1f, F(f[19])) : 1f;
                     t.Stamp = Environment.TickCount;
                     lock (Sync) Tele = t;
                     break;

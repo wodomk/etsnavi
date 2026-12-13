@@ -17,6 +17,15 @@ public class TomTomAnnouncer : IAnnouncer
     bool greeted;
 
     public void Reset() { done.Clear(); route = null; greeted = false; }
+    public double Scale { get; set; }
+
+    // glosy TomTom maja nagrania odleglosci tylko do 800 m: dalsze (po przeliczeniu na skale gry) mowimy bez liczby
+    List<int> SayScaled(double meters, int instr, bool far)
+    {
+        double m = meters * Math.Max(1, Scale);
+        if (m > 850) return far ? null : new List<int> { instr };
+        return Say(m, instr);
+    }
 
     // IAnnouncer: nagrania TomToma to pliki "NN.wav"
     public List<string> Next(RouteTracker t, double speedMs)
@@ -68,12 +77,12 @@ public class TomTomAnnouncer : IAnnouncer
         else if (d <= nearD)
         {
             // spozniona zapowiedz (juz duzo blizej niz prog) przepada: nie mowimy nieaktualnej liczby
-            if (!quiet && d >= nearB * 0.75 && done.Add(id + "near")) { done.Add(id + "far"); seq = Say(d - v * Lead, instr); }
+            if (!quiet && d >= nearB * 0.75 && done.Add(id + "near")) { done.Add(id + "far"); seq = SayScaled(d - v * Lead, instr, false); }
             else if (d < nearB * 0.75) { done.Add(id + "near"); done.Add(id + "far"); }
         }
         else if (d <= farD)
         {
-            if (!quiet && d >= farB * 0.85 && d > nearD + v * MinGap && done.Add(id + "far")) seq = Say(d - v * Lead, instr);
+            if (!quiet && d >= farB * 0.85 && d > nearD + v * MinGap && done.Add(id + "far")) seq = SayScaled(d - v * Lead, instr, true);
             else if (d < farB * 0.85) done.Add(id + "far");
         }
         if (seq == null) return null;
