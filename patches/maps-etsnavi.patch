@@ -1,5 +1,5 @@
 ﻿diff --git a/packages/apis/navigation/domain/actor/generate-routes.ts b/packages/apis/navigation/domain/actor/generate-routes.ts
-index 78afac5..0f044b4 100644
+index 78afac5..f5327ff 100644
 --- a/packages/apis/navigation/domain/actor/generate-routes.ts
 +++ b/packages/apis/navigation/domain/actor/generate-routes.ts
 @@ -6,6 +6,7 @@ import {
@@ -10,7 +10,71 @@ index 78afac5..0f044b4 100644
  } from '@truckermudgeon/base/geom';
  import { Preconditions, UnreachableError } from '@truckermudgeon/base/precon';
  import type { MapDataKeys, MappedDataForKeys } from '@truckermudgeon/io';
-@@ -712,6 +713,32 @@ function getDirectionOnRoad(
+@@ -390,6 +391,7 @@ export function calculateFromNodeAndDirection(
+   fromNodeUid: bigint;
+   direction: Direction;
+   allowRetryInOppositeDirection: boolean;
++  ambiguousDirection: boolean;
+ } {
+   const { roadRTree, graphData, tsMapData } = graphAndMapData;
+   const truckPos: [number, number] = [truck.position.X, truck.position.Z];
+@@ -413,6 +415,9 @@ export function calculateFromNodeAndDirection(
+   };
+ 
+   let allowRetryInOppositeDirection = false;
++  // etsnavi: ciezarowka na placu firmy (albo poza droga) stoi zwykle w poprzek drogi: kierunek startu jest
++  // zgadywany, wiec generateRoutes liczy obie strony i bierze krotsza (inaczej trasa startowala w zla strone i zawracala)
++  let ambiguousDirection = false;
+   let fromNodeUid: bigint;
+   let direction: Direction;
+   if (
+@@ -428,6 +433,7 @@ export function calculateFromNodeAndDirection(
+           // fallback to nearest road.
+           // TODO should fallback to closest road OR prefab?
+           roadRTree.findClosest(truck.position.X, truck.position.Z).road;
++    ambiguousDirection = location?.type !== ItemType.Road;
+     direction = getDirectionOnRoad(
+       truck,
+       nearestRoad,
+@@ -514,7 +520,7 @@ export function calculateFromNodeAndDirection(
+     }
+   }
+ 
+-  return { fromNodeUid, direction, allowRetryInOppositeDirection };
++  return { fromNodeUid, direction, allowRetryInOppositeDirection, ambiguousDirection };
+ }
+ 
+ export async function generateRoutes(
+@@ -532,7 +538,7 @@ export async function generateRoutes(
+   const { signRTree, graphData, tsMapData, roundaboutData } = graphAndMapData;
+   const gameContext: GameContext = { map: tsMapData.map };
+ 
+-  const { fromNodeUid, direction, allowRetryInOppositeDirection } =
++  const { fromNodeUid, direction, allowRetryInOppositeDirection, ambiguousDirection } =
+     calculateFromNodeAndDirection(truck, graphAndMapData, domainEventSink);
+ 
+   // TODO refactor with detect-route-events
+@@ -591,6 +597,19 @@ export async function generateRoutes(
+           console.log('find route duration', Date.now() - start, 'ms');
+           return undefined;
+         }
++        if (ambiguousDirection) {
++          const other = await routing.findRouteFromKey(
++            createRouteKey(
++              fromNodeUid,
++              toNodeUid,
++              direction === 'forward' ? 'backward' : 'forward',
++              mode,
++              context.graphAndMapData.tsMapData.map,
++            ),
++            gameContext,
++          );
++          if (other.success && other.distance < route.distance) route = other;
++        }
+         // TODO add depart step, depending on distance from truck to route starting points?
+         console.log('find route duration', Date.now() - start, 'ms');
+         return toRouteWithLookup(
+@@ -712,6 +731,32 @@ function getDirectionOnRoad(
    const roadStartNode = assertExists(nodes.get(road.startNodeUid));
    const roadEndNode = assertExists(nodes.get(road.endNodeUid));
  
