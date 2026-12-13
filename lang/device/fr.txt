@@ -143,3 +143,4 @@ off.Avoid_Inspection=contrôle évité
 off.Illegal_Border_Crossing=passage illégal de frontière
 off.Hard_Shoulder_Violation=bande d'arrêt d'urgence
 off.Damaged_Vehicle_Usage=véhicule endommagé
+top.straight=Tout droit

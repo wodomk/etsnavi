@@ -139,7 +139,9 @@ public class TomTomAnnouncer : IAnnouncer
 
     static int Instruction(RouteStep s)
     {
+        if (s.Keep && s.TakeExit) return s.Dir == 11 ? 38 : 37;                 // "Zjedz w prawo / w lewo"
         if (s.Keep) return s.Dir == 11 ? KEEP_RIGHT : KEEP_LEFT;
+        if (s.Dir == 0 && s.StaySide != 0) return s.StaySide < 0 ? 22 : 23;     // "Jedz prosto, trzymaj sie lewej / prawej strony"
         switch (s.Dir)
         {
             case 1: return SLIGHT_L;

@@ -134,7 +134,9 @@ public class AutomapaAnnouncer : IAnnouncer
 
     static List<string> Instruction(RouteStep s)
     {
+        if (s.Keep && s.TakeExit) return L(s.Dir == 11 ? "zjedz_w_prawo" : "zjedz_w_lewo");
         if (s.Keep) return L(s.Dir == 11 ? "trzymaj_sie_prawego" : "trzymaj_sie_lewego");
+        if (s.Dir == 0 && s.StaySide != 0) return L(s.StaySide < 0 ? "trzymaj_sie_lewego" : "trzymaj_sie_prawego");
         switch (s.Dir)
         {
             case 1: return L("lekko_w_lewo");

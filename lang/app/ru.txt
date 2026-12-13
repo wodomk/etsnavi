@@ -340,3 +340,7 @@ srv.ev_toll=Платная дорога: {0} €
 srv.ev_ferry=Паром из {0} в {1}: {2} €
 srv.ev_train=Поезд из {0} в {1}: {2} €
 srv.ev_refuel=Заправка: {0} л
+
+# --- exits ---
+man.exit_right=Съезд направо
+man.exit_left=Съезд налево

@@ -143,3 +143,4 @@ off.Avoid_Inspection=ominięcie kontroli
 off.Illegal_Border_Crossing=nielegalne przekroczenie granicy
 off.Hard_Shoulder_Violation=jazda pasem awaryjnym
 off.Damaged_Vehicle_Usage=jazda uszkodzonym pojazdem
+top.straight=Prosto

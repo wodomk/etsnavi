@@ -143,3 +143,4 @@ off.Avoid_Inspection=объезд проверки
 off.Illegal_Border_Crossing=незаконное пересечение границы
 off.Hard_Shoulder_Violation=езда по обочине
 off.Damaged_Vehicle_Usage=повреждённая машина
+top.straight=Прямо

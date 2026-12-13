@@ -17,6 +17,8 @@ public class RouteStep
     public int PointIndex;
     public bool Keep;          // rozwidlenie / zjazd (maly kat): "trzymaj sie lewej/prawej"
     public double Angle;       // zmiana kierunku trasy w manewrze [stopnie], + = w prawo
+    public bool TakeExit;      // rozwidlenie, na ktorym trasa schodzi pojedynczym pasem (zjazd): "zjedz w prawo/lewo"
+    public int StaySide;       // jazda prosto obok zjazdu: -1 trzymaj sie lewej, +1 prawej (z pasow), 0 brak
     // pasy dla nawigacji: pasy od lewej rozdzielone ',', w pasie kierunki rozdzielone '.', po ':' kierunek wlasciwy
     // np. "2:2,12:" = lewy pas w lewo (wlasciwy), prawy w prawo
     public string Lanes = "";
@@ -143,6 +145,11 @@ public class RouterClient
             else if (abs < 135) s.Dir = toRight ? 12 : 2;
             else s.Dir = toRight ? 13 : 3;
             if (s.Keep) s.Lanes = SoftenLanes(s.Lanes);
+        }
+        foreach (var s in r.Steps)
+        {
+            if (s.Keep) s.TakeExit = RouteTracker.ActiveLanes(s.Lanes) < 2;       // jeden pas albo brak danych: zjazd; kilka pasow: rozjazd
+            if (s.Dir == 0) s.StaySide = RouteTracker.LaneSide(s.Lanes);          // prosto, a obok odchodzi zjazd: trzymaj sie strony przeciwnej
         }
         var sb = new StringBuilder("kroki:");
         foreach (var s in r.Steps)
@@ -287,13 +294,35 @@ public class RouteTracker
 
     // Kroki bez komunikatu: start, "prosto" bez wyboru pasa, "lekko w lewo/prawo" bez wyboru pasa
     // (router oznacza tak miejsca, gdzie glowna droga tylko lagodnie skreca obok bocznego wjazdu).
+    // liczba pasow, ktorymi jedzie trasa (pasy "a.b:c", wlasciwy kierunek po dwukropku)
+    public static int ActiveLanes(string lanes)
+    {
+        if (string.IsNullOrEmpty(lanes)) return 0;
+        int n = 0;
+        foreach (string l in lanes.Split( )) if (!l.EndsWith(":")) n++;
+        return n;
+    }
+
+    // po ktorej stronie sa pasy trasy, gdy pozostale odchodza: -1 lewa, +1 prawa, 0 nie wiadomo / srodek
+    public static int LaneSide(string lanes)
+    {
+        if (string.IsNullOrEmpty(lanes)) return 0;
+        string[] l = lanes.Split( );
+        int first = -1, last = -1;
+        for (int i = 0; i < l.Length; i++) if (!l[i].EndsWith(":")) { if (first < 0) first = i; last = i; }
+        if (first < 0 || (first == 0 && last == l.Length - 1)) return 0;
+        if (first == 0) return -1;
+        if (last == l.Length - 1) return 1;
+        return 0;
+    }
+
     static bool Skip(RouteStep s)
     {
         // pomijamy tylko kroki bez zmiany drogi: koniec poprzedniego odcinka (-2), wlaczenie sie do ruchu (-1)
         // i jazde prosto przez wezel (0, takze "trzymaj sie pasa": dane pasow na prostej bywaja zle).
         // Lekkie odbicie od routera (1/11) to prawdziwe rozwidlenie albo zjazd z autostrady, nawet jesli kat jest maly
         // i brak danych o pasach, wiec zostaje.
-        return s.Dir == -2 || s.Dir == -1 || s.Dir == 0;
+        return s.Dir == -2 || s.Dir == -1 || (s.Dir == 0 && s.StaySide == 0);
     }
     // czy jest pas, ktorym NIE nalezy jechac (wtedy podpowiedz pasa ma sens)
     static bool HasLaneChoice(string lanes)
@@ -314,7 +343,8 @@ public class RouteTracker
         if (s.Keep)
         {
             bool r = s.Dir == 11;
-            type = r ? "KR" : "KL";      // rozwidlenie (ikona: dwie galezie)
+            if (s.TakeExit) { type = r ? "SR" : "SL"; text = Lang.T(r ? "man.exit_right" : "man.exit_left") + where; return; }
+            type = r ? "KR" : "KL";      // rozjazd (ikona: dwie galezie)
             text = Lang.T(r ? "man.keep_right" : "man.keep_left") + where;
             return;
         }
@@ -337,7 +367,12 @@ public class RouteTracker
                     type = "O" + s.Exit;
                     text = s.Exit > 0 ? Lang.F("man.roundabout_exit", s.Exit) + where : Lang.T("man.roundabout") + where;
                 }
-                else if (s.Dir == 0 && HasLaneChoice(s.Lanes)) { type = "S"; text = Lang.T("man.keep_lane") + where; }
+                else if (s.Dir == 0 && s.StaySide != 0)
+                {
+                    // prosto obok zjazdu: trzymaj sie strony, po ktorej zostaja pasy trasy
+                    type = s.StaySide < 0 ? "KL" : "KR";
+                    text = Lang.T(s.StaySide < 0 ? "man.keep_left" : "man.keep_right") + where;
+                }
                 else { type = "S"; text = Lang.T("man.straight") + where; }
                 break;
         }

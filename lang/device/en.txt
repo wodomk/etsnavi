@@ -143,3 +143,4 @@ off.Avoid_Inspection=skipped inspection
 off.Illegal_Border_Crossing=illegal border crossing
 off.Hard_Shoulder_Violation=hard shoulder use
 off.Damaged_Vehicle_Usage=damaged vehicle
+top.straight=Straight on

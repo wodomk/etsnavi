@@ -340,3 +340,7 @@ srv.ev_toll=Toll: €{0}
 srv.ev_ferry=Ferry from {0} to {1}: €{2}
 srv.ev_train=Train from {0} to {1}: €{2}
 srv.ev_refuel=Refuelled: {0} l
+
+# --- exits ---
+man.exit_right=Take the exit on the right
+man.exit_left=Take the exit on the left

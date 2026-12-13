@@ -701,8 +701,10 @@ namespace EtsNavi
                 g.DrawString(Lang.T("top.free"), fBig, bWhite, TopH + 16, 10);
                 return;
             }
-            DrawManeuver(g, t.NextType, 4, 0);
             float d = t.NextType == "F" && t.NextDist <= 0 ? t.DistRemain : t.NextDist * t.Scale;     // jak w GPS-ie gry
+            // jak w zwyklej nawigacji: do 10 km przed manewrem "Prosto", dopiero potem sam manewr
+            if (t.NextType != "F" && d > 10000) { t.NextType = "S"; t.NextText = Lang.T("top.straight"); }
+            DrawManeuver(g, t.NextType, 4, 0);
             g.DrawString(FormatDist(d), fBig, bWhite, TopH + 16, 2);
             SolidBrush lb;
             string second = TopSecondLine(t, out lb);

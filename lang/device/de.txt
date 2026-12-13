@@ -143,3 +143,4 @@ off.Avoid_Inspection=Kontrolle umfahren
 off.Illegal_Border_Crossing=illegaler Grenzübertritt
 off.Hard_Shoulder_Violation=Standstreifen befahren
 off.Damaged_Vehicle_Usage=beschädigtes Fahrzeug
+top.straight=Geradeaus

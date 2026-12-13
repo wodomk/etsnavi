@@ -340,3 +340,7 @@ srv.ev_toll=Maut: {0} €
 srv.ev_ferry=Fähre von {0} nach {1}: {2} €
 srv.ev_train=Zug von {0} nach {1}: {2} €
 srv.ev_refuel=Getankt: {0} l
+
+# --- exits ---
+man.exit_right=Rechts abfahren
+man.exit_left=Links abfahren

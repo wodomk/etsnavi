@@ -340,3 +340,7 @@ srv.ev_toll=Peaje: {0} €
 srv.ev_ferry=Ferri de {0} a {1}: {2} €
 srv.ev_train=Tren de {0} a {1}: {2} €
 srv.ev_refuel=Repostado: {0} l
+
+# --- exits ---
+man.exit_right=Tome la salida a la derecha
+man.exit_left=Tome la salida a la izquierda

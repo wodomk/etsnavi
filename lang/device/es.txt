@@ -143,3 +143,4 @@ off.Avoid_Inspection=inspección evitada
 off.Illegal_Border_Crossing=cruce ilegal de frontera
 off.Hard_Shoulder_Violation=uso del arcén
 off.Damaged_Vehicle_Usage=vehículo dañado
+top.straight=Recto
