@@ -6,6 +6,10 @@
 
 Das Gerät hat eine Vektorkarte der ETS2-Europakarte im Speicher und bekommt Position, Geschwindigkeit und Auftragsziel über ein USB-Kabel aus dem Spiel, genau so, wie es sie sonst von GPS-Satelliten bekäme. Es plant die Route, führt Sie per Sprachansage, zeigt Fahrspuren, Tempolimits und die Spielzeit an, und über sein Menü lassen sich Licht, Scheibenwischer oder Feststellbremse des Lkw schalten.
 
+| | |
+|---|---|
+| ![Startbildschirm](docs/img/de/device_start.png) | ![Fahrt mit Manöver](docs/img/de/device_drive.png) |
+
 ![ETSNavi auf dem PC](docs/img/de/drive.png)
 
 ## Funktionen

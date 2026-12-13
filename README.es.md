@@ -6,6 +6,10 @@
 
 El dispositivo guarda en su memoria un mapa vectorial de la Europa de ETS2 y recibe del juego la posición, la velocidad y el destino del encargo por un cable USB, igual que los recibiría de los satélites GPS. Calcula la ruta, te guía por voz, muestra los carriles, los límites de velocidad y la hora del juego, y desde su menú puedes encender las luces del camión, los limpiaparabrisas o el freno de estacionamiento.
 
+| | |
+|---|---|
+| ![Pantalla de inicio](docs/img/es/device_start.png) | ![Conducción con maniobra](docs/img/es/device_drive.png) |
+
 ![ETSNavi en el PC](docs/img/es/drive.png)
 
 ## Características

@@ -65,3 +65,7 @@ In `bin\device\diag` liegen Werkzeuge, die Sie auf dem Gerät ausführen, zum Be
 - `cediag.exe` schreibt `cediag.txt`: System- und .NET-CF-Version, Prozesse und wichtige Registrierungsschlüssel (ActiveSync, Autostart).
 - `cemon.exe` zeichnet 90 s lang auf, welche Prozesse starten und enden, zum Beispiel ob `rapisrv.exe` abstürzt.
 - `nettest2.exe` prüft, ob das Gerät den PC über TCP erreicht. Starten Sie gleichzeitig `scripts\dev\nettest_server.ps1` auf dem PC.
+
+## Screenshots vom Navi
+
+Die Schaltfläche *Screenshot vom Navi* auf der Seite **Navi** speichert den aktuellen Bildschirm des Geräts als PNG-Datei im Ordner `screenshots`. Das funktioniert über den Agent, daher muss ETSNavi auf dem Navi laufen.

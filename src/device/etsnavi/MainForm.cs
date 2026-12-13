@@ -115,6 +115,7 @@ namespace EtsNavi
         {
             if (State.QuitRequested) { Close(); return; }
             net.Watchdog();
+            CheckShotRequest();
             Invalidate();
         }
 
@@ -222,12 +223,34 @@ namespace EtsNavi
             }
         }
 
+        // zrzut ekranu na zadanie z PC: agent wgrywa plik shot.req, aplikacja zapisuje biezaca klatke do shot.bmp
+        int lastShotCheck;
+        void CheckShotRequest()
+        {
+            int now = Environment.TickCount;
+            if (now - lastShotCheck < 700) return;
+            lastShotCheck = now;
+            try
+            {
+                string dir = System.IO.Path.GetDirectoryName(System.Reflection.Assembly.GetExecutingAssembly().GetName().CodeBase);
+                string req = System.IO.Path.Combine(dir, "shot.req");
+                if (!System.IO.File.Exists(req)) return;
+                System.IO.File.Delete(req);
+                string tmp = System.IO.Path.Combine(dir, "shot.tmp"), bmp = System.IO.Path.Combine(dir, "shot.bmp");
+                back.Save(tmp, System.Drawing.Imaging.ImageFormat.Bmp);
+                if (System.IO.File.Exists(bmp)) System.IO.File.Delete(bmp);
+                System.IO.File.Move(tmp, bmp);
+            }
+            catch (Exception) { }
+        }
+
         void DrawWaiting(Graphics g, bool conn)
         {
             g.Clear(cMap);
-            g.DrawString("ETSNavi", fBig, bWhite, 20, 70);
-            g.DrawString(conn ? Lang.T("wait.connected") : State.Status, fMid, bGray, new RectangleF(20, 110, 440, 80));
-            g.DrawString(Lang.T("wait.hint"), fSmall, bGray, 20, 200);
+            bool logo = Gfx.Draw(g, "logo", 24, 34);
+            g.DrawString("ETSNavi", fBig, bWhite, logo ? 132 : 24, 62);
+            g.DrawString(conn ? Lang.T("wait.connected") : State.Status, fMid, bGray, new RectangleF(24, 144, 432, 76));
+            g.DrawString(Lang.T(conn ? "wait.hint_game" : "wait.hint_pc"), fSmall, bGray, 24, 226);
         }
 
         readonly SolidBrush bLost = new SolidBrush(Color.FromArgb(170, 30, 30));

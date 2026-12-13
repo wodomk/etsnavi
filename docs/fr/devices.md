@@ -65,3 +65,7 @@ Pour revenir à AutoMapa, lancez la même commande avec le chemin d'usine.
 - `cediag.exe` écrit `cediag.txt` : versions du système et de .NET CF, processus et clés de registre importantes (ActiveSync, démarrage automatique).
 - `cemon.exe` enregistre pendant 90 s les processus qui démarrent et s'arrêtent, par exemple pour voir si `rapisrv.exe` plante.
 - `nettest2.exe` vérifie si l'appareil peut joindre le PC en TCP. Lancez en même temps `scripts\dev\nettest_server.ps1` sur le PC.
+
+## Captures de l'appareil
+
+Le bouton *Capture de l'appareil* de la page **Navigation** enregistre ce qui est affiché à l'écran de l'appareil en fichier PNG dans le dossier `screenshots`. Il passe par l'agent, ETSNavi doit donc être lancé sur l'appareil.

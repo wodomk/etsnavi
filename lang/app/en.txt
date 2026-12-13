@@ -327,3 +327,8 @@ prep.step_tt=TomTom voices to data\voices
 prep.tt_need=Voice tool packages are missing. Run setup.ps1.
 prep.tt_fail=Could not unpack the voices
 prep.done=Done. Copy the map and the voice to the device in ETSNavi.exe (Navigation page).
+
+# --- device screenshot ---
+dev.shot=Device screenshot
+dev.shot_saved=Device screenshot saved: {0}
+dev.shot_fail=Could not take the screenshot. The device must be connected through the agent with ETSNavi running on it.

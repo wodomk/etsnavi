@@ -119,7 +119,7 @@ namespace EtsNavi
         {
             Grad(g, new Rectangle(0, 0, W, HeadH), Color.FromArgb(232, 240, 248), Color.FromArgb(178, 202, 228));
             g.DrawLine(pTileDark, 0, HeadH - 1, W, HeadH - 1);
-            g.DrawString(title, fMid, bTitle, 10, 6);
+            g.DrawString(title, fMid, bTitle, title == Lang.T("menu.title") && Gfx.Has("logo_s") ? 38 : 10, 6);
             if (page != null)
             {
                 SizeF s = g.MeasureString(page, fMid);
@@ -268,6 +268,7 @@ namespace EtsNavi
         void DrawMenu(Graphics g)
         {
             DrawHead(g, Lang.T("menu.title"), null);
+            if (Gfx.Draw(g, "logo_s", 8, (HeadH - 24) / 2)) { }      // logo przy tytule menu
             footBack = delegate { Go(Screen.Map); };
             int gap = 6, cw = (W - 4 * gap) / 3, ch = (H - HeadH - FootH - 3 * gap) / 2;
             Func<int, int, Rectangle> cell = (c, r) => new Rectangle(gap + c * (cw + gap), HeadH + gap + r * (ch + gap), cw, ch);

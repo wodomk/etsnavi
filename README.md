@@ -6,6 +6,10 @@
 
 The device keeps a vector map of the ETS2 Europe map in its memory and gets the position, speed and job destination from the game over a USB cable, just as it would from GPS satellites. It plans the route, guides you by voice, shows lanes, speed limits and the in-game time, and its menu can switch the truck's lights, wipers or parking brake.
 
+| | |
+|---|---|
+| ![Start screen](docs/img/en/device_start.png) | ![Driving with a manoeuvre](docs/img/en/device_drive.png) |
+
 ![ETSNavi on the PC](docs/img/en/drive.png)
 
 ## Features

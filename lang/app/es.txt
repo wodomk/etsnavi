@@ -327,3 +327,8 @@ prep.step_tt=Voces de TomTom a data\voices
 prep.tt_need=Faltan los paquetes de las herramientas de voz. Ejecuta setup.ps1.
 prep.tt_fail=No se pudieron descomprimir las voces
 prep.done=Listo. Copia el mapa y la voz al navegador en ETSNavi.exe (página Navegador).
+
+# --- device screenshot ---
+dev.shot=Captura del navegador
+dev.shot_saved=Captura del navegador guardada: {0}
+dev.shot_fail=No se pudo hacer la captura. El navegador debe estar conectado mediante el agente y con ETSNavi en marcha.

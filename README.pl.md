@@ -6,6 +6,10 @@
 
 Nawigacja ma w pamięci wektorową mapę Europy z ETS2, a pozycję, prędkość i cel zlecenia dostaje z gry po kablu USB, tak jak od satelitów GPS. Wyznacza trasę, prowadzi głosem, pokazuje pasy ruchu, ograniczenia prędkości i godzinę w grze, a z jej menu włączysz w ciężarówce światła, wycieraczki czy hamulec postojowy.
 
+| | |
+|---|---|
+| ![Ekran startowy](docs/img/pl/device_start.png) | ![Jazda z manewrem](docs/img/pl/device_drive.png) |
+
 ![ETSNavi na PC](docs/img/pl/drive.png)
 
 ## Co potrafi

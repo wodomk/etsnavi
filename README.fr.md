@@ -6,6 +6,10 @@
 
 L'appareil garde en mémoire une carte vectorielle de l'Europe d'ETS2 et reçoit du jeu la position, la vitesse et la destination de la livraison par un câble USB, exactement comme il les recevrait des satellites GPS. Il calcule l'itinéraire, vous guide à la voix, affiche les voies, les limitations de vitesse et l'heure du jeu, et son menu permet d'actionner les feux, les essuie-glaces ou le frein de stationnement du camion.
 
+| | |
+|---|---|
+| ![Écran de démarrage](docs/img/fr/device_start.png) | ![Conduite avec manœuvre](docs/img/fr/device_drive.png) |
+
 ![ETSNavi sur le PC](docs/img/fr/drive.png)
 
 ## Fonctionnalités

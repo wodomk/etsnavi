@@ -327,3 +327,8 @@ prep.step_tt=Głosy TomTom do data\voices
 prep.tt_need=Brak paczek narzędzi lektora. Uruchom setup.ps1.
 prep.tt_fail=Nie udało się rozpakować głosów
 prep.done=Gotowe. Wgraj mapę i lektora na nawigację w ETSNavi.exe (strona Nawigacja).
+
+# --- device screenshot ---
+dev.shot=Zrzut ekranu nawigacji
+dev.shot_saved=Zapisano zrzut ekranu nawigacji: {0}
+dev.shot_fail=Nie udało się zrobić zrzutu. Nawigacja musi być połączona przez agenta, a ETSNavi musi na niej działać.

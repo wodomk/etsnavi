@@ -65,3 +65,7 @@ W `bin\device\diag` są narzędzia, które uruchamia się na nawigacji, np. z pa
 - `cediag.exe` zapisuje `cediag.txt`: wersję systemu i .NET CF, procesy oraz ważne klucze rejestru (ActiveSync, autostart).
 - `cemon.exe` przez 90 s zapisuje, które procesy startują i kończą się, np. czy pada `rapisrv.exe`.
 - `nettest2.exe` sprawdza, czy nawigacja połączy się z PC po TCP. Na PC uruchom wtedy `scripts\dev\nettest_server.ps1`.
+
+## Zrzuty ekranu nawigacji
+
+Przycisk *Zrzut ekranu nawigacji* na stronie **Nawigacja** zapisuje to, co jest akurat na ekranie urządzenia, jako plik PNG w folderze `screenshots`. Działa przez agenta, więc ETSNavi musi być uruchomiona na nawigacji.

@@ -327,3 +327,8 @@ prep.step_tt=TomTom-Stimmen nach data\voices
 prep.tt_need=Die Pakete der Stimmen-Werkzeuge fehlen. Starten Sie setup.ps1.
 prep.tt_fail=Die Stimmen konnten nicht entpackt werden
 prep.done=Fertig. Kopieren Sie Karte und Stimme in ETSNavi.exe auf das Gerät (Seite Navi).
+
+# --- device screenshot ---
+dev.shot=Screenshot vom Navi
+dev.shot_saved=Screenshot vom Navi gespeichert: {0}
+dev.shot_fail=Screenshot nicht möglich. Das Navi muss über den Agent verbunden sein und ETSNavi muss darauf laufen.

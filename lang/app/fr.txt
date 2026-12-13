@@ -327,3 +327,8 @@ prep.step_tt=Voix TomTom vers data\voices
 prep.tt_need=Les paquets des outils de voix sont absents. Lancez setup.ps1.
 prep.tt_fail=Impossible de décompresser les voix
 prep.done=Terminé. Copiez la carte et la voix sur l'appareil dans ETSNavi.exe (page Navigation).
+
+# --- device screenshot ---
+dev.shot=Capture de l'appareil
+dev.shot_saved=Capture de l'appareil enregistrée : {0}
+dev.shot_fail=Capture impossible. L'appareil doit être connecté via l'agent et ETSNavi doit y être lancé.

@@ -77,7 +77,8 @@ set.fps.on=widoczny
 set.fps.off=ukryty
 
 wait.connected=Połączono, czekam na dane...
-wait.hint=Uruchom ETSNavi albo symulator na komputerze.
+wait.hint_game=Uruchom Euro Truck Simulator 2 i wczytaj profil.
+wait.hint_pc=Uruchom ETSNavi na komputerze i podłącz kabel USB (tryb ActiveSync).
 lost.title=Brak połączenia z komputerem
 lost.sub=Sprawdź kabel USB (tryb ActiveSync). Łączę ponownie...
 lost.nodata=Brak danych z gry

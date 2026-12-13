@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Drawing;
 using System.Drawing.Imaging;
@@ -39,6 +39,8 @@ namespace EtsNavi
         }
 
         // rysuje grafike z lewym gornym rogiem w (x, y); false = brak grafiki
+        public static bool Has(string name) { return Get(name) != null; }
+
         public static bool Draw(Graphics g, string name, int x, int y)
         {
             Bitmap b = Get(name);

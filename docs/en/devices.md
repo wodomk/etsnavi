@@ -65,3 +65,7 @@ To bring AutoMapa back, run the same command with the factory path.
 - `cediag.exe` writes `cediag.txt`: system and .NET CF versions, processes and important registry keys (ActiveSync, autostart).
 - `cemon.exe` records for 90 s which processes start and stop, for example whether `rapisrv.exe` crashes.
 - `nettest2.exe` checks whether the device can reach the PC over TCP. Run `scripts\dev\nettest_server.ps1` on the PC at the same time.
+
+## Device screenshots
+
+The *Device screenshot* button on the **Navigation** page saves whatever is on the device screen as a PNG file in the `screenshots` folder. It works through the agent, so ETSNavi must be running on the device.

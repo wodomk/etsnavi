@@ -53,6 +53,31 @@ static class Deploy
         return first == null ? null : first + @"\etsnavi";
     }
 
+    // zrzut ekranu nawigacji: agent wgrywa shot.req obok etsnavi.exe, aplikacja zapisuje shot.bmp, pobieramy go i zapisujemy jako PNG
+    public static string Screenshot(string deviceDir, string outDir, Action<string, string> log)
+    {
+        string dir = deviceDir.TrimEnd('\\');
+        string req = Path.Combine(Path.GetTempPath(), "etsnavi_shot.req");
+        File.WriteAllText(req, "shot");
+        Tool("agent", "rm " + Q(dir + @"\shot.bmp"), (a, b) => { });
+        if (Tool("agent", "push " + Q(req) + " " + Q(dir + @"\shot.req"), (a, b) => { }) != 0) return null;
+        string tmp = Path.Combine(Path.GetTempPath(), "etsnavi_shot.bmp");
+        for (int i = 0; i < 20; i++)
+        {
+            System.Threading.Thread.Sleep(400);
+            if (File.Exists(tmp)) File.Delete(tmp);
+            if (Tool("agent", "pull " + Q(dir + @"\shot.bmp") + " " + Q(tmp), (a, b) => { }) == 0 && File.Exists(tmp) && new FileInfo(tmp).Length > 1000)
+            {
+                Directory.CreateDirectory(outDir);
+                string png = Path.Combine(outDir, "nav_" + DateTime.Now.ToString("yyyyMMdd_HHmmss") + ".png");
+                using (var b = new System.Drawing.Bitmap(tmp)) b.Save(png, System.Drawing.Imaging.ImageFormat.Png);
+                File.Delete(tmp);
+                return png;
+            }
+        }
+        return null;
+    }
+
     public static bool Run(DeployOptions o, Action<string, string> log)
     {
         var files = new List<KeyValuePair<string, string>>();   // (plik na PC, sciezka wzgledna na nawigacji)

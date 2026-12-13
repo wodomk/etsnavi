@@ -241,7 +241,13 @@ class MainForm : Form
         btnDeploy = new Btn(Lang.T("dev.upload"), BtnKind.Primary) { Glyph = "\uE898" }; btnDeploy.AutoWidth();
         btnDeploy.Width = Math.Max(btnDeploy.Width, Theme.P(220)); btnDeploy.Height = Theme.P(42);
         btnDeploy.Click += (s, e) => DoDeploy();
-        body.Controls.Add(btnDeploy);
+        var deployRow = new FlowLayoutPanel { AutoSize = true, BackColor = Theme.Bg, Margin = new Padding(0) };
+        deployRow.Controls.Add(btnDeploy);
+        var shot = new Btn(Lang.T("dev.shot")) { Glyph = "\uE722" }; shot.AutoWidth(); shot.Height = Theme.P(42);
+        shot.Margin = new Padding(Theme.P(10), 3, 3, 3);
+        shot.Click += (s, e) => TakeDeviceShot();
+        deployRow.Controls.Add(shot);
+        body.Controls.Add(deployRow);
 
         body.Controls.Add(new Label
         {
@@ -597,6 +603,18 @@ class MainForm : Form
             BeginInvoke(new Action(() => MessageBox.Show(this,
                 ok ? Lang.F("dev.ok_box", o.DeviceDir) : Lang.T("dev.fail_box"),
                 "ETSNavi", MessageBoxButtons.OK, ok ? MessageBoxIcon.Information : MessageBoxIcon.Warning)));
+        });
+    }
+
+    void TakeDeviceShot()
+    {
+        string dir = devDir.Text.Trim();
+        Background("wgrywanie", () =>
+        {
+            if (dir.Length == 0) dir = Deploy.DetectDir("agent", Log) ?? "";
+            string png = dir.Length > 0 ? Deploy.Screenshot(dir, Path.Combine(Paths.Root, "screenshots"), Log) : null;
+            Log("wgrywanie", png != null ? Lang.F("dev.shot_saved", png) : Lang.T("dev.shot_fail"));
+            if (png != null) BeginInvoke(new Action(() => { try { Process.Start("explorer.exe", "/select,\"" + png + "\""); } catch { } }));
         });
     }
 

@@ -38,6 +38,8 @@ static class MakeGfx
         string[] poi = { "", "company", "fuel", "parking", "service", "dealer", "garage", "weigh", "recruit", "view", "ferry", "other" };
         for (int k = 1; k < poi.Length; k++) { int kk = k; Save("poi_" + kk, 20, 20, MapBg, g => Poi(g, kk)); n++; }
         Save("truck", 34, 34, MapBg, Truck); n++;
+        Save("logo", 92, 92, MapBg, g => Logo(g, 92)); n++;                                   // ekran startowy
+        Save("logo_s", 24, 24, Color.FromArgb(205, 221, 238), g => Logo(g, 24)); n++;         // naglowek menu
         foreach (var ic in new[] { "truck", "gauge", "flag", "wrench", "speaker", "speaker_off", "map" }) { string i2 = ic; Save("menu_" + i2, 44, 44, TileBg, g => MenuIcon(g, i2)); n++; }
         Console.WriteLine("zapisano " + n + " grafik w " + outDir);
         return 0;
@@ -240,6 +242,24 @@ static class MakeGfx
     }
 
     // ---- kursor ciezarowki ----
+    // logo ETSNavi (jak ikona programu na PC): granatowy kwadrat, droga w perspektywie, niebieska trasa, strzalka
+    static void Logo(Graphics g, int n)
+    {
+        float s = n / 256f;
+        int r = (int)(48 * s);
+        var p = new GraphicsPath();
+        p.AddArc(0, 0, 2 * r, 2 * r, 180, 90); p.AddArc(n - 2 * r - 1, 0, 2 * r, 2 * r, 270, 90);
+        p.AddArc(n - 2 * r - 1, n - 2 * r - 1, 2 * r, 2 * r, 0, 90); p.AddArc(0, n - 2 * r - 1, 2 * r, 2 * r, 90, 90); p.CloseFigure();
+        using (var bg = new LinearGradientBrush(new Point(0, 0), new Point(0, n), Color.FromArgb(36, 58, 112), Color.FromArgb(16, 26, 56))) g.FillPath(bg, p);
+        PointF[] road = { new PointF(100 * s, 40 * s), new PointF(156 * s, 40 * s), new PointF(232 * s, 250 * s), new PointF(24 * s, 250 * s) };
+        using (var b = new SolidBrush(Color.FromArgb(245, 170, 70))) g.FillPolygon(b, road);
+        PointF[] route = { new PointF(118 * s, 40 * s), new PointF(138 * s, 40 * s), new PointF(170 * s, 250 * s), new PointF(86 * s, 250 * s) };
+        using (var b = new SolidBrush(Color.FromArgb(22, 62, 190))) g.FillPolygon(b, route);
+        PointF[] arrow = { new PointF(128 * s, 118 * s), new PointF(184 * s, 222 * s), new PointF(128 * s, 196 * s), new PointF(72 * s, 222 * s) };
+        g.FillPolygon(Brushes.White, arrow);
+        using (var pen = new Pen(Color.FromArgb(16, 26, 56), Math.Max(1f, 6 * s))) g.DrawPolygon(pen, arrow);
+    }
+
     static void Truck(Graphics g)
     {
         var tri = new[] { P(17, 2), P(31, 30), P(17, 23), P(3, 30) };

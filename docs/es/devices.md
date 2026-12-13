@@ -65,3 +65,7 @@ Para volver a AutoMapa, ejecuta la misma orden con la ruta de fábrica.
 - `cediag.exe` escribe `cediag.txt`: versiones del sistema y de .NET CF, procesos y claves importantes del registro (ActiveSync, inicio automático).
 - `cemon.exe` registra durante 90 s qué procesos se inician y se detienen, por ejemplo si `rapisrv.exe` se cuelga.
 - `nettest2.exe` comprueba si el dispositivo puede llegar al PC por TCP. Ejecuta `scripts\dev\nettest_server.ps1` en el PC al mismo tiempo.
+
+## Capturas del navegador
+
+El botón *Captura del navegador* de la página **Navegador** guarda lo que muestra la pantalla del dispositivo como archivo PNG en la carpeta `screenshots`. Funciona mediante el agente, así que ETSNavi debe estar en marcha en el navegador.
