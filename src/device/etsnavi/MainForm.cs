@@ -223,6 +223,18 @@ namespace EtsNavi
             }
         }
 
+        // tekst przyciety do szerokosci z wielokropkiem (bez wiszacego przecinka)
+        static string FitText(Graphics g, string s, Font f, float maxW)
+        {
+            if (string.IsNullOrEmpty(s) || g.MeasureString(s, f).Width <= maxW) return s ?? "";
+            for (int n = s.Length - 1; n > 0; n--)
+            {
+                string c = s.Substring(0, n).TrimEnd(',', ' ', '-') + "...";
+                if (g.MeasureString(c, f).Width <= maxW) return c;
+            }
+            return "";
+        }
+
         // zrzut ekranu na zadanie z PC: agent wgrywa plik shot.req, aplikacja zapisuje biezaca klatke do shot.bmp
         int lastShotCheck;
         void CheckShotRequest()
@@ -780,7 +792,7 @@ namespace EtsNavi
         {
             int y = H - BottomH;
             Grad(g, new Rectangle(0, y, W, BottomH), Color.FromArgb(36, 66, 124), Color.FromArgb(14, 30, 66));
-            g.DrawString(t.Street, fMid, bWhite, new RectangleF(MenuBtnW + 10, y + 6, 190 - MenuBtnW, 20));
+            g.DrawString(FitText(g, t.Street, fMid, 190 - MenuBtnW), fMid, bWhite, MenuBtnW + 10, y + 6);
             if (t.DistRemain <= 0) return;
             string arriveText;
             if (t.GameMinutes >= 0)
