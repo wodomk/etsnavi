@@ -223,6 +223,22 @@ namespace EtsNavi
             }
         }
 
+        // tekst dluzszy niz miejsce przewija sie w bok jak w radiu: pauza na poczatku, powolny przesuw, pauza na koncu
+        void DrawMarquee(Graphics g, string s, Font f, int x, int y, int w, int h)
+        {
+            if (string.IsNullOrEmpty(s)) return;
+            float tw = g.MeasureString(s, f).Width;
+            if (tw <= w) { g.DrawString(s, f, bWhite, x, y); return; }
+            float travel = tw - w + 8;
+            const float Speed = 30f;                      // px/s
+            int scrollMs = (int)(travel / Speed * 1000), cycle = 2000 + scrollMs + 1500;
+            int ph = (Environment.TickCount & int.MaxValue) % cycle;
+            float off = ph < 2000 ? 0 : ph < 2000 + scrollMs ? (ph - 2000) * Speed / 1000f : travel;
+            g.Clip = new Region(new Rectangle(x, y - 2, w, h));
+            g.DrawString(s, f, bWhite, x - off, y);
+            g.Clip = new Region(new Rectangle(0, 0, W, H));
+        }
+
         // tekst przyciety do szerokosci z wielokropkiem (bez wiszacego przecinka)
         static string FitText(Graphics g, string s, Font f, float maxW)
         {
@@ -792,7 +808,7 @@ namespace EtsNavi
         {
             int y = H - BottomH;
             Grad(g, new Rectangle(0, y, W, BottomH), Color.FromArgb(36, 66, 124), Color.FromArgb(14, 30, 66));
-            g.DrawString(FitText(g, t.Street, fMid, 190 - MenuBtnW), fMid, bWhite, MenuBtnW + 10, y + 6);
+            DrawMarquee(g, t.Street, fMid, MenuBtnW + 10, y + 6, 190 - MenuBtnW, 24);
             if (t.DistRemain <= 0) return;
             string arriveText;
             if (t.GameMinutes >= 0)

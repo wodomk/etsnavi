@@ -332,3 +332,4 @@ prep.done=Terminé. Copiez la carte et la voix sur l'appareil dans ETSNavi.exe (
 dev.shot=Capture de l'appareil
 dev.shot_saved=Capture de l'appareil enregistrée : {0}
 dev.shot_fail=Capture impossible. L'appareil doit être connecté via l'agent et ETSNavi doit y être lancé.
+srv.scale=Échelle de la carte : jeu {0:0.0}, mesurée {1:0.0}

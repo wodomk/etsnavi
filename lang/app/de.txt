@@ -332,3 +332,4 @@ prep.done=Fertig. Kopieren Sie Karte und Stimme in ETSNavi.exe auf das Gerät (S
 dev.shot=Screenshot vom Navi
 dev.shot_saved=Screenshot vom Navi gespeichert: {0}
 dev.shot_fail=Screenshot nicht möglich. Das Navi muss über den Agent verbunden sein und ETSNavi muss darauf laufen.
+srv.scale=Kartenmaßstab: Spiel {0:0.0}, gemessen {1:0.0}

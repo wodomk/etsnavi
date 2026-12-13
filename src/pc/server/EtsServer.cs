@@ -323,6 +323,7 @@ static class Program
             if (sw.ElapsedMilliseconds - lastLog > 10000)
             {
                 lastLog = sw.ElapsedMilliseconds;
+                if (tracker != null) Server.Log(string.Format(ci, Lang.T("srv.scale"), d.CommonValues.Scale, scale));
                 Server.Log(string.Format(ci, Lang.T("srv.status"),
                     kmh, x, y, heading, limit, srv.Count, d.Paused ? "  " + Lang.T("srv.paused") : ""));
             }
