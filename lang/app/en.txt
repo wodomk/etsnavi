@@ -333,3 +333,10 @@ dev.shot=Device screenshot
 dev.shot_saved=Device screenshot saved: {0}
 dev.shot_fail=Could not take the screenshot. The device must be connected through the agent with ETSNavi running on it.
 srv.scale=Map scale: game {0:0.0}, measured {1:0.0}
+
+# --- game events ---
+srv.ev_fine=Fine: €{0} ({1})
+srv.ev_toll=Toll: €{0}
+srv.ev_ferry=Ferry from {0} to {1}: €{2}
+srv.ev_train=Train from {0} to {1}: €{2}
+srv.ev_refuel=Refuelled: {0} l

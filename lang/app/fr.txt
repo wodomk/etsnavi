@@ -333,3 +333,10 @@ dev.shot=Capture de l'appareil
 dev.shot_saved=Capture de l'appareil enregistrée : {0}
 dev.shot_fail=Capture impossible. L'appareil doit être connecté via l'agent et ETSNavi doit y être lancé.
 srv.scale=Échelle de la carte : jeu {0:0.0}, mesurée {1:0.0}
+
+# --- game events ---
+srv.ev_fine=Amende : {0} € ({1})
+srv.ev_toll=Péage : {0} €
+srv.ev_ferry=Ferry de {0} à {1} : {2} €
+srv.ev_train=Train de {0} à {1} : {2} €
+srv.ev_refuel=Plein : {0} l

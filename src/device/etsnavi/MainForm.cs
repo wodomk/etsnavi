@@ -128,6 +128,7 @@ namespace EtsNavi
             if (screen != Screen.Map) { UiTap(e.X, e.Y); base.OnMouseDown(e); return; }
             if (closeRect.Contains(e.X, e.Y)) Close();
             else if (menuRect.Contains(e.X, e.Y)) Go(Screen.Menu);
+            else TapEnter(e.X, e.Y);
             base.OnMouseDown(e);
         }
 
@@ -178,6 +179,8 @@ namespace EtsNavi
                     DrawBottom(g, t);
                     DrawGameClock(g, t);
                     DrawLanes(g, t);
+                    DrawAlerts(g);
+                    DrawEnterButton(g, t);
                     // mapa zostaje (ostatnia pozycja), ale wyraznie widac, ze nie jest aktualna
                     if (!conn || Environment.TickCount - t.Stamp > 3000) DrawLost(g, conn);
                 }
@@ -693,6 +696,7 @@ namespace EtsNavi
             g.FillRectangle(bIcon, 0, 0, TopH + 8, TopH);   // jednolite tlo: grafiki manewrow sa na nie wygladzone
             if (t.NextType.Length == 0)
             {
+                if (DrawTopInfo(g, t)) return;      // swobodna jazda: termin, odpoczynek, ladunek, zasieg na zmiane
                 DrawManeuver(g, "S", 4, 0);
                 g.DrawString(Lang.T("top.free"), fBig, bWhite, TopH + 16, 10);
                 return;
@@ -700,7 +704,9 @@ namespace EtsNavi
             DrawManeuver(g, t.NextType, 4, 0);
             float d = t.NextType == "F" && t.NextDist <= 0 ? t.DistRemain : t.NextDist * t.Scale;     // jak w GPS-ie gry
             g.DrawString(FormatDist(d), fBig, bWhite, TopH + 16, 2);
-            g.DrawString(t.NextText, fMid, bWhite, new RectangleF(TopH + 16, 31, W - TopH - 70, 20));
+            SolidBrush lb;
+            string second = TopSecondLine(t, out lb);
+            g.DrawString(FitText(g, second, fMid, W - TopH - 70), fMid, lb, TopH + 16, 31);
         }
 
         void DrawManeuver(Graphics g, string type, int ox, int oy)
@@ -774,7 +780,7 @@ namespace EtsNavi
             SizeF sz = g.MeasureString(s, fSpeed);
             bool over = t.Limit > 0 && kmh > t.Limit + 2;
             g.DrawString(s, fSpeed, over ? bRed : bWhite, sp.X + (sp.Width - sz.Width) / 2, sp.Y + 2);
-            g.DrawString(Lang.T("unit.kmh"), fSmall, bGray, sp.X + 34, sp.Y + 40);
+            DrawCruise(g, sp);
 
             // znak ograniczenia
             int lim5 = (int)Math.Round(t.Limit / 5.0) * 5;

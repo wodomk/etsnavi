@@ -333,3 +333,10 @@ dev.shot=Screenshot vom Navi
 dev.shot_saved=Screenshot vom Navi gespeichert: {0}
 dev.shot_fail=Screenshot nicht möglich. Das Navi muss über den Agent verbunden sein und ETSNavi muss darauf laufen.
 srv.scale=Kartenmaßstab: Spiel {0:0.0}, gemessen {1:0.0}
+
+# --- game events ---
+srv.ev_fine=Bußgeld: {0} € ({1})
+srv.ev_toll=Maut: {0} €
+srv.ev_ferry=Fähre von {0} nach {1}: {2} €
+srv.ev_train=Zug von {0} nach {1}: {2} €
+srv.ev_refuel=Getankt: {0} l

@@ -94,6 +94,7 @@ static class Program
         bool routing = false;
         double lastRequest = -100, lastGameRoute = 0;
         double scale = 19, scaleRem = -1, scaleNav = 0;
+        bool evFined = false, evToll = false, evFerry = false, evTrain = false, evRefuel = false;
         IAnnouncer announcer = voice == "tomtom" ? (IAnnouncer)new TomTomAnnouncer() : new AutomapaAnnouncer();
         Action<System.Collections.Generic.List<string>> speak = words =>
         {
@@ -197,7 +198,16 @@ static class Program
                 key = "manual." + comp + "." + city;
             }
 
-            if (++tick % 5 == 0) srv.Broadcast(VehicleState.Line(d));      // stan pojazdu ~3 Hz
+            if (++tick % 5 == 0) { srv.Broadcast(VehicleState.Line(d)); srv.Broadcast(VehicleState.InfoLine(d)); }   // stan pojazdu i dane z gry ~4 Hz
+
+            // zdarzenia z gry (flagi sa ustawione przez chwile): mandat, bramka, prom, pociag, tankowanie
+            var se = d.SpecialEventsValues; var gp = d.GamePlay;
+            if (se.Fined && !evFined) { srv.Broadcast("EV|fine|" + gp.FinedEvent.Amount + "|" + gp.FinedEvent.Offence); Server.Log(Lang.F("srv.ev_fine", gp.FinedEvent.Amount, gp.FinedEvent.Offence)); }
+            if (se.Tollgate && !evToll) { srv.Broadcast("EV|toll|" + gp.TollgateEvent.PayAmount); Server.Log(Lang.F("srv.ev_toll", gp.TollgateEvent.PayAmount)); }
+            if (se.Ferry && !evFerry) { srv.Broadcast("EV|ferry|" + gp.FerryEvent.SourceName + "|" + gp.FerryEvent.TargetName + "|" + gp.FerryEvent.PayAmount); Server.Log(Lang.F("srv.ev_ferry", gp.FerryEvent.SourceName, gp.FerryEvent.TargetName, gp.FerryEvent.PayAmount)); }
+            if (se.Train && !evTrain) { srv.Broadcast("EV|train|" + gp.TrainEvent.SourceName + "|" + gp.TrainEvent.TargetName + "|" + gp.TrainEvent.PayAmount); Server.Log(Lang.F("srv.ev_train", gp.TrainEvent.SourceName, gp.TrainEvent.TargetName, gp.TrainEvent.PayAmount)); }
+            if (se.RefuelPayed && !evRefuel) { string l = gp.RefuelEvent.Amount.ToString("0", ci); srv.Broadcast("EV|refuel|" + l); Server.Log(Lang.F("srv.ev_refuel", l)); }
+            evFined = se.Fined; evToll = se.Tollgate; evFerry = se.Ferry; evTrain = se.Train; evRefuel = se.RefuelPayed;
             Action requestRoute = () =>
             {
                 if (router == null || !router.Ready || routing) return;

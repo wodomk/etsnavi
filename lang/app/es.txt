@@ -333,3 +333,10 @@ dev.shot=Captura del navegador
 dev.shot_saved=Captura del navegador guardada: {0}
 dev.shot_fail=No se pudo hacer la captura. El navegador debe estar conectado mediante el agente y con ETSNavi en marcha.
 srv.scale=Escala del mapa: juego {0:0.0}, medida {1:0.0}
+
+# --- game events ---
+srv.ev_fine=Multa: {0} € ({1})
+srv.ev_toll=Peaje: {0} €
+srv.ev_ferry=Ferri de {0} a {1}: {2} €
+srv.ev_train=Tren de {0} a {1}: {2} €
+srv.ev_refuel=Repostado: {0} l

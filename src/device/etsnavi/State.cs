@@ -79,6 +79,8 @@ namespace EtsNavi
         public static bool Connected;
         public static string World = "";      // "sim" albo "ets2" (linia W|...)
         public static Vehicle Veh;            // ostatni stan pojazdu (null = brak)
+        public static InfoData Info;          // dane z gry poza trasa (linia I|)
+        public static List<GameEvent> Events = new List<GameEvent>();   // zdarzenia do pokazania (linia EV|)
         public static Dictionary<string, bool> Keys = new Dictionary<string, bool>();   // akcje z przypisanym klawiszem
         public static Item[] Countries, Cities, Companies;                              // listy do wyboru celu
         public static string CitiesOf = "", CompaniesOf = "";
@@ -251,6 +253,28 @@ namespace EtsNavi
                     break;
                 case "VS":
                     if (f.Length >= 31) Veh = ParseVehicle(f);
+                    break;
+                case "I":                          // I|termin_min|odpoczynek_min|zarobek|ladunek|kg|spalanie_l_km|zasieg_km|tempomat|tempomat_kmh|ostrzezenia|zlecenie
+                    if (f.Length >= 12)
+                    {
+                        var inf = new InfoData();
+                        inf.DeliveryMin = I(f[1]); inf.RestMin = I(f[2]);
+                        try { inf.Income = long.Parse(f[3]); } catch (Exception) { }
+                        inf.Cargo = f[4]; inf.CargoKg = F(f[5]); inf.FuelAvg = F(f[6]); inf.FuelRange = F(f[7]);
+                        inf.Cruise = f[8] == "1"; inf.CruiseKmh = I(f[9]); inf.Warn = f[10]; inf.OnJob = f[11] == "1";
+                        Info = inf;
+                    }
+                    break;
+                case "EV":                         // EV|rodzaj|parametry...
+                    if (f.Length >= 2)
+                    {
+                        var ev = new GameEvent();
+                        ev.Kind = f[1]; ev.Tick = Environment.TickCount;
+                        ev.P = new string[f.Length - 2];
+                        Array.Copy(f, 2, ev.P, 0, ev.P.Length);
+                        lock (Sync) Events.Add(ev);
+                        try { if (!Speaker.Muted) Speaker.Say("ding"); } catch (Exception) { }
+                    }
                     break;
                 case "KB":
                 {

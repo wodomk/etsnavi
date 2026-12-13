@@ -7,6 +7,7 @@
 //
 // MakeGfx.exe <katalog wyjsciowy>
 using System;
+using System.Collections.Generic;
 using System.Drawing;
 using System.Drawing.Drawing2D;
 using System.Drawing.Imaging;
@@ -41,8 +42,36 @@ static class MakeGfx
         Save("logo", 92, 92, MapBg, g => Logo(g, 92)); n++;                                   // ekran startowy
         Save("logo_s", 24, 24, Color.FromArgb(205, 221, 238), g => Logo(g, 24)); n++;         // naglowek menu
         foreach (var ic in new[] { "truck", "gauge", "flag", "wrench", "speaker", "speaker_off", "map" }) { string i2 = ic; Save("menu_" + i2, 44, 44, TileBg, g => MenuIcon(g, i2)); n++; }
+        // sygnal dzwiekowy zdarzen (wlasny, generowany): dwa tony, 16 bit mono 22050 Hz, do folderu voice na nawigacji
+        string snd = Path.Combine(Path.GetDirectoryName(Path.GetFullPath(outDir)), "sounds");
+        Directory.CreateDirectory(snd);
+        Chime(Path.Combine(snd, "ding.wav"));
         Console.WriteLine("zapisano " + n + " grafik w " + outDir);
         return 0;
+    }
+
+    static void Chime(string file)
+    {
+        const int rate = 22050;
+        var samples = new List<short>();
+        foreach (var tone in new[] { new[] { 880.0, 0.16 }, new[] { 1318.5, 0.32 } })
+        {
+            int n = (int)(rate * tone[1]);
+            for (int i = 0; i < n; i++)
+            {
+                double t = (double)i / rate, env = Math.Exp(-t * 9) * Math.Min(1, i / 60.0);
+                double v = (Math.Sin(2 * Math.PI * tone[0] * t) + 0.3 * Math.Sin(4 * Math.PI * tone[0] * t)) * env * 0.45;
+                samples.Add((short)(v * short.MaxValue));
+            }
+        }
+        using (var w = new BinaryWriter(File.Create(file)))
+        {
+            int data = samples.Count * 2;
+            w.Write(System.Text.Encoding.ASCII.GetBytes("RIFF")); w.Write(36 + data); w.Write(System.Text.Encoding.ASCII.GetBytes("WAVEfmt "));
+            w.Write(16); w.Write((short)1); w.Write((short)1); w.Write(rate); w.Write(rate * 2); w.Write((short)2); w.Write((short)16);
+            w.Write(System.Text.Encoding.ASCII.GetBytes("data")); w.Write(data);
+            foreach (short s in samples) w.Write(s);
+        }
     }
 
     // rysuje na przezroczystym ARGB, potem splaszcza do RGB z kolorem-kluczem

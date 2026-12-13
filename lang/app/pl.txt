@@ -333,3 +333,10 @@ dev.shot=Zrzut ekranu nawigacji
 dev.shot_saved=Zapisano zrzut ekranu nawigacji: {0}
 dev.shot_fail=Nie udało się zrobić zrzutu. Nawigacja musi być połączona przez agenta, a ETSNavi musi na niej działać.
 srv.scale=Skala mapy: gra {0:0.0}, pomiar {1:0.0}
+
+# --- game events ---
+srv.ev_fine=Mandat: {0} € ({1})
+srv.ev_toll=Bramka: {0} €
+srv.ev_ferry=Prom z {0} do {1}: {2} €
+srv.ev_train=Pociąg z {0} do {1}: {2} €
+srv.ev_refuel=Tankowanie: {0} l

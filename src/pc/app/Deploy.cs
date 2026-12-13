@@ -86,6 +86,8 @@ static class Deploy
         {
             add(Paths.InBin(@"device\etsnavi.exe"), "etsnavi.exe");
             add(Paths.InBin(@"device\ceagent.exe"), "ceagent.exe");
+            if (Directory.Exists(Paths.InBin(@"device\sounds")))     // sygnaly dzwiekowe zdarzen (ding.wav) obok nagran lektora
+                foreach (string f in Directory.GetFiles(Paths.InBin(@"device\sounds"), "*.wav")) add(f, @"voice\" + Path.GetFileName(f));
             if (Directory.Exists(Paths.InBin(@"device\lang")))
                 foreach (string f in Directory.GetFiles(Paths.InBin(@"device\lang"), "*.txt")) add(f, @"lang\" + Path.GetFileName(f));
         }

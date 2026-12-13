@@ -1,4 +1,4 @@
-// Sterowanie ETS2 z nawigacji (klawisze z profilu gracza), stan pojazdu i katalog celow.
+﻿// Sterowanie ETS2 z nawigacji (klawisze z profilu gracza), stan pojazdu i katalog celow.
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
@@ -19,7 +19,7 @@ public class GameKeys
     public static readonly string[] Actions = {
         "light", "hblight", "beacon", "flasher4way", "wipers", "cruiectrl", "cruiectrlinc", "cruiectrldec",
         "retarderup", "retarderdown", "parkingbrake", "engine", "motorbrake", "diflock", "liftaxle",
-        "horn", "lighthorn", "quicksave", "screenshot" };
+        "horn", "lighthorn", "quicksave", "screenshot", "activate" };
 
     readonly Dictionary<string, ushort> scan = new Dictionary<string, ushort>();
     public string Profile = "";
@@ -48,7 +48,10 @@ public class GameKeys
         }
     }
 
-    public IEnumerable<string> Available { get { return scan.Keys; } }
+    // aktywacja (bramka, prom, pociag, oplaty) to w grze zwykle Enter: gdy profil go nie przypisuje jawnie, uzywamy Entera
+    void DefaultActivate() { if (Profile.Length > 0 && !scan.ContainsKey("activate")) scan["activate"] = ScanCodes["enter"]; }
+
+    public IEnumerable<string> Available { get { DefaultActivate(); return scan.Keys; } }
 
     public bool Press(string action)
     {
@@ -118,6 +121,31 @@ public static class VehicleState
     static string B(bool v) { return v ? "1" : "0"; }
 
     // VS|...: kolejnosc pol opisana w ce/etsnavi/State.cs (Vehicle)
+    // I|termin_min|odpoczynek_min|zarobek|ladunek|kg|spalanie_l_km|zasieg_km|tempomat|tempomat_kmh|ostrzezenia|zlecenie
+    public static string InfoLine(SCSTelemetry d)
+    {
+        var ci = CultureInfo.InvariantCulture;
+        var dash = d.TruckValues.CurrentValues.DashboardValues;
+        var w = dash.WarningValues;
+        string warn = (w.FuelW ? "F" : "") + (w.AdBlue ? "A" : "") + (w.OilPressure ? "O" : "") + (w.WaterTemperature ? "W" : "") +
+                      (w.BatteryVoltage ? "B" : "") + (w.AirPressureEmergency ? "E" : w.AirPressure ? "P" : "");
+        bool job = d.SpecialEventsValues.OnJob;
+        var cargo = d.JobValues.CargoValues;
+        return string.Join("|", new[] {
+            "I",
+            (job ? d.JobValues.RemainingDeliveryTime.Value : -1).ToString(ci),
+            d.CommonValues.NextRestStop.Value.ToString(ci),
+            (job ? d.JobValues.Income : 0).ToString(ci),
+            (job ? (cargo.Name ?? "") : "").Replace("|", " "),
+            (job ? cargo.Mass : 0).ToString("0", ci),
+            dash.FuelValue.AverageConsumption.ToString("0.000", ci),
+            dash.FuelValue.Range.ToString("0", ci),
+            dash.CruiseControl ? "1" : "0",
+            dash.CruiseControlSpeed.Kph.ToString("0", ci),
+            warn,
+            job ? "1" : "0" });
+    }
+
     public static string Line(SCSTelemetry d)
     {
         var ci = CultureInfo.InvariantCulture;

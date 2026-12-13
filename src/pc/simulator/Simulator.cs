@@ -272,6 +272,8 @@ class Truck
 
 static class Program
 {
+    static int simTick;
+
     static int Main(string[] args)
     {
         Lang.Load(System.IO.Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "lang"), Environment.GetEnvironmentVariable("ETSNAVI_LANG") ?? "pl");
@@ -318,6 +320,11 @@ static class Program
                 for (int i = 0; i < sub; i++) truck.Step(dt / sub);
             }
             srv.Broadcast(truck.Line());
+            // przykladowe dane z gry i zdarzenia, zeby bylo widac pasek informacji i banery bez gry
+            if (++simTick % 8 == 0)
+                srv.Broadcast("I|" + Math.Max(0, 300 - simTick / 15) + "|" + Math.Max(0, 420 - simTick / 15) + "|12450|Elektronika|18000|0.310|840|1|80||1");
+            if (simTick == 450) srv.Broadcast("EV|toll|25");
+            if (simTick == 900) srv.Broadcast("EV|refuel|340");
 
             if (sw.ElapsedMilliseconds - lastLog > 10000)
             {
