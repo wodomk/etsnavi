@@ -289,15 +289,12 @@ public class RouteTracker
     // (router oznacza tak miejsca, gdzie glowna droga tylko lagodnie skreca obok bocznego wjazdu).
     static bool Skip(RouteStep s)
     {
-        if (s.Dir == -2) return true;
-        if (s.Dir == -1) return true;     // wlaczenie sie do ruchu: router dodaje je przy wjezdzie na droge, nie jest to manewr do pokazywania
-        if ((s.Dir == 0 || s.Dir == 1 || s.Dir == 11) && !HasLaneChoice(s.Lanes)) return true;
-        // "trzymaj sie pasa" na prostej drodze i rozwidlenia odbijajace o kilka stopni: dane pasow bywaja zle, a to nie sa manewry
-        if (s.Dir == 0) return true;
-        if (s.Keep && Math.Abs(s.Angle) < 12) return true;
-        return false;
+        // pomijamy tylko kroki bez zmiany drogi: koniec poprzedniego odcinka (-2), wlaczenie sie do ruchu (-1)
+        // i jazde prosto przez wezel (0, takze "trzymaj sie pasa": dane pasow na prostej bywaja zle).
+        // Lekkie odbicie od routera (1/11) to prawdziwe rozwidlenie albo zjazd z autostrady, nawet jesli kat jest maly
+        // i brak danych o pasach, wiec zostaje.
+        return s.Dir == -2 || s.Dir == -1 || s.Dir == 0;
     }
-
     // czy jest pas, ktorym NIE nalezy jechac (wtedy podpowiedz pasa ma sens)
     static bool HasLaneChoice(string lanes)
     {
