@@ -109,6 +109,9 @@ static class Program
         Server.Log(Lang.F("srv.keys", string.Join(", ", System.Linq.Enumerable.ToArray(keys.Available)), keys.Profile));
         KbLine = "KB|" + string.Join(",", System.Linq.Enumerable.ToArray(keys.Available));
         Catalog catalog = null;
+        ActivationSpots spots = null;
+        try { spots = new ActivationSpots(System.IO.Path.Combine(root, "data\\parsed")); } catch (Exception) { }
+        bool enterHint = false;
         try { catalog = new Catalog(System.IO.Path.Combine(root, "data\\parsed")); } catch (Exception e) { Server.Log(Lang.F("srv.no_catalog", e.Message)); }
         srv.SetWelcome(new System.Collections.Generic.List<string> { "W|ets2", "L|" + Lang.Code, KbLine });
         srv.OnLine = line =>
@@ -207,6 +210,12 @@ static class Program
             if (se.Ferry && !evFerry) { srv.Broadcast("EV|ferry|" + gp.FerryEvent.SourceName + "|" + gp.FerryEvent.TargetName + "|" + gp.FerryEvent.PayAmount); Server.Log(Lang.F("srv.ev_ferry", gp.FerryEvent.SourceName, gp.FerryEvent.TargetName, gp.FerryEvent.PayAmount)); }
             if (se.Train && !evTrain) { srv.Broadcast("EV|train|" + gp.TrainEvent.SourceName + "|" + gp.TrainEvent.TargetName + "|" + gp.TrainEvent.PayAmount); Server.Log(Lang.F("srv.ev_train", gp.TrainEvent.SourceName, gp.TrainEvent.TargetName, gp.TrainEvent.PayAmount)); }
             if (se.RefuelPayed && !evRefuel) { string l = gp.RefuelEvent.Amount.ToString("0", ci); srv.Broadcast("EV|refuel|" + l); Server.Log(Lang.F("srv.ev_refuel", l)); }
+            // przycisk Enter na nawigacji: tylko gdy ciezarowka stoi przy bramce, porcie, stacji kolejowej albo stacji paliw
+            if (tick % 10 == 0)
+            {
+                bool hint = spots != null && kmh < 3 && spots.Near(x, y);
+                if (hint != enterHint || tick % 100 == 0) { enterHint = hint; srv.Broadcast("EN|" + (hint ? "1" : "0")); }
+            }
             evFined = se.Fined; evToll = se.Tollgate; evFerry = se.Ferry; evTrain = se.Train; evRefuel = se.RefuelPayed;
             Action requestRoute = () =>
             {

@@ -186,11 +186,11 @@ namespace EtsNavi
             try { if (!Speaker.Muted) Speaker.Say("ding"); } catch (Exception) { }
         }
 
-        // Enter (aktywacja w grze: bramka, prom, pociag...): przycisk, gdy ciezarowka stoi
+        // Enter (aktywacja w grze): przycisk, gdy ciezarowka stoi przy bramce, porcie, stacji kolejowej albo paliw (wie to serwer)
         void DrawEnterButton(Graphics g, Telemetry t)
         {
             enterRect = Rectangle.Empty;
-            bool can = State.Keys.ContainsKey("activate");
+            bool can = State.Keys.ContainsKey("activate") && State.EnterHint;
             int now = Environment.TickCount;
             if (!can || t.Speed > 2) { stoppedSince = -1; return; }
             if (stoppedSince < 0) stoppedSince = now;

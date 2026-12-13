@@ -80,6 +80,7 @@ namespace EtsNavi
         public static string World = "";      // "sim" albo "ets2" (linia W|...)
         public static Vehicle Veh;            // ostatni stan pojazdu (null = brak)
         public static InfoData Info;          // dane z gry poza trasa (linia I|)
+        public static bool EnterHint;         // serwer: ciezarowka stoi przy bramce, porcie albo stacji paliw (linia EN|)
         public static List<GameEvent> Events = new List<GameEvent>();   // zdarzenia do pokazania (linia EV|)
         public static Dictionary<string, bool> Keys = new Dictionary<string, bool>();   // akcje z przypisanym klawiszem
         public static Item[] Countries, Cities, Companies;                              // listy do wyboru celu
@@ -264,6 +265,9 @@ namespace EtsNavi
                         inf.Cruise = f[8] == "1"; inf.CruiseKmh = I(f[9]); inf.Warn = f[10]; inf.OnJob = f[11] == "1";
                         Info = inf;
                     }
+                    break;
+                case "EN":
+                    EnterHint = f.Length > 1 && f[1] == "1";
                     break;
                 case "EV":                         // EV|rodzaj|parametry...
                     if (f.Length >= 2)
