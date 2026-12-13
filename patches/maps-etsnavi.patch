@@ -1,0 +1,539 @@
+﻿diff --git a/packages/apis/navigation/domain/actor/generate-routes.ts b/packages/apis/navigation/domain/actor/generate-routes.ts
+index 78afac5..0f044b4 100644
+--- a/packages/apis/navigation/domain/actor/generate-routes.ts
++++ b/packages/apis/navigation/domain/actor/generate-routes.ts
+@@ -6,6 +6,7 @@ import {
+   dot,
+   normalizeRadians,
+   subtract,
++  toSplinePoints,
+ } from '@truckermudgeon/base/geom';
+ import { Preconditions, UnreachableError } from '@truckermudgeon/base/precon';
+ import type { MapDataKeys, MappedDataForKeys } from '@truckermudgeon/io';
+@@ -712,6 +713,32 @@ function getDirectionOnRoad(
+   const roadStartNode = assertExists(nodes.get(road.startNodeUid));
+   const roadEndNode = assertExists(nodes.get(road.endNodeUid));
+ 
++  // etsnavi: kierunek z ksztaltu drogi (spline) w miejscu ciezarowki, bez wagi odleglosci.
++  // Oryginalna ocena (prosta wezel-wezel z waga exp(-d/20 m)) dla dalekich/zakreconych drog dawala 0,
++  // czyli zawsze 'forward' - trasa potrafila startowac w przeciwna strone.
++  {
++    const pts = toSplinePoints(
++      { position: [roadStartNode.x, roadStartNode.y], rotation: roadStartNode.rotation },
++      { position: [roadEndNode.x, roadEndNode.y], rotation: roadEndNode.rotation },
++    );
++    const tx = truck.position.X, tz = truck.position.Z;
++    let bestD = Infinity, dirX = 0, dirZ = 0;
++    for (let i = 0; i < pts.length - 1; i++) {
++      const [ax, az] = pts[i], [bx, bz] = pts[i + 1];
++      const dx = bx - ax, dz = bz - az, l2 = dx * dx + dz * dz;
++      if (l2 === 0) continue;
++      const t = Math.max(0, Math.min(1, ((tx - ax) * dx + (tz - az) * dz) / l2));
++      const d = Math.hypot(ax + t * dx - tx, az + t * dz - tz);
++      if (d < bestD) { bestD = d; dirX = dx; dirZ = dz; }
++    }
++    if (bestD < Infinity) {
++      // heading: 0 = polnoc (-Z), przeciwnie do wskazowek zegara
++      const a = truck.orientation.heading * 2 * Math.PI;
++      const fx = -Math.sin(a), fz = -Math.cos(a);
++      return fx * dirX + fz * dirZ >= 0 ? 'forward' : 'backward';
++    }
++  }
++
+   // TODO generate a proper line string.
+   const roadStartPoint = toLngLat([roadStartNode.x, roadStartNode.y]);
+   const roadEndPoint = toLngLat([roadEndNode.x, roadEndNode.y]);
+diff --git a/packages/apis/navigation/domain/actor/route-step-builder.ts b/packages/apis/navigation/domain/actor/route-step-builder.ts
+index 59133c1..39402a9 100644
+--- a/packages/apis/navigation/domain/actor/route-step-builder.ts
++++ b/packages/apis/navigation/domain/actor/route-step-builder.ts
+@@ -705,11 +705,14 @@ function calculatePrefabManeuver(
+                 const branches = lane.branches.map(({ angle }) =>
+                   toBranchType(angle),
+                 );
++                // etsnavi: pas jest wlasciwy, gdy jedna z jego galezi prowadzi do wyjazdu trasy
++                // (oryginalnie: gdy ma galaz tego samego TYPU co manewr - dawalo zle pasy)
++                const hit = lane.branches.find(
++                  b => b.targetNodeIndex === endNodeIndex,
++                );
+                 return {
+                   branches,
+-                  activeBranch: branches.includes(direction)
+-                    ? direction
+-                    : undefined,
++                  activeBranch: hit ? toBranchType(hit.angle) : undefined,
+                 };
+               }),
+             }
+diff --git a/packages/clis/etsnavi-router/index.ts b/packages/clis/etsnavi-router/index.ts
+new file mode 100644
+index 0000000..c8a3e89
+--- /dev/null
++++ b/packages/clis/etsnavi-router/index.ts
+@@ -0,0 +1,245 @@
++// etsnavi-router: proces routingu dla serwera ETSNavi (pc/server/EtsServer.cs).
++// Korzysta z wyznaczania tras i manewrow z apis/navigation (truckermudgeon/maps).
++//
++// Protokol: JSON w liniach. stdin -> zapytanie, stdout -> odpowiedz (linie zaczynajace sie od '{').
++//   {"id":1,"x":..,"y":..,"z":..,"heading":0..1,"company":"token","city":"token"}
++// Odpowiedz (wspolrzedne gry x, z):
++//   {"id":1,"ok":true,"distance":m,"duration":s,"points":[[x,z],...],
++//    "steps":[{"dir":BranchType,"x":..,"z":..,"dist":m,"text":"..","exit":n,"pointIndex":i},...]}
++//
++// npx tsx packages/clis/etsnavi-router/index.ts <katalog z danymi parsera + europe-graph.json>
++import polyline from '@mapbox/polyline';
++import { fromDir } from '@truckermudgeon/io';
++import {
++  Ets2SelectableDlcs,
++  toEts2DlcGuards,
++} from '@truckermudgeon/map/constants';
++import { fromWgs84ToEts2Coords } from '@truckermudgeon/map/projections';
++import type { Context, Mode } from '@truckermudgeon/map/routing';
++import { findRouteFromKey } from '@truckermudgeon/map/routing';
++import readline from 'node:readline';
++import { generateRoutes } from '../../apis/navigation/domain/actor/generate-routes';
++import { readGraphAndMapData } from '../../apis/navigation/infra/lookups/graph-and-map';
++
++// logi bibliotek ida na stderr, zeby nie mieszaly sie z odpowiedziami
++const log = (...a: unknown[]) => process.stderr.write(a.map(String).join(' ') + '\n');
++console.log = log;
++console.info = log;
++console.warn = log;
++
++const dir = process.argv[2];
++const t0 = Date.now();
++const data = readGraphAndMapData(fromDir(dir), 'europe');
++const routeContext: Context = {
++  nodeLUT: data.tsMapData.nodes,
++  graph: data.graphData.graph,
++  enabledDlcGuards: toEts2DlcGuards(Ets2SelectableDlcs),
++  map: 'europe',
++};
++const routing = {
++  findRouteFromKey: (key: Parameters<typeof findRouteFromKey>[0]) =>
++    Promise.resolve(findRouteFromKey(key, routeContext)),
++};
++const sink = { publish: () => {} };
++const companiesByKey = new Map(
++  data.tsMapData.companies.values().map(c => [`${c.token}.${c.cityToken}`, c]),
++);
++// ---------- znaki drogowe (ETS2): numery drog i kierunki przy manewrach ----------
++// truckermudgeon czyta znaki tylko dla mapy USA, wiec dla Europy robimy to sami.
++const navSignTokens = new Set(
++  [...data.tsMapData.signDescriptions.values()]
++    .filter(d => d.modelDesc.startsWith('/model/sign/navigation'))
++    .map(d => d.token),
++);
++const ROAD_NR = /^(A|E|B|D|S|M|N|R|DK|DW|SS|RN|RV|FV|N|I|II|L|K)\s?-?\d{1,4}[a-z]?$/i;
++interface SignInfo { x: number; y: number; roads: string[]; places: string[] }
++const signGrid = new Map<string, SignInfo[]>();
++const CELL = 500;
++for (const s of data.tsMapData.signs.values()) {
++  if (!navSignTokens.has(s.token)) continue;
++  const roads: string[] = [];
++  const places: string[] = [];
++  for (let t of s.textItems) {
++    t = t.replace(/<br>/gi, ' ').replace(/<[^>]*>/g, '').replace(/\s+/g, ' ').trim();
++    if (!t || t.startsWith('/') || t.startsWith('traffic_rule')) continue;
++    if (ROAD_NR.test(t)) { const r = t.replace(/\s|-/g, '').toUpperCase(); if (!roads.includes(r)) roads.push(r); continue; }
++    if (/\d/.test(t) && !/[a-zà-ž]{3,}/i.test(t)) continue;          // odleglosci, numery zjazdow
++    if (/^\d+\s?(m|km)$/i.test(t) || t.length < 3) continue;
++    if (!/[a-zà-ž]{3,}/i.test(t)) continue;
++    if (!places.includes(t)) places.push(t);
++  }
++  if (!roads.length && !places.length) continue;
++  const k = `${Math.floor(s.x / CELL)},${Math.floor(s.y / CELL)}`;
++  let cell = signGrid.get(k);
++  if (!cell) signGrid.set(k, (cell = []));
++  cell.push({ x: s.x, y: s.y, roads, places });
++}
++log(`znaki nawigacyjne: ${[...signGrid.values()].reduce((a, c) => a + c.length, 0)}`);
++
++// tekst dla manewru w punkcie points[idx] (wspolrzedne gry x, z): znaki przy trasie do 700 m przed manewrem
++function signTextFor(points: number[][], idx: number): string {
++  const back: number[][] = [];
++  let acc = 0;
++  for (let i = idx; i > 0 && acc < 700; i--) {
++    back.push(points[i]);
++    acc += Math.hypot(points[i][0] - points[i - 1][0], points[i][1] - points[i - 1][1]);
++  }
++  if (back.length < 2) return '';
++  const [mx, mz] = points[idx];
++  let best: SignInfo | undefined, bestScore = 0;
++  const cx = Math.floor(mx / CELL), cz = Math.floor(mz / CELL);
++  for (let gx = cx - 2; gx <= cx + 2; gx++)
++    for (let gz = cz - 2; gz <= cz + 2; gz++)
++      for (const s of signGrid.get(`${gx},${gz}`) ?? []) {
++        // odleglosc znaku od trasy przed manewrem
++        let d = Infinity;
++        for (let i = 0; i < back.length - 1; i++) {
++          const [ax, az] = back[i], [bx, bz] = back[i + 1];
++          const dx = bx - ax, dz = bz - az, l2 = dx * dx + dz * dz;
++          let t = l2 ? ((s.x - ax) * dx + (s.y - az) * dz) / l2 : 0;
++          t = Math.max(0, Math.min(1, t));
++          d = Math.min(d, Math.hypot(ax + t * dx - s.x, az + t * dz - s.y));
++        }
++        if (d > 35) continue;
++        const score = s.roads.length * 2 + Math.min(2, s.places.length) - d / 50;
++        if (score > bestScore) { bestScore = score; best = s; }
++      }
++  if (!best) return '';
++  return [...best.roads.slice(0, 2), ...best.places.slice(0, 2)].join(' ');
++}
++
++log(`router gotowy (${((Date.now() - t0) / 1000).toFixed(1)} s)`);
++process.stdout.write(JSON.stringify({ ready: true }) + '\n');
++
++const toGame = (lonLat: [number, number]) => {
++  const [x, z] = fromWgs84ToEts2Coords(lonLat);
++  return [Math.round(x * 10) / 10, Math.round(z * 10) / 10];
++};
++
++interface Req {
++  id: number;
++  x: number;
++  y: number;
++  z: number;
++  heading: number;
++  company: string;
++  city: string;
++  cityName?: string;
++  mode?: Mode;
++}
++
++// cel bez firmy (np. transport specjalny): najblizszy wezel grafu przy srodku firm miasta / srodku miasta
++function cityTargetNode(cityToken: string): bigint | undefined {
++  const city = data.tsMapData.cities.get(cityToken);
++  if (!city) return undefined;
++  const own = [...data.tsMapData.companies.values()].filter(c => c.cityToken === cityToken);
++  const x = own.length ? own.reduce((s, c) => s + c.x, 0) / own.length : city.x;
++  const y = own.length ? own.reduce((s, c) => s + c.y, 0) / own.length : city.y;
++  return data.graphNodeRTree.findClosest(x, y).node.uid;
++}
++
++async function handle(req: Req) {
++  let toNodeUid: bigint | undefined;
++  if (req.company) {
++    toNodeUid = companiesByKey.get(`${req.company}.${req.city}`)?.nodeUid;
++  }
++  if (toNodeUid == null && req.city) toNodeUid = cityTargetNode(req.city);
++  if (toNodeUid == null && req.cityName) {
++    const n = req.cityName.toLowerCase();
++    const c = [...data.tsMapData.cities.values()].find(
++      c => c.name.toLowerCase() === n || (c.nameLocalized ?? '').toLowerCase() === n,
++    );
++    if (c) toNodeUid = cityTargetNode(c.token);
++  }
++  if (toNodeUid == null) return { id: req.id, ok: false, error: `nieznany cel ${req.company}.${req.city}` };
++  const company = { nodeUid: toNodeUid };
++
++  const zero = { X: 0, Y: 0, Z: 0 };
++  const truck = {
++    speed: { value: 0, kph: 0, mph: 0 },
++    position: { X: req.x, Y: req.y, Z: req.z },
++    orientation: { heading: req.heading },
++    acceleration: {
++      linearVelocity: zero,
++      linearAcceleration: zero,
++      angularVelocity: zero,
++      angularAcceleration: zero,
++    },
++  };
++  const routes = await generateRoutes(company.nodeUid, [req.mode ?? 'fastest'], {
++    graphAndMapData: data as never,
++    routing: routing as never,
++    truck,
++    domainEventSink: sink as never,
++  });
++  const route = routes[0];
++  if (!route) return { id: req.id, ok: false, error: 'brak trasy' };
++
++  const points: number[][] = [];
++  const steps: unknown[] = [];
++  for (const seg of route.segments) {
++    for (const step of seg.steps) {
++      const geom = polyline.decode(step.geometry) as [number, number][];
++      const m = step.maneuver;
++      const [x, z] = toGame(m.lonLat);
++      steps.push({
++        dir: m.direction,
++        x,
++        z,
++        dist: Math.round(step.distanceMeters),
++        text: m.banner?.text ?? '',
++        exit: 'roundaboutExitNumber' in m ? m.roundaboutExitNumber : 0,
++        pointIndex: points.length,
++        // pasy: dla kazdego pasa (od lewej) mozliwe kierunki i kierunek wlasciwy (lub null)
++        lanes: m.laneHint
++          ? m.laneHint.lanes.map(l => ({ b: l.branches, a: l.activeBranch ?? null }))
++          : null,
++      });
++      for (const p of geom) {
++        const g = toGame(p);
++        const last = points.at(-1);
++        if (!last || Math.hypot(last[0] - g[0], last[1] - g[1]) > 0.5) points.push(g);
++      }
++    }
++  }
++  // nazwy drog / kierunki ze znakow (poza celem, gdzie jest nazwa firmy)
++  for (const s of steps as { dir: number; text: string; pointIndex: number }[]) {
++    if (s.dir === -3 || s.dir === -2 || s.text) continue;
++    s.text = signTextFor(points, Math.min(s.pointIndex, points.length - 1));
++  }
++
++  return {
++    id: req.id,
++    ok: true,
++    distance: Math.round(route.distanceMeters),
++    duration: Math.round(route.duration),
++    points,
++    steps,
++  };
++}
++
++const rl = readline.createInterface({ input: process.stdin });
++rl.on('line', async line => {
++  // .NET dokleja BOM UTF-8 na poczatku strumienia stdin
++  line = line.replace(/^﻿/, '').trim();
++  if (!line) return;
++  let req: Req;
++  try {
++    req = JSON.parse(line) as Req;
++  } catch (e) {
++    log('trasa ?: zle zapytanie', JSON.stringify(line.slice(0, 80)), e);
++    return;
++  }
++  const start = Date.now();
++  let res;
++  try {
++    res = await handle(req);
++  } catch (e) {
++    res = { id: req.id, ok: false, error: e instanceof Error ? e.message : String(e) };
++  }
++  log(`trasa ${req.id}: ${res.ok ? 'ok' : res.error} (${Date.now() - start} ms)`);
++  process.stdout.write(JSON.stringify(res) + '\n');
++});
++
++// serwer (proces nadrzedny) zniknal - stdin zamkniety, konczymy, zeby nie zostawal osierocony router
++rl.on('close', () => process.exit(0));
+diff --git a/packages/clis/generator/geo-json/normalize.ts b/packages/clis/generator/geo-json/normalize.ts
+index 533887f..42e23cc 100644
+--- a/packages/clis/generator/geo-json/normalize.ts
++++ b/packages/clis/generator/geo-json/normalize.ts
+@@ -60,7 +60,12 @@ function createNormalizeCoordinates(
+   map: 'usa' | 'europe',
+   decimalPoints?: number,
+ ) {
+-  const tx = map === 'usa' ? fromAtsCoordsToWgs84 : fromEts2CoordsToWgs84;
++  // etsnavi: ETSNAVI_RAW_COORDS=1 zostawia wspolrzedne gry (x, z) zamiast WGS84
++  const tx = process.env.ETSNAVI_RAW_COORDS
++    ? (p: Position): Position => [p[0], p[1]]
++    : map === 'usa'
++      ? fromAtsCoordsToWgs84
++      : fromEts2CoordsToWgs84;
+   return (p: number[]): Position => {
+     Preconditions.checkArgument(
+       p.length === 2,
+diff --git a/packages/clis/parser/game-files/cityhash-js.ts b/packages/clis/parser/game-files/cityhash-js.ts
+new file mode 100644
+index 0000000..43d8e58
+--- /dev/null
++++ b/packages/clis/parser/game-files/cityhash-js.ts
+@@ -0,0 +1,120 @@
++// etsnavi: CityHash64 w wersji 1.0 (jak w packages/clis/parser/cityhash/city.cc), w czystym TS na BigInt.
++// Zastepuje natywny addon 'cityhash' (do jego budowy potrzebny jest Python + node-gyp).
++const M = (1n << 64n) - 1n;
++const k0 = 0xc3a5c85c97cb3127n;
++const k1 = 0xb492b66fbe98f273n;
++const k2 = 0x9ae16a3b2f90404fn;
++const k3 = 0xc949d7c7509e6557n;
++const kMul = 0x9ddfea08eb382d69n;
++
++const add = (a: bigint, b: bigint) => (a + b) & M;
++const sub = (a: bigint, b: bigint) => (a - b) & M;
++const mul = (a: bigint, b: bigint) => (a * b) & M;
++const rot = (v: bigint, s: number) =>
++  s === 0 ? v : ((v >> BigInt(s)) | (v << BigInt(64 - s))) & M;
++const shiftMix = (v: bigint) => v ^ (v >> 47n);
++
++function hashLen16(u: bigint, v: bigint): bigint {
++  let a = mul(u ^ v, kMul);
++  a ^= a >> 47n;
++  let b = mul(v ^ a, kMul);
++  b ^= b >> 47n;
++  return mul(b, kMul);
++}
++
++export function city64(str: string): bigint {
++  const s = Buffer.from(str, 'utf8');
++  const f64 = (o: number) => s.readBigUInt64LE(o);
++  const f32 = (o: number) => BigInt(s.readUInt32LE(o));
++  const len = s.length;
++  const L = BigInt(len);
++
++  if (len <= 16) {
++    if (len > 8) {
++      const a = f64(0);
++      const b = f64(len - 8);
++      return hashLen16(a, rot(add(b, L), len)) ^ b;
++    }
++    if (len >= 4) {
++      const a = f32(0);
++      return hashLen16(add(L, (a << 3n) & M), f32(len - 4));
++    }
++    if (len > 0) {
++      const a = BigInt(s[0]!), b = BigInt(s[len >> 1]!), c = BigInt(s[len - 1]!);
++      const y = (a + (b << 8n)) & 0xffffffffn;
++      const z = (L + (c << 2n)) & 0xffffffffn;
++      return mul(shiftMix(mul(y, k2) ^ mul(z, k3)), k2);
++    }
++    return k2;
++  }
++  if (len <= 32) {
++    const a = mul(f64(0), k1);
++    const b = f64(8);
++    const c = mul(f64(len - 8), k2);
++    const d = mul(f64(len - 16), k0);
++    return hashLen16(
++      add(add(rot(sub(a, b), 43), rot(c, 30)), d),
++      add(sub(add(a, rot(b ^ k3, 20)), c), L),
++    );
++  }
++  if (len <= 64) {
++    let z = f64(24);
++    let a = add(f64(0), mul(add(L, f64(len - 16)), k0));
++    let b = rot(add(a, z), 52);
++    let c = rot(a, 37);
++    a = add(a, f64(8));
++    c = add(c, rot(a, 7));
++    a = add(a, f64(16));
++    const vf = add(a, z);
++    const vs = add(add(b, rot(a, 31)), c);
++    a = add(f64(16), f64(len - 32));
++    z = f64(len - 8);
++    b = rot(add(a, z), 52);
++    c = rot(a, 37);
++    a = add(a, f64(len - 24));
++    c = add(c, rot(a, 7));
++    a = add(a, f64(len - 16));
++    const wf = add(a, z);
++    const ws = add(add(b, rot(a, 31)), c);
++    const r = shiftMix(add(mul(add(vf, ws), k2), mul(add(wf, vs), k0)));
++    return mul(shiftMix(add(mul(r, k0), vs)), k2);
++  }
++
++  const weak = (o: number, a: bigint, b: bigint): [bigint, bigint] => {
++    const w = f64(o), x = f64(o + 8), y = f64(o + 16), z = f64(o + 24);
++    a = add(a, w);
++    b = rot(add(add(b, a), z), 21);
++    const c = a;
++    a = add(a, x);
++    a = add(a, y);
++    b = add(b, rot(a, 44));
++    return [add(a, z), add(b, c)];
++  };
++
++  let x = f64(len - 40);
++  let y = add(f64(len - 16), f64(len - 56));
++  let z = hashLen16(add(f64(len - 48), L), f64(len - 24));
++  let v = weak(len - 64, L, z);
++  let w = weak(len - 32, add(y, k1), x);
++  x = add(mul(x, k1), f64(0));
++
++  let rem = (len - 1) & ~63;
++  let o = 0;
++  do {
++    x = mul(rot(add(add(add(x, y), v[0]), f64(o + 8)), 37), k1);
++    y = mul(rot(add(add(y, v[1]), f64(o + 48)), 42), k1);
++    x ^= w[1];
++    y = add(y, add(v[0], f64(o + 40)));
++    z = mul(rot(add(z, w[0]), 33), k1);
++    v = weak(o, mul(v[1], k1), add(x, w[0]));
++    w = weak(o + 32, add(z, w[1]), add(y, f64(o + 16)));
++    const t = z; z = x; x = t;
++    o += 64;
++    rem -= 64;
++  } while (rem !== 0);
++
++  return hashLen16(
++    add(add(hashLen16(v[0], w[0]), mul(shiftMix(y), k1)), z),
++    add(hashLen16(v[1], w[1]), x),
++  );
++}
+diff --git a/packages/clis/parser/game-files/cityhash-test.ts b/packages/clis/parser/game-files/cityhash-test.ts
+new file mode 100644
+index 0000000..a48cbfa
+--- /dev/null
++++ b/packages/clis/parser/game-files/cityhash-test.ts
+@@ -0,0 +1,18 @@
++// etsnavi: test CityHash64 na prawdziwym archiwum version.scs
++import { city64 } from './cityhash-js';
++import { ScsArchive } from './scs-archive';
++
++const a = new ScsArchive(
++  'C:/Program Files (x86)/Steam/steamapps/common/Euro Truck Simulator 2/version.scs',
++  'version.scs',
++);
++console.log('valid', a.isValid());
++const e = a.parseEntries();
++for (const name of ['', 'version.sii', '/version.sii']) {
++  console.log(JSON.stringify(name), city64(name).toString(16),
++    'dir', !!e.directories.get(name), 'file', !!e.files.get(name));
++}
++// wypisz hashe wpisow
++// eslint-disable-next-line @typescript-eslint/no-explicit-any
++const anyE = e as any;
++console.log(Object.keys(anyE.files));
+diff --git a/packages/clis/parser/game-files/map-files-parser.ts b/packages/clis/parser/game-files/map-files-parser.ts
+index b65d4c8..e3b97d4 100644
+--- a/packages/clis/parser/game-files/map-files-parser.ts
++++ b/packages/clis/parser/game-files/map-files-parser.ts
+@@ -404,7 +404,18 @@ function parseIconMatFiles(map: 'usa' | 'europe', entries: Entries) {
+     // .dds pixel data. Assume that the concrete instance of the FileEntry for
+     // the .tobj file is an ScsArchiveTobjFile, whose .read() returns a complete
+     // header-ful .dds file.
+-    pngs.set(key, parseDds(tobj.read(), sdfAuxData.get(key)));
++    try {
++      pngs.set(key, parseDds(tobj.read(), sdfAuxData.get(key)));
++    } catch (e) {
++      // etsnavi: bez natywnego gdeflate nie dekodujemy tekstur - zostaje sam klucz ikony
++      pngs.set(key, Buffer.alloc(0));
++    }
++  }
++  if ([0, 1, 2, 3].some(i => !pngs.get(`${map}-map${i}`)?.length)) {
++    logger.warn('etsnavi: pomijam ikony PNG (brak gdeflate)');
++    for (const [k, v] of [...pngs]) if (!v.length) pngs.delete(k);
++    // zostaw klucze (sluza do filtrowania POI), ale bez danych do zapisu
++    return new Map([...tobjPaths.keys()].map(k => [k, Buffer.alloc(0)]));
+   }
+ 
+   const mapPngs = [0, 1, 2, 3].map(i =>
+diff --git a/packages/clis/parser/game-files/scs-archive.ts b/packages/clis/parser/game-files/scs-archive.ts
+index 3188ae4..9707671 100644
+--- a/packages/clis/parser/game-files/scs-archive.ts
++++ b/packages/clis/parser/game-files/scs-archive.ts
+@@ -10,15 +10,15 @@ import { DdsHeader } from './dds-parser';
+ import { MappedNumber, uint64le } from './restructure-helpers';
+ const require = createRequire(import.meta.url);
+ 
+-// eslint-disable-next-line @typescript-eslint/no-unsafe-call
+-const { city64 } = require('bindings')('cityhash') as {
+-  city64: (s: string) => bigint;
+-};
+-
+-// eslint-disable-next-line @typescript-eslint/no-unsafe-call
+-const { gdeflate } = require('bindings')('gdeflate') as {
+-  gdeflate: (inBuffer: ArrayBuffer, outBuffer: ArrayBuffer) => number;
+-};
++// etsnavi: CityHash64 w czystym TS zamiast modulu natywnego (brak Pythona do node-gyp)
++import { city64 } from './cityhash-js';
++
++// etsnavi: modul natywny ladowany leniwie (potrzebny tylko dla tekstur GDeflate)
++const gdeflate = (inBuffer: ArrayBuffer, outBuffer: ArrayBuffer): number =>
++  // eslint-disable-next-line @typescript-eslint/no-unsafe-call
++  (require('bindings')('gdeflate') as {
++    gdeflate: (inBuffer: ArrayBuffer, outBuffer: ArrayBuffer) => number;
++  }).gdeflate(inBuffer, outBuffer);
+ 
+ const FileHeader = new r.Struct({
+   magic: new r.String(4),

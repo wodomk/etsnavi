@@ -1,0 +1,102 @@
+# ETSNavi auf dem Navi: Deutsch
+# Schlüssel=Text, \n = Zeilenumbruch, {0} {1} = eingefügte Werte. Bildschirm 480x272: Beschriftungen kurz halten.
+
+menu.button=Menü
+menu.title=Menü
+menu.vehicle=Lkw
+menu.vehicle.sub=Schalter
+menu.info=Lkw-Status
+menu.info.sub=Kraftstoff, Ladung
+menu.dest=Ziel
+menu.dest.pick=auswählen
+menu.dest.job=Auftrag: {0}
+menu.settings=Einstellungen
+menu.settings.sub=Lautstärke, Ansicht
+menu.voice=Ansagen
+menu.map=Karte
+menu.map.sub=zurück
+voice.on=ein
+voice.off=aus
+
+veh.title=Lkw
+veh.lights=Licht
+veh.lights.low=Abblendlicht
+veh.lights.park=Standlicht
+veh.high=Fernlicht
+veh.beacon=Rundumlicht
+veh.hazard=Warnblinker
+veh.wipers=Scheibenwischer
+veh.cruise=Tempomat
+veh.cruise.down=Tempomat -
+veh.cruise.up=Tempomat +
+veh.retarder.down=Retarder -
+veh.retarder.up=Retarder +
+veh.parkbrake=Feststellbremse
+veh.engine=Motor
+veh.difflock=Diff.-Sperre
+veh.liftaxle=Liftachse
+veh.motorbrake=Motorbremse
+veh.horn=Hupe
+veh.flash=Lichthupe
+veh.quicksave=Schnellspeichern
+veh.screenshot=Screenshot
+veh.nokey=keine Taste
+
+info.title=Lkw-Status
+info.nodata=Keine Daten vom Spiel
+info.fuel=Kraftstoff
+info.fuel.val={0} / {1} l   Reichweite {2} km
+info.adblue=AdBlue
+info.adblue.val={0} / {1} l
+info.air=Luftdruck
+info.air.val={0} psi
+info.temps=Öl, Wasser
+info.temps.val={0} °C, {1} °C
+info.damage=Schaden
+info.damage.truck=Zugmaschine {0}%
+info.damage.trailer=Auflieger {0}%
+info.cargo=Ladung
+info.cargo.val={0}  {1} t   Schaden {2}%
+info.odo=Kilometerstand
+
+dest.country=Ziel: Land
+dest.city=Ziel: Stadt
+dest.in=Ziel: {0}
+dest.center=Stadtmitte
+dest.cancel=Abbrechen
+list.loading=Wird geladen...
+
+set.title=Einstellungen
+set.vol.down=Lautstärke -
+set.vol.up=Lautstärke +
+set.view=3D-Ansicht
+set.view.tilt=geneigt
+set.view.top=von oben
+set.fps=FPS-Anzeige
+set.fps.on=sichtbar
+set.fps.off=ausgeblendet
+
+wait.connected=Verbunden, warte auf Daten...
+wait.hint=Starten Sie ETSNavi oder den Simulator am PC.
+lost.title=Keine Verbindung zum PC
+lost.sub=USB-Kabel prüfen (ActiveSync-Modus). Verbinde erneut...
+lost.nodata=Keine Daten vom Spiel
+lost.nodata.sub=Das Spiel ist beendet oder der PC-Server startet neu.
+net.connecting=Verbinde mit {0}:{1}...
+net.connected=Verbunden
+net.refused=Warte auf den ETSNavi-Server am PC...\nDas PC-Programm ist beendet oder startet neu.
+net.nohost=Keine Verbindung zum PC.\nUSB-Kabel im ActiveSync-Modus anschließen.
+net.error=Keine Verbindung zum PC, neuer Versuch...\nNetzwerkfehler {0}.
+net.broken=Verbindung zum PC unterbrochen, neuer Versuch...
+
+map.offmap=außerhalb der Karte
+top.free=Freie Fahrt
+days=Mo,Di,Mi,Do,Fr,Sa,So
+num.dec=,
+unit.m={0} m
+unit.km={0} km
+unit.kmh=km/h
+unit.speed={0} km/h
+unit.min={0} min
+unit.hmin={0} h {1} min
+unit.rpm={0} U/min

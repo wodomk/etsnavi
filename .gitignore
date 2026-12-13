@@ -1,0 +1,22 @@
+# --- wyniki budowania ---
+bin/
+out/
+dist/
+*.pdb
+
+# --- pobierane / generowane przez setup.ps1 i prepare-data.ps1 (nie wolno ich rozpowszechniac albo sa za duze) ---
+third_party/
+data/
+ref/
+node_modules/
+
+
+# --- lokalne ---
+.claude/
+etsnavi.ini
+*.log
+
+# zbudowane narzedzia
+*.exe
+*.dll
+

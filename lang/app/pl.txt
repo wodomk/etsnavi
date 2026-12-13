@@ -1,0 +1,329 @@
+# ETSNavi: program na PC, serwer, symulator, wezel agentow. Jezyk: polski.
+# Linie "klucz=tekst". {0}, {1}... to wstawiane wartosci, \n to nowa linia.
+
+# --- serwer ---
+srv.started=Serwer gry działa na porcie {0}. Czekam na ETS2 z wtyczką telemetrii.
+srv.fake=Tryb testowy: pozycja {0} {1}
+srv.telemetry_error=Błąd telemetrii: {0}
+srv.router_failed=Nie udało się uruchomić wyznaczania tras: {0}
+srv.router_ready=Wyznaczanie tras gotowe
+srv.router_exit=Wyznaczanie tras zakończyło pracę
+srv.router_loading=Wyznaczanie tras jeszcze się wczytuje
+srv.router_timeout=Wyznaczanie tras nie odpowiedziało w 30 s. Ponawiam.
+srv.voice=Lektor: {0}
+srv.keys=Klawisze z profilu gry: {0} ({1})
+srv.no_catalog=Brak listy celów: {0}
+srv.key_pressed=Nawigacja: {0}
+srv.key_missing=Nawigacja: {0} (ta czynność nie ma klawisza w grze)
+srv.manual_cancel=Cel ręczny anulowany
+srv.manual_dest=Cel ręczny: {0}
+srv.manual_reached=Cel ręczny osiągnięty
+srv.game_on=Gra połączona
+srv.game_off=Brak gry
+srv.route=Trasa: {0} km, {1} manewrów
+srv.no_route=Brak trasy: {0}
+srv.no_job=Brak zlecenia
+srv.job=Zlecenie do: {0}
+srv.off_route=Zjazd z trasy ({0} m). Przeliczam.
+srv.status={0:0} km/h  x={1:0} y={2:0} kurs={3:0}  limit {4}  nawigacji {5}{6}
+srv.paused=(pauza)
+srv.nav_connected=Nawigacja połączona: {0}
+srv.nav_disconnected=Nawigacja rozłączona
+srv.nav_error=Błąd na nawigacji: {0}
+srv.handler_error=Błąd obsługi „{0}”: {1}
+srv.quit_sent=Wysłano nawigacji polecenie zamknięcia
+srv.quit_noconn=Nawigacja się nie połączyła
+
+# --- manewry (tekst na nawigacji) ---
+man.keep_right=Trzymaj się prawej
+man.keep_left=Trzymaj się lewej
+man.slight_left=Lekko w lewo
+man.left=Skręć w lewo
+man.sharp_left=Ostro w lewo
+man.uturn=Zawróć
+man.slight_right=Lekko w prawo
+man.right=Skręć w prawo
+man.sharp_right=Ostro w prawo
+man.merge=Włącz się do ruchu
+man.finish=Cel
+man.ferry=Prom
+man.roundabout_exit=Na rondzie {0}. zjazd
+man.roundabout=Rondo
+man.keep_lane=Trzymaj się pasa
+man.straight=Prosto
+man.dest=Cel: {0}
+
+# --- symulator ---
+sim.started=Symulator na porcie {0}: trasa {1:0.0} km, {2} manewrów, {3} Hz
+sim.keys=Klawisze: q koniec (zamyka też nawigację), p pauza, +/- tempo, r od nowa
+sim.paused=Pauza
+sim.driving=Jazda
+sim.speed=Tempo x{0}
+sim.restart=Trasa od nowa
+sim.status={0:0} km/h  przejechane {1:0.00} z {2:0.00} km  nawigacji {3}
+
+# --- wezel agentow ---
+hub.started=Węzeł agentów: nawigacje na porcie {0}, polecenia na 127.0.0.1:{1}
+hub.agent=Agent połączony: {0} ({1})
+
+# --- program: ogolne ---
+app.tagline=nawigacja do ETS2
+app.root=Katalog programu: {0}
+app.agent_none=Agent nie połączony
+app.agent=Agent: {0}
+app.running=Serwer działa
+app.nav_connected=Nawigacja połączona
+app.already=ETSNavi już działa. Ikona jest w zasobniku obok zegara.
+app.tray_show=Pokaż
+app.tray_toggle=Uruchom albo zatrzymaj serwer
+app.tray_quit=Zakończ
+app.tray_bg_title=ETSNavi działa dalej
+app.tray_bg_text=Serwer pracuje w tle. Zamkniesz go z menu ikony obok zegara.
+app.restart_lang=Język zmieni się po ponownym uruchomieniu programu. Uruchomić teraz?
+
+# --- menu ---
+nav.drive=Jazda
+nav.device=Nawigacja
+nav.voice=Lektor
+nav.settings=Ustawienia
+
+# --- Jazda ---
+drive.title=Jazda
+drive.lead=Uruchom grę i podłącz nawigację kablem USB.
+drive.start=Uruchom serwer
+drive.stop=Zatrzymaj serwer
+drive.sim=Test bez gry
+drive.sim_stop=Zatrzymaj symulator
+drive.log=Dziennik
+drive.stats=Pokazuj statystyki rysowania
+st.ets2=ETS2
+st.sim=Symulator
+st.sim_state=sztuczna trasa
+st.server_off=serwer wyłączony
+st.game_on=gra działa
+st.game_wait=czekam na grę
+st.pc=Komputer
+st.pc_sim=symulator działa
+st.pc_off=serwer zatrzymany
+st.pc_ready=serwer i trasy gotowe
+st.pc_error=trasy nie działają\nsprawdź Ustawienia
+st.pc_loading=wczytuję sieć dróg...
+st.nav=Nawigacja
+st.nav_on=połączona
+st.nav_off=podłącz kabel USB\n(tryb ActiveSync)
+st.fps={0} kl./s
+log.server_stopped=Serwer zatrzymany
+log.no_server=Brak bin\EtsServer.exe. Zbuduj program poleceniem build.ps1.
+log.port_busy=Port 47001 jest zajęty. Zamykam stary serwer albo symulator.
+log.port_still=Port 47001 nadal zajęty. Symulator spróbuje ponownie.
+log.sim_stopped=Symulator zatrzymany
+log.sim_started=Symulator: sztuczna trasa, nawigacja jedzie bez uruchomionej gry
+log.restarting=Zakończył się (kod {0}). Uruchamiam ponownie za 3 s.
+log.wait=Poczekaj, trwa poprzednia operacja
+log.error=Błąd: {0}
+
+# --- Nawigacja (wgrywanie) ---
+dev.title=Nawigacja
+dev.lead=Wgraj ETSNavi, mapę i lektora na urządzenie z Windows CE.
+dev.how=Jak połączyć
+dev.m_agent=Kabel, przez agenta
+dev.m_rapi=Kabel, przez ActiveSync
+dev.m_disk=Pamięć USB
+dev.h_agent=Najszybciej. Działa, gdy ETSNavi jest już na nawigacji, bo agent wgrywa się razem z nią. Gdy agenta jeszcze nie ma, program sam użyje ActiveSync.
+dev.h_rapi=Na pierwsze wgranie, gdy nawigacja ma działający ActiveSync (np. Modecom). Podłącz ją kablem w trybie ActiveSync.
+dev.h_disk=Nawigacja podłączona jako dysk (tryb pamięci USB). Wolno, ale działa zawsze, także tam, gdzie ActiveSync jest zepsuty.
+dev.folder=Folder na nawigacji
+dev.folder_cue=puste pole: wykryj automatycznie
+dev.detect=Wykryj
+dev.what=Co wgrać
+dev.app=Aplikacja
+dev.map=Mapa
+dev.voice=Lektor
+dev.gfx=Grafiki
+dev.all=Pierwszy raz? Zaznacz wszystko
+dev.upload=Wgraj na nawigację
+dev.note=Po pierwszym wgraniu ustaw w nawigacji ścieżkę programu nawigacji na etsnavi\etsnavi.exe. Wtedy przycisk „Nawigacja” w jej menu uruchomi ETSNavi. Postęp widać w dzienniku na stronie Jazda.
+dev.not_found=Nie znaleziono nawigacji. Sprawdź kabel i tryb USB.
+dev.found=Folder na nawigacji: {0}
+dev.not_found_box=Nie znaleziono nawigacji. Sprawdź kabel i tryb USB (ActiveSync) albo wybierz „Pamięć USB”.
+dev.via_rapi=Agent nie odpowiada, ale ActiveSync działa. Wgrywam przez ActiveSync, agent wgra się przy okazji.
+dev.closing=Zamykam ETSNavi na nawigacji (do 15 s)...
+dev.ok_box=Wgrano na nawigację ({0}).
+dev.fail_box=Nie udało się wgrać. Szczegóły są w dzienniku.
+dep.missing=Brak pliku {0}
+dep.nothing=Nic nie wybrano
+dep.start={0} plików do {1} ({2})
+dep.disk_done=Gotowe. Odłącz nawigację i ustaw w niej ścieżkę nawigacji na etsnavi\etsnavi.exe.
+dep.agent_busy=Plik ceagent.exe jest w użyciu, zostaje obecna wersja
+dep.failed_file=Nie wgrano {0}
+dep.progress={0} z {1}
+dep.failed=Błędy przy {0} plikach. Czy aplikacja na nawigacji nadal działa i czy jest połączenie?
+dep.done=Gotowe
+
+# --- Lektor ---
+voice.title=Lektor
+voice.lead=Nagrania głosu do komunikatów nawigacji.
+voice.intro=Lektor to nagrania głosu, z których nawigacja składa komunikaty, np. „Za trzysta metrów skręć w prawo”. Nie możemy dołączyć ich do programu, bo należą do producentów nawigacji. Dodajesz je z własnych plików. Bez lektora nawigacja pokazuje komunikaty tylko na ekranie.
+voice.add_am=Dodaj głos z AutoMapy
+voice.add_tt=Dodaj głosy TomTom
+voice.where=AutoMapa: plik .voice, np. „Kinga (pl).voice”. Znajdziesz go na karcie SD nawigacji z AutoMapą (folder AutoMapa\Voices) albo w AutoMapie na PC.\nTomTom: folder z plikami .vif i .chk, np. z paczki głosów TomTom. Wybrany głos wgrasz na stronie Nawigacja.
+voice.none=Brak głosów
+voice.none_detail=Dodaj głos przyciskiem powyżej. Do tego czasu nawigacja prowadzi bez komunikatów głosowych.
+voice.used=(używany)
+voice.am=Głos z AutoMapy, {0} nagrań
+voice.tt=Głos TomTom, {0} nagrań
+voice.use=Używaj
+voice.play=Odsłuchaj
+voice.selected=Lektor: {0}. Wgraj go na nawigację (strona Nawigacja, przełącznik Lektor).
+voice.pick_am=Wybierz plik głosu AutoMapy
+voice.filter_am=Głos AutoMapy (*.voice)|*.voice|Wszystkie pliki|*.*
+voice.pick_tt=Wybierz folder z głosami TomTom (pliki .vif i .chk)
+voice.added=Dodano głos: {0}
+voice.add_fail=Nie udało się rozpakować głosu. Czy to plik .voice z AutoMapy?
+voice.added_tt=Dodano głosy TomTom
+voice.add_tt_fail=Nie udało się rozpakować głosów. Czy w folderze są pliki .vif i .chk?
+voice.npm=Instaluję dekoder dźwięku (npm install)...
+
+# --- Ustawienia ---
+set.title=Ustawienia
+set.lead=Co jest gotowe, a czego brakuje. Kreator instalacji przeprowadzi przez brakujące kroki.
+set.language=Język
+set.autostart=Uruchamiaj ETSNavi razem z Windows (ikona obok zegara)
+set.server_at_start=Włączaj serwer od razu po starcie programu
+set.wizard=Otwórz kreator instalacji
+set.fix=Napraw w kreatorze
+
+# --- kreator ---
+wiz.window=Instalacja ETSNavi
+wiz.title=Instalacja
+wiz.back=Wstecz
+wiz.next=Dalej
+wiz.finish=Zakończ
+wiz.recheck=Sprawdź ponownie
+wiz.ok=Gotowe
+wiz.optional=Opcjonalne
+wiz.todo=Do zrobienia
+wiz.running=Trwa... {0}
+wiz.done=Zakończono.
+wiz.done_err=Zakończono z błędem.
+wiz.run=Uruchamiam: {0}
+wiz.rc_ok=Zakończono
+wiz.rc_err=Zakończono z błędem (kod {0}). Szczegóły są powyżej.
+wiz.missing_script=Brak pliku {0}
+wiz.check_error=Błąd sprawdzania: {0}
+wiz.busy_close=Zadanie jeszcze trwa. Zamknąć kreator? Zadanie będzie działać dalej w tle.
+wiz.shortcut_fail=Nie udało się utworzyć skrótu: {0}
+wiz.lang.title=Język
+wiz.lang.why=Wybierz język programu i nawigacji. Zmienisz go później w Ustawieniach.
+wiz.lang.ok=Wybrany język: {0}
+wiz.last.title=Prawie gotowe
+wiz.last.all=Wszystko przygotowane. Podłącz nawigację w trybie ActiveSync, wgraj na nią ETSNavi (strona Nawigacja) i uruchom grę.
+wiz.last.some=Zostało kroków do zrobienia: {0} (czerwone na liście po lewej). Możesz wrócić do nich później ze strony Ustawienia.
+wiz.last.step=Skróty i gotowe
+wiz.desktop=Utwórz skrót na pulpicie
+wiz.startmenu=Dodaj ETSNavi do menu Start
+wiz.shortcut_desc=ETSNavi, nawigacja do Euro Truck Simulator 2
+
+wiz.game.title=Gra i wtyczka telemetrii
+wiz.game.why=Wtyczka scs-telemetry.dll (darmowa, z projektu RenCloud) przekazuje z gry pozycję ciężarówki, prędkość i cel zlecenia. Przy pierwszym uruchomieniu gra zapyta o zgodę na wtyczki SDK. Wybierz wtedy OK.
+wiz.game.nogame=Nie znaleziono Euro Truck Simulator 2 w bibliotekach Steam. Zainstaluj grę przez Steam i sprawdź ponownie.
+wiz.game.noplugin=Gra: {0}\nWtyczki jeszcze nie ma.
+wiz.game.ok=Wtyczka zainstalowana w {0}
+wiz.game.install=Zainstaluj wtyczkę
+wiz.game.installed=Zainstalowano wtyczkę: {0}
+wiz.game.installed_admin=Zainstalowano wtyczkę (jako administrator): {0}
+wiz.game.copy_fail=Nie udało się skopiować wtyczki do {0}
+wiz.game.no_source=Brak pliku {0}. Zbuduj program poleceniem build.ps1.
+
+wiz.wmdc.title=Połączenie z nawigacją
+wiz.wmdc.why=Nawigacja łączy się z komputerem kablem USB przez ActiveSync. W Windows 10 i 11 nazywa się to Windows Mobile Device Center (WMDC). Microsoft już go nie rozwija, więc instaluje się go ręcznie, a ETSNavi poprawia jego ustawienia, żeby połączenie się nie zrywało.
+wiz.wmdc.none=Brak Windows Mobile Device Center. Instrukcja jest pod przyciskiem poniżej.
+wiz.wmdc.untuned=WMDC jest zainstalowane, ale wymaga poprawki ustawień (potrzebne uprawnienia administratora).
+wiz.wmdc.ok=Windows Mobile Device Center zainstalowane i poprawione.
+wiz.wmdc.fix=Popraw ustawienia
+wiz.wmdc.how=Jak zainstalować WMDC
+wiz.wmdc.fixed=Ustawienia poprawione. Podłącz nawigację ponownie.
+wiz.wmdc.fix_fail=Nie udało się. Czy okno administratora zostało anulowane?
+
+wiz.node.title=Node.js i Git
+wiz.node.why=Node.js wyznacza trasy (ETSNavi korzysta z otwartego projektu truckermudgeon/maps), a Git pobiera jego kod. Oba są darmowe. Przyciski zainstalują je przez menedżer pakietów Windows (winget).
+wiz.node.ok=Node.js {0}, {1}
+wiz.node.no_node=Brak Node.js.
+wiz.node.has_node=Node.js {0}.
+wiz.node.no_git=Brak Gita.
+wiz.node.install_node=Zainstaluj Node.js
+wiz.node.install_git=Zainstaluj Git
+wiz.node.site=Strona Node.js
+
+wiz.router.title=Wyznaczanie tras
+wiz.router.why=Pobiera z GitHuba kod wyznaczania tras (truckermudgeon/maps, licencja GPL) i nanosi na niego poprawki ETSNavi. Jednorazowo, około minuty, ok. 400 MB.
+wiz.router.ok=Zainstalowane w third_party\maps.
+wiz.router.missing=Jeszcze nie pobrane.
+wiz.router.run=Pobierz i przygotuj
+
+wiz.map.title=Mapa z Twojej gry
+wiz.map.why=Mapa na nawigację i sieć dróg do wyznaczania tras powstają z plików Twojej kopii ETS2. Nie wolno ich rozpowszechniać, więc każdy tworzy je u siebie. Trwa 10-20 minut i potrzebuje ok. 12 GB pamięci RAM. Po aktualizacji mapy w grze (nowe DLC) zrób to ponownie.
+wiz.map.ok=Mapa i sieć dróg gotowe (data\map, data\parsed).
+wiz.map.no_map=Brak mapy na nawigację.
+wiz.map.no_graph=Brak sieci dróg do tras.
+wiz.map.need_router=Najpierw przygotuj wyznaczanie tras (krok 5).
+wiz.map.run=Przygotuj mapę
+wiz.map.rerun=Przygotuj ponownie
+
+wiz.voice.title=Lektor
+wiz.voice.why=Lektor to nagrania głosu, z których nawigacja składa komunikaty, np. „Za trzysta metrów skręć w prawo”. Należą do producentów nawigacji, więc dodajesz je z własnych plików: z AutoMapy plik .voice (np. „Kinga (pl).voice” z folderu AutoMapa\Voices na karcie SD) albo folder głosów TomTom (.vif i .chk). Możesz to pominąć, nawigacja będzie wtedy milczeć.
+wiz.voice.none=Brak głosów. Nawigacja będzie prowadzić bez komunikatów głosowych.
+wiz.voice.ok=Głosy: {0}. Wybierasz je na stronie Lektor.
+wiz.voice.more= i {0} innych
+
+wiz.device.title=Program na nawigację
+wiz.device.why=ETSNavi na nawigacji to osobny program dla Windows CE. W paczce z wydaniem jest gotowy. Jeśli budujesz ETSNavi ze źródeł, potrzebne są biblioteki .NET Compact Framework, które kreator skopiuje z podłączonej nawigacji.
+wiz.device.ok=Gotowy (bin\device).
+wiz.device.missing=Jeszcze nie zbudowany.
+wiz.device.build=Zbuduj
+
+# --- log sources ---
+src.etsnavi=program
+src.serwer=serwer
+src.agent=agent
+src.symulator=symulator
+src.wgrywanie=wgrywanie
+src.lektor=lektor
+src.kreator=kreator
+src.wykrywanie=wykrywanie
+
+# --- setup.ps1, prepare-data.ps1 ---
+setup.step_router=Wyznaczanie tras (truckermudgeon/maps)
+setup.need=Brak programu „{0}”. {1}
+setup.need_git=Zainstaluj Git: https://git-scm.com
+setup.need_node=Zainstaluj Node.js 20 lub nowszy: https://nodejs.org
+setup.clone_fail=Nie udało się pobrać repozytorium maps
+setup.no_commit=W repozytorium maps nie ma wersji {0}
+setup.patch_fail=Nie udało się nanieść patches\maps-etsnavi.patch
+setup.patched=Naniesiono poprawki ETSNavi
+setup.already_patched=Poprawki ETSNavi są już naniesione
+setup.npm_fail=npm install nie powiódł się
+setup.step_sdk=Wtyczka telemetrii SCS SDK
+setup.ok=OK
+setup.step_cf=Biblioteki .NET Compact Framework 3.5 (do budowania programu na nawigację)
+setup.cf_present=Już są
+setup.cf_copied=Skopiowano z nawigacji do {0}
+setup.cf_fail=Nie udało się skopiować bibliotek z nawigacji. Podłącz nawigację z .NET CF 3.5 w trybie ActiveSync i uruchom setup.ps1 ponownie albo zbuduj tylko część na PC poleceniem build.ps1 -NoDevice.
+setup.step_voice=Narzędzia lektora
+setup.done=Gotowe. Dalej: prepare-data.ps1 (mapa z gry), build.ps1, bin\ETSNavi.exe
+prep.need_router=Brak wyznaczania tras. Najpierw uruchom setup.ps1.
+prep.no_game=Nie znaleziono gry. Podaj folder z plikami .scs: -GameDir <folder>
+prep.step1=1/5 Czytanie plików gry: {0}
+prep.step2=2/5 Sieć dróg (graf do wyznaczania tras)
+prep.step3=3/5 Ronda
+prep.step4=4/5 Drogi (GeoJSON we współrzędnych gry)
+prep.step5=5/5 Mapa na nawigację (europe.bin)
+prep.tsx_fail=Błąd w: tsx {0}
+prep.mkmap_fail=Błąd przy budowaniu mapy na nawigację
+prep.map_done=Mapa: data\map\europe.bin ({0:N1} MB)
+prep.step_am=Głos z AutoMapy do data\voices\{0}
+prep.am_fail=Nie udało się rozpakować głosu
+prep.step_tt=Głosy TomTom do data\voices
+prep.tt_need=Brak paczek narzędzi lektora. Uruchom setup.ps1.
+prep.tt_fail=Nie udało się rozpakować głosów
+prep.done=Gotowe. Wgraj mapę i lektora na nawigację w ETSNavi.exe (strona Nawigacja).

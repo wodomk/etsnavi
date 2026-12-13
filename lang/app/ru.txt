@@ -1,0 +1,329 @@
+# ETSNavi: программа для ПК, сервер, симулятор, хаб агентов. Язык: русский.
+# Строки «ключ=текст». {0}, {1}... обозначают подставляемые значения, \n означает новую строку.
+
+# --- сервер ---
+srv.started=Игровой сервер работает на порту {0}. Ожидание ETS2 с плагином телеметрии.
+srv.fake=Тестовый режим: позиция {0} {1}
+srv.telemetry_error=Ошибка телеметрии: {0}
+srv.router_failed=Не удалось запустить прокладку маршрутов: {0}
+srv.router_ready=Прокладка маршрутов готова
+srv.router_exit=Прокладка маршрутов остановлена
+srv.router_loading=Прокладка маршрутов ещё загружается
+srv.router_timeout=Прокладка маршрутов не ответила за 30 с. Повторная попытка.
+srv.voice=Голос: {0}
+srv.keys=Клавиши из профиля игры: {0} ({1})
+srv.no_catalog=Нет списка пунктов назначения: {0}
+srv.key_pressed=Навигация: {0}
+srv.key_missing=Навигация: {0} (в игре на это действие не назначена клавиша)
+srv.manual_cancel=Выбранный пункт назначения отменён
+srv.manual_dest=Выбранный пункт назначения: {0}
+srv.manual_reached=Выбранный пункт назначения достигнут
+srv.game_on=Игра подключена
+srv.game_off=Нет игры
+srv.route=Маршрут: {0} км, манёвров: {1}
+srv.no_route=Нет маршрута: {0}
+srv.no_job=Нет заказа
+srv.job=Заказ до: {0}
+srv.off_route=Съезд с маршрута ({0} м). Перестроение.
+srv.status={0:0} км/ч  x={1:0} y={2:0} курс={3:0}  ограничение {4}  устройств {5}{6}
+srv.paused=(пауза)
+srv.nav_connected=Навигатор подключён: {0}
+srv.nav_disconnected=Навигатор отключён
+srv.nav_error=Ошибка на навигаторе: {0}
+srv.handler_error=Ошибка обработки «{0}»: {1}
+srv.quit_sent=Навигатору отправлена команда закрытия
+srv.quit_noconn=Навигатор не подключился
+
+# --- манёвры (текст на навигаторе) ---
+man.keep_right=Держитесь правее
+man.keep_left=Держитесь левее
+man.slight_left=Плавно налево
+man.left=Поверните налево
+man.sharp_left=Резко налево
+man.uturn=Развернитесь
+man.slight_right=Плавно направо
+man.right=Поверните направо
+man.sharp_right=Резко направо
+man.merge=Перестройтесь в поток
+man.finish=Пункт назначения
+man.ferry=Паром
+man.roundabout_exit=На кольце съезд {0}
+man.roundabout=Круговое движение
+man.keep_lane=Держитесь своей полосы
+man.straight=Прямо
+man.dest=Пункт назначения: {0}
+
+# --- симулятор ---
+sim.started=Симулятор на порту {0}: маршрут {1:0.0} км, манёвров: {2}, {3} Гц
+sim.keys=Клавиши: q выход (закрывает и навигатор), p пауза, +/- скорость, r заново
+sim.paused=Пауза
+sim.driving=Движение
+sim.speed=Скорость x{0}
+sim.restart=Маршрут начат заново
+sim.status={0:0} км/ч  пройдено {1:0.00} из {2:0.00} км  устройств {3}
+
+# --- хаб агентов ---
+hub.started=Хаб агентов: устройства на порту {0}, команды на 127.0.0.1:{1}
+hub.agent=Агент подключён: {0} ({1})
+
+# --- программа: общее ---
+app.tagline=навигация для ETS2
+app.root=Папка программы: {0}
+app.agent_none=Агент не подключён
+app.agent=Агент: {0}
+app.running=Сервер работает
+app.nav_connected=Навигатор подключён
+app.already=ETSNavi уже запущена. Её значок находится в трее рядом с часами.
+app.tray_show=Показать
+app.tray_toggle=Запустить или остановить сервер
+app.tray_quit=Выход
+app.tray_bg_title=ETSNavi продолжает работать
+app.tray_bg_text=Сервер работает в фоне. Закрыть его можно через меню значка в трее рядом с часами.
+app.restart_lang=Язык сменится после перезапуска программы. Перезапустить сейчас?
+
+# --- меню ---
+nav.drive=Поездка
+nav.device=Навигатор
+nav.voice=Голос
+nav.settings=Настройки
+
+# --- Поездка ---
+drive.title=Поездка
+drive.lead=Запустите игру и подключите навигатор USB-кабелем.
+drive.start=Запустить сервер
+drive.stop=Остановить сервер
+drive.sim=Проверить без игры
+drive.sim_stop=Остановить симулятор
+drive.log=Журнал
+drive.stats=Показывать статистику отрисовки
+st.ets2=ETS2
+st.sim=Симулятор
+st.sim_state=симуляция маршрута
+st.server_off=сервер выключен
+st.game_on=игра запущена
+st.game_wait=ожидание игры
+st.pc=Компьютер
+st.pc_sim=симулятор работает
+st.pc_off=сервер остановлен
+st.pc_ready=сервер и маршруты готовы
+st.pc_error=маршруты не работают\nпроверьте Настройки
+st.pc_loading=загрузка дорожной сети...
+st.nav=Навигатор
+st.nav_on=подключён
+st.nav_off=подключите USB-кабель\n(режим ActiveSync)
+st.fps={0} кадр/с
+log.server_stopped=Сервер остановлен
+log.no_server=Нет файла bin\EtsServer.exe. Соберите программу с помощью build.ps1.
+log.port_busy=Порт 47001 занят. Закрываю старый сервер или симулятор.
+log.port_still=Порт 47001 всё ещё занят. Симулятор попробует снова.
+log.sim_stopped=Симулятор остановлен
+log.sim_started=Симулятор: симуляция маршрута, навигатор едет без игры
+log.restarting=Процесс завершился (код {0}). Перезапуск через 3 с.
+log.wait=Подождите, предыдущая операция ещё выполняется
+log.error=Ошибка: {0}
+
+# --- Навигатор (копирование) ---
+dev.title=Навигатор
+dev.lead=Скопируйте ETSNavi, карту и голос на устройство с Windows CE.
+dev.how=Способ подключения
+dev.m_agent=Кабель, через агента
+dev.m_rapi=Кабель, через ActiveSync
+dev.m_disk=USB-накопитель
+dev.h_agent=Самый быстрый. Работает, когда ETSNavi уже есть на устройстве, потому что агент устанавливается вместе с ней. Если агента ещё нет, программа сама использует ActiveSync.
+dev.h_rapi=Для первой установки на устройство с рабочим ActiveSync (например, Modecom). Подключите его кабелем в режиме ActiveSync.
+dev.h_disk=Устройство подключено как диск (режим USB-накопителя). Медленно, но работает всегда, даже если ActiveSync не работает.
+dev.folder=Папка на устройстве
+dev.folder_cue=оставьте пустым для автоопределения
+dev.detect=Определить
+dev.what=Что копировать
+dev.app=Программа
+dev.map=Карта
+dev.voice=Голос
+dev.gfx=Графика
+dev.all=Первый раз? Выберите всё
+dev.upload=Копировать на устройство
+dev.note=После первой установки укажите на устройстве путь к программе навигации: etsnavi\etsnavi.exe. Тогда кнопка «Навигация» будет запускать ETSNavi. Ход копирования виден в журнале на странице «Поездка».
+dev.not_found=Навигатор не найден. Проверьте кабель и режим USB.
+dev.found=Папка на устройстве: {0}
+dev.not_found_box=Навигатор не найден. Проверьте кабель и режим USB (ActiveSync) или выберите «USB-накопитель».
+dev.via_rapi=Агент не отвечает, но ActiveSync работает. Копирую через ActiveSync, заодно установлю агента.
+dev.closing=Закрываю ETSNavi на устройстве (до 15 с)...
+dev.ok_box=Скопировано на устройство ({0}).
+dev.fail_box=Не удалось скопировать. Подробности в журнале.
+dep.missing=Нет файла {0}
+dep.nothing=Ничего не выбрано
+dep.start=Файлов: {0}, в {1} ({2})
+dep.disk_done=Готово. Отключите устройство и укажите в нём путь к навигации: etsnavi\etsnavi.exe.
+dep.agent_busy=ceagent.exe занят, остаётся текущая версия
+dep.failed_file=Не скопирован: {0}
+dep.progress={0} из {1}
+dep.failed=Ошибки в файлах: {0}. Программа на устройстве ещё запущена? Устройство подключено?
+dep.done=Готово
+
+# --- Голос ---
+voice.title=Голос
+voice.lead=Записи для голосовых подсказок навигатора.
+voice.intro=Голос состоит из записей, из которых навигация складывает подсказки вроде «Через триста метров поверните направо». Мы не можем поставлять их вместе с программой, потому что они принадлежат производителям навигации, поэтому вы добавляете их из своих файлов. Без голоса навигатор показывает подсказки только на экране.
+voice.add_am=Добавить голос AutoMapa
+voice.add_tt=Добавить голоса TomTom
+voice.where=AutoMapa: файл .voice, например «Kinga (pl).voice». Он есть на SD-карте устройства с AutoMapa (папка AutoMapa\Voices) или в AutoMapa для ПК.\nTomTom: папка с файлами .vif и .chk, например из пакета голосов TomTom. Скопируйте выбранный голос на устройство на странице «Навигатор».
+voice.none=Нет голосов
+voice.none_detail=Добавьте голос кнопкой выше. До тех пор навигация ведёт без голосовых подсказок.
+voice.used=(используется)
+voice.am=Голос AutoMapa, записей: {0}
+voice.tt=Голос TomTom, записей: {0}
+voice.use=Выбрать
+voice.play=Прослушать
+voice.selected=Голос: {0}. Скопируйте его на устройство (страница «Навигатор», переключатель «Голос»).
+voice.pick_am=Выберите файл голоса AutoMapa
+voice.filter_am=Голос AutoMapa (*.voice)|*.voice|Все файлы|*.*
+voice.pick_tt=Выберите папку с голосами TomTom (файлы .vif и .chk)
+voice.added=Голос добавлен: {0}
+voice.add_fail=Не удалось распаковать голос. Это файл .voice из AutoMapa?
+voice.added_tt=Голоса TomTom добавлены
+voice.add_tt_fail=Не удалось распаковать голоса. В папке есть файлы .vif и .chk?
+voice.npm=Установка аудиодекодера (npm install)...
+
+# --- Настройки ---
+set.title=Настройки
+set.lead=Что готово и чего не хватает. Мастер настройки проведёт вас по недостающим шагам.
+set.language=Язык
+set.autostart=Запускать ETSNavi вместе с Windows (значок рядом с часами)
+set.server_at_start=Запускать сервер сразу при открытии программы
+set.wizard=Открыть мастер настройки
+set.fix=Исправить в мастере
+
+# --- мастер ---
+wiz.window=Настройка ETSNavi
+wiz.title=Настройка
+wiz.back=Назад
+wiz.next=Далее
+wiz.finish=Готово
+wiz.recheck=Проверить снова
+wiz.ok=Готово
+wiz.optional=Необязательно
+wiz.todo=Нужно сделать
+wiz.running=Выполняется... {0}
+wiz.done=Завершено.
+wiz.done_err=Завершено с ошибкой.
+wiz.run=Запуск: {0}
+wiz.rc_ok=Завершено
+wiz.rc_err=Завершено с ошибкой (код {0}). Подробности выше.
+wiz.missing_script=Нет файла {0}
+wiz.check_error=Проверка не удалась: {0}
+wiz.busy_close=Задача ещё выполняется. Закрыть мастер? Задача продолжит работу в фоне.
+wiz.shortcut_fail=Не удалось создать ярлык: {0}
+wiz.lang.title=Язык
+wiz.lang.why=Выберите язык программы и навигации. Его можно изменить позже в Настройках.
+wiz.lang.ok=Выбранный язык: {0}
+wiz.last.title=Почти готово
+wiz.last.all=Всё готово. Подключите навигатор в режиме ActiveSync, скопируйте на него ETSNavi (страница «Навигатор») и запустите игру.
+wiz.last.some=Осталось шагов: {0} (отмечены красным в списке слева). К ним можно вернуться позже со страницы «Настройки».
+wiz.last.step=Ярлыки и завершение
+wiz.desktop=Создать ярлык на рабочем столе
+wiz.startmenu=Добавить ETSNavi в меню «Пуск»
+wiz.shortcut_desc=ETSNavi, навигация для Euro Truck Simulator 2
+
+wiz.game.title=Игра и плагин телеметрии
+wiz.game.why=Плагин scs-telemetry.dll (бесплатный, из проекта RenCloud) передаёт из игры положение грузовика, скорость и пункт назначения заказа. При первом запуске игра спросит, разрешить ли плагины SDK. Нажмите OK.
+wiz.game.nogame=Euro Truck Simulator 2 не найдена в ваших библиотеках Steam. Установите игру через Steam и проверьте снова.
+wiz.game.noplugin=Игра: {0}\nПлагин ещё не установлен.
+wiz.game.ok=Плагин установлен в {0}
+wiz.game.install=Установить плагин
+wiz.game.installed=Плагин установлен: {0}
+wiz.game.installed_admin=Плагин установлен (от имени администратора): {0}
+wiz.game.copy_fail=Не удалось скопировать плагин в {0}
+wiz.game.no_source=Нет файла {0}. Соберите программу с помощью build.ps1.
+
+wiz.wmdc.title=Связь с устройством
+wiz.wmdc.why=Навигатор подключается к компьютеру USB-кабелем через ActiveSync. В Windows 10 и 11 это называется Windows Mobile Device Center (WMDC). Microsoft его больше не развивает, поэтому он устанавливается вручную, а ETSNavi исправляет его настройки, чтобы связь не обрывалась.
+wiz.wmdc.none=Нет Windows Mobile Device Center. Инструкция по кнопке ниже.
+wiz.wmdc.untuned=WMDC установлен, но его настройки нужно исправить (нужны права администратора).
+wiz.wmdc.ok=Windows Mobile Device Center установлен и настроен.
+wiz.wmdc.fix=Исправить настройки
+wiz.wmdc.how=Как установить WMDC
+wiz.wmdc.fixed=Настройки исправлены. Переподключите навигатор.
+wiz.wmdc.fix_fail=Не получилось. Окно администратора было отменено?
+
+wiz.node.title=Node.js и Git
+wiz.node.why=Node.js прокладывает маршруты (ETSNavi использует открытый проект truckermudgeon/maps), а Git скачивает его код. Оба бесплатны. Кнопки устанавливают их через менеджер пакетов Windows (winget).
+wiz.node.ok=Node.js {0}, {1}
+wiz.node.no_node=Нет Node.js.
+wiz.node.has_node=Node.js {0}.
+wiz.node.no_git=Нет Git.
+wiz.node.install_node=Установить Node.js
+wiz.node.install_git=Установить Git
+wiz.node.site=Сайт Node.js
+
+wiz.router.title=Прокладка маршрутов
+wiz.router.why=Скачивает код прокладки маршрутов с GitHub (truckermudgeon/maps, лицензия GPL) и применяет к нему изменения ETSNavi. Один раз, около минуты, примерно 400 МБ.
+wiz.router.ok=Установлено в third_party\maps.
+wiz.router.missing=Ещё не скачано.
+wiz.router.run=Скачать и подготовить
+
+wiz.map.title=Карта из вашей игры
+wiz.map.why=Карта для навигатора и дорожная сеть для прокладки маршрутов создаются из файлов вашей копии ETS2. Распространять их нельзя, поэтому каждый собирает их у себя. Это занимает 10-20 минут и требует около 12 ГБ ОЗУ. Повторите после обновления карты в игре (новое DLC).
+wiz.map.ok=Карта и дорожная сеть готовы (data\map, data\parsed).
+wiz.map.no_map=Нет карты для навигатора.
+wiz.map.no_graph=Нет дорожной сети для маршрутов.
+wiz.map.need_router=Сначала подготовьте прокладку маршрутов (шаг 5).
+wiz.map.run=Собрать карту
+wiz.map.rerun=Собрать заново
+
+wiz.voice.title=Голос
+wiz.voice.why=Голос состоит из записей, из которых навигация складывает подсказки вроде «Через триста метров поверните направо». Они принадлежат производителям навигации, поэтому вы добавляете их из своих файлов: файл .voice из AutoMapa (например, «Kinga (pl).voice» из папки AutoMapa\Voices на SD-карте) или папку с голосами TomTom (.vif и .chk). Этот шаг можно пропустить, тогда навигация будет молчать.
+wiz.voice.none=Нет голосов. Навигация ведёт без голосовых подсказок.
+wiz.voice.ok=Голоса: {0}. Выберите их на странице «Голос».
+wiz.voice.more= и ещё {0}
+
+wiz.device.title=Программа для навигатора
+wiz.device.why=ETSNavi на навигаторе является отдельной программой для Windows CE. Она уже есть в готовом пакете релиза. Если вы собираете ETSNavi из исходников, нужны библиотеки .NET Compact Framework, которые мастер скопирует с подключённого устройства.
+wiz.device.ok=Готово (bin\device).
+wiz.device.missing=Ещё не собрано.
+wiz.device.build=Собрать
+
+# --- log sources ---
+src.etsnavi=программа
+src.serwer=сервер
+src.agent=агент
+src.symulator=симулятор
+src.wgrywanie=загрузка
+src.lektor=голос
+src.kreator=мастер
+src.wykrywanie=поиск
+
+# --- setup.ps1, prepare-data.ps1 ---
+setup.step_router=Прокладка маршрутов (truckermudgeon/maps)
+setup.need=Не найдена программа «{0}». {1}
+setup.need_git=Установите Git: https://git-scm.com
+setup.need_node=Установите Node.js 20 или новее: https://nodejs.org
+setup.clone_fail=Не удалось скачать репозиторий maps
+setup.no_commit=В репозитории maps нет версии {0}
+setup.patch_fail=Не удалось применить patches\maps-etsnavi.patch
+setup.patched=Изменения ETSNavi применены
+setup.already_patched=Изменения ETSNavi уже применены
+setup.npm_fail=Ошибка npm install
+setup.step_sdk=Плагин телеметрии SCS SDK
+setup.ok=OK
+setup.step_cf=Библиотеки .NET Compact Framework 3.5 (для сборки программы навигатора)
+setup.cf_present=Уже есть
+setup.cf_copied=Скопировано с навигатора в {0}
+setup.cf_fail=Не удалось скопировать библиотеки с навигатора. Подключите навигатор с .NET CF 3.5 в режиме ActiveSync и снова запустите setup.ps1 или соберите только часть для ПК командой build.ps1 -NoDevice.
+setup.step_voice=Инструменты для голосов
+setup.done=Готово. Дальше: prepare-data.ps1 (карта из игры), build.ps1, bin\ETSNavi.exe
+prep.need_router=Нет прокладки маршрутов. Сначала запустите setup.ps1.
+prep.no_game=Игра не найдена. Укажите папку с файлами .scs: -GameDir <папка>
+prep.step1=1/5 Чтение файлов игры: {0}
+prep.step2=2/5 Дорожная сеть (граф для прокладки маршрутов)
+prep.step3=3/5 Кольцевые развязки
+prep.step4=4/5 Дороги (GeoJSON в координатах игры)
+prep.step5=5/5 Карта для навигатора (europe.bin)
+prep.tsx_fail=Ошибка в: tsx {0}
+prep.mkmap_fail=Ошибка при создании карты для навигатора
+prep.map_done=Карта: data\map\europe.bin ({0:N1} МБ)
+prep.step_am=Голос AutoMapa в data\voices\{0}
+prep.am_fail=Не удалось распаковать голос
+prep.step_tt=Голоса TomTom в data\voices
+prep.tt_need=Нет пакетов инструментов для голосов. Запустите setup.ps1.
+prep.tt_fail=Не удалось распаковать голоса
+prep.done=Готово. Скопируйте карту и голос на навигатор в ETSNavi.exe (страница «Навигатор»).

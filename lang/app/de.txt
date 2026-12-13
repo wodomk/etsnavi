@@ -1,0 +1,329 @@
+# ETSNavi: PC-Programm, Server, Simulator, Agent-Hub. Sprache: Deutsch.
+# Zeilen „Schlüssel=Text“. {0}, {1}... sind eingefügte Werte, \n ist ein Zeilenumbruch.
+
+# --- Server ---
+srv.started=Spielserver läuft auf Port {0}. Warte auf ETS2 mit dem Telemetrie-Plugin.
+srv.fake=Testmodus: Position {0} {1}
+srv.telemetry_error=Telemetriefehler: {0}
+srv.router_failed=Routenplanung konnte nicht gestartet werden: {0}
+srv.router_ready=Routenplanung bereit
+srv.router_exit=Routenplanung beendet
+srv.router_loading=Routenplanung wird noch geladen
+srv.router_timeout=Routenplanung hat nicht innerhalb von 30 s geantwortet. Neuer Versuch.
+srv.voice=Stimme: {0}
+srv.keys=Tasten aus dem Spielprofil: {0} ({1})
+srv.no_catalog=Keine Zielliste: {0}
+srv.key_pressed=Navigation: {0}
+srv.key_missing=Navigation: {0} (dieser Aktion ist im Spiel keine Taste zugewiesen)
+srv.manual_cancel=Manuelles Ziel abgebrochen
+srv.manual_dest=Manuelles Ziel: {0}
+srv.manual_reached=Manuelles Ziel erreicht
+srv.game_on=Spiel verbunden
+srv.game_off=Kein Spiel
+srv.route=Route: {0} km, {1} Manöver
+srv.no_route=Keine Route: {0}
+srv.no_job=Kein Auftrag
+srv.job=Auftrag nach: {0}
+srv.off_route=Route verlassen ({0} m). Route wird neu berechnet.
+srv.status={0:0} km/h  x={1:0} y={2:0} Kurs={3:0}  Limit {4}  Geräte {5}{6}
+srv.paused=(pausiert)
+srv.nav_connected=Navi verbunden: {0}
+srv.nav_disconnected=Navi getrennt
+srv.nav_error=Fehler auf dem Navi: {0}
+srv.handler_error=Fehler bei der Verarbeitung von „{0}“: {1}
+srv.quit_sent=Befehl zum Beenden an das Navi gesendet
+srv.quit_noconn=Das Navi hat sich nicht verbunden
+
+# --- Manöver (Text auf dem Navi) ---
+man.keep_right=Rechts halten
+man.keep_left=Links halten
+man.slight_left=Leicht links abbiegen
+man.left=Links abbiegen
+man.sharp_left=Scharf links abbiegen
+man.uturn=Bitte wenden
+man.slight_right=Leicht rechts abbiegen
+man.right=Rechts abbiegen
+man.sharp_right=Scharf rechts abbiegen
+man.merge=Einfädeln
+man.finish=Ziel
+man.ferry=Fähre
+man.roundabout_exit=Im Kreisverkehr {0}. Ausfahrt
+man.roundabout=Kreisverkehr
+man.keep_lane=Spur halten
+man.straight=Geradeaus
+man.dest=Ziel: {0}
+
+# --- Simulator ---
+sim.started=Simulator auf Port {0}: Route {1:0.0} km, {2} Manöver, {3} Hz
+sim.keys=Tasten: q Beenden (schließt auch das Navi), p Pause, +/- Tempo, r Neustart
+sim.paused=Pausiert
+sim.driving=Fahrt
+sim.speed=Tempo x{0}
+sim.restart=Route neu gestartet
+sim.status={0:0} km/h  gefahren {1:0.00} von {2:0.00} km  Geräte {3}
+
+# --- Agent-Hub ---
+hub.started=Agent-Hub: Geräte auf Port {0}, Befehle auf 127.0.0.1:{1}
+hub.agent=Agent verbunden: {0} ({1})
+
+# --- Programm: Allgemein ---
+app.tagline=Navigation für ETS2
+app.root=Programmordner: {0}
+app.agent_none=Agent nicht verbunden
+app.agent=Agent: {0}
+app.running=Server läuft
+app.nav_connected=Navi verbunden
+app.already=ETSNavi läuft bereits. Das Symbol befindet sich im Infobereich neben der Uhr.
+app.tray_show=Anzeigen
+app.tray_toggle=Server starten oder stoppen
+app.tray_quit=Beenden
+app.tray_bg_title=ETSNavi läuft weiter
+app.tray_bg_text=Der Server arbeitet im Hintergrund. Beenden Sie ihn über das Menü des Symbols neben der Uhr.
+app.restart_lang=Die Sprache wird nach einem Neustart des Programms geändert. Jetzt neu starten?
+
+# --- Menü ---
+nav.drive=Fahren
+nav.device=Navi
+nav.voice=Stimme
+nav.settings=Einstellungen
+
+# --- Fahren ---
+drive.title=Fahren
+drive.lead=Starten Sie das Spiel und verbinden Sie das Navi per USB-Kabel.
+drive.start=Server starten
+drive.stop=Server stoppen
+drive.sim=Ohne Spiel testen
+drive.sim_stop=Simulator stoppen
+drive.log=Protokoll
+drive.stats=Zeichenstatistik anzeigen
+st.ets2=ETS2
+st.sim=Simulator
+st.sim_state=simulierte Route
+st.server_off=Server aus
+st.game_on=Spiel läuft
+st.game_wait=warte auf das Spiel
+st.pc=Computer
+st.pc_sim=Simulator läuft
+st.pc_off=Server gestoppt
+st.pc_ready=Server und Routen bereit
+st.pc_error=Routen funktionieren nicht\nEinstellungen prüfen
+st.pc_loading=Straßennetz wird geladen...
+st.nav=Navi
+st.nav_on=verbunden
+st.nav_off=USB-Kabel anschließen\n(ActiveSync-Modus)
+st.fps={0} fps
+log.server_stopped=Server gestoppt
+log.no_server=bin\EtsServer.exe fehlt. Erstellen Sie das Programm mit build.ps1.
+log.port_busy=Port 47001 ist belegt. Der alte Server oder Simulator wird beendet.
+log.port_still=Port 47001 ist weiterhin belegt. Der Simulator versucht es erneut.
+log.sim_stopped=Simulator gestoppt
+log.sim_started=Simulator: simulierte Route, das Navi fährt ohne Spiel
+log.restarting=Beendet (Code {0}). Neustart in 3 s.
+log.wait=Bitte warten, der vorherige Vorgang läuft noch
+log.error=Fehler: {0}
+
+# --- Navi (Übertragung) ---
+dev.title=Navi
+dev.lead=Kopieren Sie ETSNavi, die Karte und die Stimme auf Ihr Windows-CE-Gerät.
+dev.how=Verbindungsart
+dev.m_agent=Kabel, über Agent
+dev.m_rapi=Kabel, über ActiveSync
+dev.m_disk=USB-Speicher
+dev.h_agent=Am schnellsten. Funktioniert, sobald ETSNavi auf dem Gerät ist, da der Agent zusammen damit installiert wird. Ist noch kein Agent vorhanden, verwendet das Programm automatisch ActiveSync.
+dev.h_rapi=Für die Erstinstallation auf einem Gerät mit funktionierendem ActiveSync (z. B. Modecom). Verbinden Sie es per Kabel im ActiveSync-Modus.
+dev.h_disk=Gerät als Laufwerk verbunden (USB-Speichermodus). Langsam, funktioniert aber immer, auch wenn ActiveSync nicht geht.
+dev.folder=Ordner auf dem Gerät
+dev.folder_cue=leer lassen für automatische Erkennung
+dev.detect=Erkennen
+dev.what=Was kopieren
+dev.app=Programm
+dev.map=Karte
+dev.voice=Stimme
+dev.gfx=Grafiken
+dev.all=Zum ersten Mal? Alles auswählen
+dev.upload=Auf das Gerät kopieren
+dev.note=Stellen Sie nach der Erstinstallation auf dem Gerät den Pfad des Navigationsprogramms auf etsnavi\etsnavi.exe ein. Die Taste „Navigation“ startet dann ETSNavi. Der Fortschritt wird im Protokoll auf der Seite „Fahren“ angezeigt.
+dev.not_found=Kein Navi gefunden. Prüfen Sie das Kabel und den USB-Modus.
+dev.found=Ordner auf dem Gerät: {0}
+dev.not_found_box=Kein Navi gefunden. Prüfen Sie das Kabel und den USB-Modus (ActiveSync) oder wählen Sie „USB-Speicher“.
+dev.via_rapi=Der Agent antwortet nicht, aber ActiveSync funktioniert. Es wird über ActiveSync kopiert, der Agent wird dabei installiert.
+dev.closing=ETSNavi wird auf dem Gerät beendet (bis zu 15 s)...
+dev.ok_box=Auf das Gerät kopiert ({0}).
+dev.fail_box=Kopieren fehlgeschlagen. Details finden Sie im Protokoll.
+dep.missing=Datei {0} fehlt
+dep.nothing=Nichts ausgewählt
+dep.start={0} Dateien nach {1} ({2})
+dep.disk_done=Fertig. Trennen Sie das Gerät und stellen Sie den Navigationspfad auf etsnavi\etsnavi.exe ein.
+dep.agent_busy=ceagent.exe wird verwendet, die aktuelle Version bleibt erhalten
+dep.failed_file=Nicht kopiert: {0}
+dep.progress={0} von {1}
+dep.failed=Fehler bei {0} Dateien. Läuft das Programm noch auf dem Gerät, und ist es verbunden?
+dep.done=Fertig
+
+# --- Stimme ---
+voice.title=Stimme
+voice.lead=Aufnahmen für die Sprachansagen des Navis.
+voice.intro=Die Stimme ist ein Satz von Aufnahmen, aus denen das Navi Ansagen wie „In dreihundert Metern rechts abbiegen“ zusammensetzt. Wir können sie nicht mit dem Programm ausliefern, da sie den Navi-Herstellern gehören. Sie fügen sie daher aus Ihren eigenen Dateien hinzu. Ohne Stimme zeigt das Navi alle Hinweise nur auf dem Bildschirm.
+voice.add_am=AutoMapa-Stimme hinzufügen
+voice.add_tt=TomTom-Stimmen hinzufügen
+voice.where=AutoMapa: eine .voice-Datei, z. B. „Kinga (pl).voice“. Sie befindet sich auf der SD-Karte eines Geräts mit AutoMapa (Ordner AutoMapa\Voices) oder in AutoMapa für PC.\nTomTom: ein Ordner mit .vif- und .chk-Dateien, z. B. aus einem TomTom-Stimmenpaket. Kopieren Sie die gewählte Stimme auf der Seite „Navi“ auf das Gerät.
+voice.none=Keine Stimmen
+voice.none_detail=Fügen Sie über die Schaltfläche oben eine Stimme hinzu. Bis dahin führt Sie das Navi ohne Sprachansagen.
+voice.used=(aktiv)
+voice.am=AutoMapa-Stimme, {0} Aufnahmen
+voice.tt=TomTom-Stimme, {0} Aufnahmen
+voice.use=Verwenden
+voice.play=Abspielen
+voice.selected=Stimme: {0}. Kopieren Sie sie auf das Gerät (Seite „Navi“, Schalter „Stimme“).
+voice.pick_am=AutoMapa-Stimmdatei auswählen
+voice.filter_am=AutoMapa-Stimme (*.voice)|*.voice|Alle Dateien|*.*
+voice.pick_tt=Ordner mit TomTom-Stimmen auswählen (.vif- und .chk-Dateien)
+voice.added=Stimme hinzugefügt: {0}
+voice.add_fail=Die Stimme konnte nicht entpackt werden. Ist es eine .voice-Datei von AutoMapa?
+voice.added_tt=TomTom-Stimmen hinzugefügt
+voice.add_tt_fail=Die Stimmen konnten nicht entpackt werden. Enthält der Ordner .vif- und .chk-Dateien?
+voice.npm=Audiodecoder wird installiert (npm install)...
+
+# --- Einstellungen ---
+set.title=Einstellungen
+set.lead=Was bereit ist und was noch fehlt. Der Einrichtungsassistent führt Sie durch die fehlenden Schritte.
+set.language=Sprache
+set.autostart=ETSNavi mit Windows starten (Symbol neben der Uhr)
+set.server_at_start=Server beim Öffnen des Programms sofort starten
+set.wizard=Einrichtungsassistent öffnen
+set.fix=Im Assistenten beheben
+
+# --- Assistent ---
+wiz.window=ETSNavi einrichten
+wiz.title=Einrichtung
+wiz.back=Zurück
+wiz.next=Weiter
+wiz.finish=Fertigstellen
+wiz.recheck=Erneut prüfen
+wiz.ok=Bereit
+wiz.optional=Optional
+wiz.todo=Offen
+wiz.running=Wird ausgeführt... {0}
+wiz.done=Abgeschlossen.
+wiz.done_err=Mit einem Fehler abgeschlossen.
+wiz.run=Ausführen: {0}
+wiz.rc_ok=Abgeschlossen
+wiz.rc_err=Mit einem Fehler abgeschlossen (Code {0}). Details siehe oben.
+wiz.missing_script=Datei {0} fehlt
+wiz.check_error=Prüfung fehlgeschlagen: {0}
+wiz.busy_close=Ein Vorgang läuft noch. Assistent schließen? Der Vorgang läuft im Hintergrund weiter.
+wiz.shortcut_fail=Verknüpfung konnte nicht erstellt werden: {0}
+wiz.lang.title=Sprache
+wiz.lang.why=Wählen Sie die Sprache des Programms und des Navis. Sie können sie später in den Einstellungen ändern.
+wiz.lang.ok=Gewählte Sprache: {0}
+wiz.last.title=Fast fertig
+wiz.last.all=Alles ist bereit. Verbinden Sie das Navi im ActiveSync-Modus, kopieren Sie ETSNavi darauf (Seite „Navi“) und starten Sie das Spiel.
+wiz.last.some=Noch offene Schritte: {0} (in der Liste links rot markiert). Sie können sie später über die Seite „Einstellungen“ erledigen.
+wiz.last.step=Verknüpfungen und Abschluss
+wiz.desktop=Desktopverknüpfung erstellen
+wiz.startmenu=ETSNavi zum Startmenü hinzufügen
+wiz.shortcut_desc=ETSNavi, Navigation für Euro Truck Simulator 2
+
+wiz.game.title=Spiel und Telemetrie-Plugin
+wiz.game.why=Das Plugin scs-telemetry.dll (kostenlos, aus dem Projekt RenCloud) überträgt Position, Geschwindigkeit und Auftragsziel des Lkw aus dem Spiel. Beim ersten Start fragt das Spiel, ob SDK-Plugins erlaubt werden sollen. Wählen Sie OK.
+wiz.game.nogame=Euro Truck Simulator 2 wurde in Ihren Steam-Bibliotheken nicht gefunden. Installieren Sie das Spiel über Steam und prüfen Sie erneut.
+wiz.game.noplugin=Spiel: {0}\nDas Plugin ist noch nicht installiert.
+wiz.game.ok=Plugin installiert in {0}
+wiz.game.install=Plugin installieren
+wiz.game.installed=Plugin installiert: {0}
+wiz.game.installed_admin=Plugin installiert (als Administrator): {0}
+wiz.game.copy_fail=Plugin konnte nicht nach {0} kopiert werden
+wiz.game.no_source=Datei {0} fehlt. Erstellen Sie das Programm mit build.ps1.
+
+wiz.wmdc.title=Verbindung zum Gerät
+wiz.wmdc.why=Das Navi wird per USB-Kabel über ActiveSync mit dem Computer verbunden. Unter Windows 10 und 11 heißt es Windows Mobile Device Center (WMDC). Microsoft entwickelt es nicht mehr weiter, daher wird es manuell installiert. ETSNavi korrigiert seine Einstellungen, damit die Verbindung nicht abbricht.
+wiz.wmdc.none=Windows Mobile Device Center fehlt. Eine Anleitung finden Sie hinter der Schaltfläche unten.
+wiz.wmdc.untuned=WMDC ist installiert, aber seine Einstellungen müssen korrigiert werden (Administratorrechte erforderlich).
+wiz.wmdc.ok=Windows Mobile Device Center installiert und korrigiert.
+wiz.wmdc.fix=Einstellungen korrigieren
+wiz.wmdc.how=So installieren Sie WMDC
+wiz.wmdc.fixed=Einstellungen korrigiert. Verbinden Sie das Navi erneut.
+wiz.wmdc.fix_fail=Das hat nicht funktioniert. Wurde das Administratorfenster abgebrochen?
+
+wiz.node.title=Node.js und Git
+wiz.node.why=Node.js plant die Routen (ETSNavi verwendet das offene Projekt truckermudgeon/maps), Git lädt dessen Code herunter. Beide sind kostenlos. Die Schaltflächen installieren sie mit der Windows-Paketverwaltung (winget).
+wiz.node.ok=Node.js {0}, {1}
+wiz.node.no_node=Node.js fehlt.
+wiz.node.has_node=Node.js {0}.
+wiz.node.no_git=Git fehlt.
+wiz.node.install_node=Node.js installieren
+wiz.node.install_git=Git installieren
+wiz.node.site=Node.js-Website
+
+wiz.router.title=Routenplanung
+wiz.router.why=Lädt den Code der Routenplanung von GitHub herunter (truckermudgeon/maps, GPL-Lizenz) und wendet die ETSNavi-Änderungen darauf an. Einmalig, etwa eine Minute, etwa 400 MB.
+wiz.router.ok=Installiert in third_party\maps.
+wiz.router.missing=Noch nicht heruntergeladen.
+wiz.router.run=Herunterladen und vorbereiten
+
+wiz.map.title=Karte aus Ihrem Spiel
+wiz.map.why=Die Gerätekarte und das Straßennetz für die Routenplanung werden aus den Dateien Ihrer ETS2-Installation erstellt. Sie dürfen nicht weitergegeben werden, daher erstellt jeder sie lokal. Das dauert 10-20 Minuten und benötigt etwa 12 GB RAM. Wiederholen Sie dies nach einem Karten-Update im Spiel (neues DLC).
+wiz.map.ok=Karte und Straßennetz bereit (data\map, data\parsed).
+wiz.map.no_map=Keine Gerätekarte.
+wiz.map.no_graph=Kein Straßennetz für Routen.
+wiz.map.need_router=Bereiten Sie zuerst die Routenplanung vor (Schritt 5).
+wiz.map.run=Karte erstellen
+wiz.map.rerun=Erneut erstellen
+
+wiz.voice.title=Stimme
+wiz.voice.why=Die Stimme ist ein Satz von Aufnahmen, aus denen das Navi Ansagen wie „In dreihundert Metern rechts abbiegen“ zusammensetzt. Sie gehören den Navi-Herstellern, daher fügen Sie sie aus Ihren eigenen Dateien hinzu: eine AutoMapa-.voice-Datei (z. B. „Kinga (pl).voice“ aus dem Ordner AutoMapa\Voices auf der SD-Karte) oder einen Ordner mit TomTom-Stimmen (.vif und .chk). Sie können diesen Schritt überspringen, das Navi bleibt dann stumm.
+wiz.voice.none=Keine Stimmen. Das Navi führt Sie ohne Sprachansagen.
+wiz.voice.ok=Stimmen: {0}. Wählen Sie sie auf der Seite „Stimme“ aus.
+wiz.voice.more= und {0} weitere
+
+wiz.device.title=Programm für das Gerät
+wiz.device.why=ETSNavi auf dem Gerät ist ein eigenes Windows-CE-Programm. Es liegt fertig im Release-Paket bei. Wenn Sie ETSNavi aus dem Quellcode erstellen, benötigen Sie die .NET-Compact-Framework-Bibliotheken, die der Assistent vom verbundenen Gerät kopiert.
+wiz.device.ok=Bereit (bin\device).
+wiz.device.missing=Noch nicht erstellt.
+wiz.device.build=Erstellen
+
+# --- log sources ---
+src.etsnavi=Programm
+src.serwer=Server
+src.agent=Agent
+src.symulator=Simulator
+src.wgrywanie=Übertragung
+src.lektor=Stimme
+src.kreator=Assistent
+src.wykrywanie=Suche
+
+# --- setup.ps1, prepare-data.ps1 ---
+setup.step_router=Routenplanung (truckermudgeon/maps)
+setup.need=Das Programm „{0}“ fehlt. {1}
+setup.need_git=Installieren Sie Git: https://git-scm.com
+setup.need_node=Installieren Sie Node.js 20 oder neuer: https://nodejs.org
+setup.clone_fail=Das Repository maps konnte nicht heruntergeladen werden
+setup.no_commit=Version {0} fehlt im Repository maps
+setup.patch_fail=patches\maps-etsnavi.patch konnte nicht angewendet werden
+setup.patched=ETSNavi-Änderungen angewendet
+setup.already_patched=ETSNavi-Änderungen sind bereits angewendet
+setup.npm_fail=npm install ist fehlgeschlagen
+setup.step_sdk=Telemetrie-Plugin SCS SDK
+setup.ok=OK
+setup.step_cf=Bibliotheken .NET Compact Framework 3.5 (zum Erstellen des Geräteprogramms)
+setup.cf_present=Bereits vorhanden
+setup.cf_copied=Vom Gerät nach {0} kopiert
+setup.cf_fail=Die Bibliotheken konnten nicht vom Gerät kopiert werden. Verbinden Sie ein Gerät mit .NET CF 3.5 im ActiveSync-Modus und starten Sie setup.ps1 erneut, oder erstellen Sie nur den PC-Teil mit build.ps1 -NoDevice.
+setup.step_voice=Werkzeuge für Stimmen
+setup.done=Fertig. Weiter: prepare-data.ps1 (Karte aus dem Spiel), build.ps1, bin\ETSNavi.exe
+prep.need_router=Die Routenplanung fehlt. Starten Sie zuerst setup.ps1.
+prep.no_game=Spiel nicht gefunden. Geben Sie den Ordner mit den .scs-Dateien an: -GameDir <Ordner>
+prep.step1=1/5 Spieldateien lesen: {0}
+prep.step2=2/5 Straßennetz (Graph für die Routenplanung)
+prep.step3=3/5 Kreisverkehre
+prep.step4=4/5 Straßen (GeoJSON in Spielkoordinaten)
+prep.step5=5/5 Karte für das Gerät (europe.bin)
+prep.tsx_fail=Fehler in: tsx {0}
+prep.mkmap_fail=Fehler beim Erstellen der Gerätekarte
+prep.map_done=Karte: data\map\europe.bin ({0:N1} MB)
+prep.step_am=AutoMapa-Stimme nach data\voices\{0}
+prep.am_fail=Die Stimme konnte nicht entpackt werden
+prep.step_tt=TomTom-Stimmen nach data\voices
+prep.tt_need=Die Pakete der Stimmen-Werkzeuge fehlen. Starten Sie setup.ps1.
+prep.tt_fail=Die Stimmen konnten nicht entpackt werden
+prep.done=Fertig. Kopieren Sie Karte und Stimme in ETSNavi.exe auf das Gerät (Seite Navi).

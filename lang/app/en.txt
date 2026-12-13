@@ -1,0 +1,329 @@
+# ETSNavi: PC program, server, simulator, agent hub. Language: English.
+# Lines "key=text". {0}, {1}... are inserted values, \n is a new line.
+
+# --- server ---
+srv.started=Game server running on port {0}. Waiting for ETS2 with the telemetry plugin.
+srv.fake=Test mode: position {0} {1}
+srv.telemetry_error=Telemetry error: {0}
+srv.router_failed=Could not start route planning: {0}
+srv.router_ready=Route planning ready
+srv.router_exit=Route planning stopped
+srv.router_loading=Route planning is still loading
+srv.router_timeout=Route planning did not answer within 30 s. Retrying.
+srv.voice=Voice: {0}
+srv.keys=Keys from the game profile: {0} ({1})
+srv.no_catalog=No destination list: {0}
+srv.key_pressed=Navigation: {0}
+srv.key_missing=Navigation: {0} (no key is bound to this action in the game)
+srv.manual_cancel=Manual destination cancelled
+srv.manual_dest=Manual destination: {0}
+srv.manual_reached=Manual destination reached
+srv.game_on=Game connected
+srv.game_off=No game
+srv.route=Route: {0} km, {1} manoeuvres
+srv.no_route=No route: {0}
+srv.no_job=No job
+srv.job=Job to: {0}
+srv.off_route=Left the route ({0} m). Recalculating.
+srv.status={0:0} km/h  x={1:0} y={2:0} heading={3:0}  limit {4}  devices {5}{6}
+srv.paused=(paused)
+srv.nav_connected=Navigation connected: {0}
+srv.nav_disconnected=Navigation disconnected
+srv.nav_error=Error on the navigation device: {0}
+srv.handler_error=Error handling "{0}": {1}
+srv.quit_sent=Sent the close command to the navigation device
+srv.quit_noconn=The navigation device did not connect
+
+# --- manoeuvres (text on the device) ---
+man.keep_right=Keep right
+man.keep_left=Keep left
+man.slight_left=Bear left
+man.left=Turn left
+man.sharp_left=Sharp left
+man.uturn=Make a U-turn
+man.slight_right=Bear right
+man.right=Turn right
+man.sharp_right=Sharp right
+man.merge=Join the traffic
+man.finish=Destination
+man.ferry=Ferry
+man.roundabout_exit=Roundabout, exit {0}
+man.roundabout=Roundabout
+man.keep_lane=Stay in lane
+man.straight=Straight on
+man.dest=Destination: {0}
+
+# --- simulator ---
+sim.started=Simulator on port {0}: route {1:0.0} km, {2} manoeuvres, {3} Hz
+sim.keys=Keys: q quit (also closes the navigation), p pause, +/- speed, r restart
+sim.paused=Paused
+sim.driving=Driving
+sim.speed=Speed x{0}
+sim.restart=Route restarted
+sim.status={0:0} km/h  driven {1:0.00} of {2:0.00} km  devices {3}
+
+# --- agent hub ---
+hub.started=Agent hub: devices on port {0}, commands on 127.0.0.1:{1}
+hub.agent=Agent connected: {0} ({1})
+
+# --- program: general ---
+app.tagline=navigation for ETS2
+app.root=Program folder: {0}
+app.agent_none=Agent not connected
+app.agent=Agent: {0}
+app.running=Server running
+app.nav_connected=Navigation connected
+app.already=ETSNavi is already running. Its icon is in the tray next to the clock.
+app.tray_show=Show
+app.tray_toggle=Start or stop the server
+app.tray_quit=Quit
+app.tray_bg_title=ETSNavi keeps running
+app.tray_bg_text=The server works in the background. Close it from the tray icon menu next to the clock.
+app.restart_lang=The language changes after restarting the program. Restart now?
+
+# --- menu ---
+nav.drive=Drive
+nav.device=Navigation
+nav.voice=Voice
+nav.settings=Settings
+
+# --- Drive ---
+drive.title=Drive
+drive.lead=Start the game and connect the navigation device with a USB cable.
+drive.start=Start server
+drive.stop=Stop server
+drive.sim=Test without the game
+drive.sim_stop=Stop simulator
+drive.log=Log
+drive.stats=Show drawing statistics
+st.ets2=ETS2
+st.sim=Simulator
+st.sim_state=simulated route
+st.server_off=server off
+st.game_on=game running
+st.game_wait=waiting for the game
+st.pc=Computer
+st.pc_sim=simulator running
+st.pc_off=server stopped
+st.pc_ready=server and routes ready
+st.pc_error=routes not working\ncheck Settings
+st.pc_loading=loading road network...
+st.nav=Navigation
+st.nav_on=connected
+st.nav_off=connect the USB cable\n(ActiveSync mode)
+st.fps={0} fps
+log.server_stopped=Server stopped
+log.no_server=bin\EtsServer.exe is missing. Build the program with build.ps1.
+log.port_busy=Port 47001 is in use. Closing the old server or simulator.
+log.port_still=Port 47001 is still in use. The simulator will try again.
+log.sim_stopped=Simulator stopped
+log.sim_started=Simulator: simulated route, the navigation drives without the game
+log.restarting=Exited (code {0}). Restarting in 3 s.
+log.wait=Please wait, the previous operation is still running
+log.error=Error: {0}
+
+# --- Navigation (upload) ---
+dev.title=Navigation
+dev.lead=Copy ETSNavi, the map and the voice to your Windows CE device.
+dev.how=How to connect
+dev.m_agent=Cable, via agent
+dev.m_rapi=Cable, via ActiveSync
+dev.m_disk=USB storage
+dev.h_agent=Fastest. Works once ETSNavi is on the device, because the agent is installed together with it. If there is no agent yet, the program uses ActiveSync by itself.
+dev.h_rapi=For the first install on a device with working ActiveSync (e.g. Modecom). Connect it with the cable in ActiveSync mode.
+dev.h_disk=Device connected as a drive (USB storage mode). Slow, but always works, also where ActiveSync is broken.
+dev.folder=Folder on the device
+dev.folder_cue=leave empty to detect automatically
+dev.detect=Detect
+dev.what=What to copy
+dev.app=Program
+dev.map=Map
+dev.voice=Voice
+dev.gfx=Graphics
+dev.all=First time? Select everything
+dev.upload=Copy to the device
+dev.note=After the first install, set the navigation program path on the device to etsnavi\etsnavi.exe. Its "Navigation" button will then start ETSNavi. Progress is shown in the log on the Drive page.
+dev.not_found=No navigation device found. Check the cable and the USB mode.
+dev.found=Folder on the device: {0}
+dev.not_found_box=No navigation device found. Check the cable and the USB mode (ActiveSync) or choose "USB storage".
+dev.via_rapi=The agent does not answer, but ActiveSync works. Copying via ActiveSync, the agent is installed along the way.
+dev.closing=Closing ETSNavi on the device (up to 15 s)...
+dev.ok_box=Copied to the device ({0}).
+dev.fail_box=Copying failed. Details are in the log.
+dep.missing=File {0} is missing
+dep.nothing=Nothing selected
+dep.start={0} files to {1} ({2})
+dep.disk_done=Done. Disconnect the device and set its navigation path to etsnavi\etsnavi.exe.
+dep.agent_busy=ceagent.exe is in use, the current version stays
+dep.failed_file=Not copied: {0}
+dep.progress={0} of {1}
+dep.failed=Errors in {0} files. Is the program still running on the device, and is it connected?
+dep.done=Done
+
+# --- Voice ---
+voice.title=Voice
+voice.lead=Recordings for spoken navigation prompts.
+voice.intro=The voice is a set of recordings the navigation combines into prompts like "In three hundred metres, turn right". We cannot ship them with the program because they belong to navigation makers, so you add them from your own files. Without a voice the navigation shows all prompts on screen only.
+voice.add_am=Add an AutoMapa voice
+voice.add_tt=Add TomTom voices
+voice.where=AutoMapa: a .voice file, e.g. "Kinga (pl).voice". It is on the SD card of a device with AutoMapa (folder AutoMapa\Voices) or in AutoMapa for PC.\nTomTom: a folder with .vif and .chk files, e.g. from a TomTom voice pack. Copy the chosen voice to the device on the Navigation page.
+voice.none=No voices
+voice.none_detail=Add a voice with the button above. Until then the navigation guides you without spoken prompts.
+voice.used=(in use)
+voice.am=AutoMapa voice, {0} recordings
+voice.tt=TomTom voice, {0} recordings
+voice.use=Use
+voice.play=Play
+voice.selected=Voice: {0}. Copy it to the device (Navigation page, Voice switch).
+voice.pick_am=Choose an AutoMapa voice file
+voice.filter_am=AutoMapa voice (*.voice)|*.voice|All files|*.*
+voice.pick_tt=Choose the folder with TomTom voices (.vif and .chk files)
+voice.added=Voice added: {0}
+voice.add_fail=Could not unpack the voice. Is it a .voice file from AutoMapa?
+voice.added_tt=TomTom voices added
+voice.add_tt_fail=Could not unpack the voices. Does the folder contain .vif and .chk files?
+voice.npm=Installing the audio decoder (npm install)...
+
+# --- Settings ---
+set.title=Settings
+set.lead=What is ready and what is missing. The setup wizard guides you through the missing steps.
+set.language=Language
+set.autostart=Start ETSNavi with Windows (icon next to the clock)
+set.server_at_start=Start the server as soon as the program opens
+set.wizard=Open the setup wizard
+set.fix=Fix in the wizard
+
+# --- wizard ---
+wiz.window=ETSNavi setup
+wiz.title=Setup
+wiz.back=Back
+wiz.next=Next
+wiz.finish=Finish
+wiz.recheck=Check again
+wiz.ok=Ready
+wiz.optional=Optional
+wiz.todo=To do
+wiz.running=Working... {0}
+wiz.done=Finished.
+wiz.done_err=Finished with an error.
+wiz.run=Running: {0}
+wiz.rc_ok=Finished
+wiz.rc_err=Finished with an error (code {0}). Details are above.
+wiz.missing_script=File {0} is missing
+wiz.check_error=Check failed: {0}
+wiz.busy_close=A task is still running. Close the wizard? The task keeps running in the background.
+wiz.shortcut_fail=Could not create the shortcut: {0}
+wiz.lang.title=Language
+wiz.lang.why=Choose the language of the program and the navigation. You can change it later in Settings.
+wiz.lang.ok=Selected language: {0}
+wiz.last.title=Almost done
+wiz.last.all=Everything is ready. Connect the navigation device in ActiveSync mode, copy ETSNavi to it (Navigation page) and start the game.
+wiz.last.some=Steps left to do: {0} (red in the list on the left). You can come back to them later from the Settings page.
+wiz.last.step=Shortcuts and finish
+wiz.desktop=Create a desktop shortcut
+wiz.startmenu=Add ETSNavi to the Start menu
+wiz.shortcut_desc=ETSNavi, navigation for Euro Truck Simulator 2
+
+wiz.game.title=Game and telemetry plugin
+wiz.game.why=The scs-telemetry.dll plugin (free, from the RenCloud project) passes the truck position, speed and job destination from the game. On the first start the game asks to allow SDK plugins. Choose OK.
+wiz.game.nogame=Euro Truck Simulator 2 was not found in your Steam libraries. Install the game with Steam and check again.
+wiz.game.noplugin=Game: {0}\nThe plugin is not installed yet.
+wiz.game.ok=Plugin installed in {0}
+wiz.game.install=Install the plugin
+wiz.game.installed=Plugin installed: {0}
+wiz.game.installed_admin=Plugin installed (as administrator): {0}
+wiz.game.copy_fail=Could not copy the plugin to {0}
+wiz.game.no_source=File {0} is missing. Build the program with build.ps1.
+
+wiz.wmdc.title=Connection to the device
+wiz.wmdc.why=The navigation device connects to the computer with a USB cable through ActiveSync. On Windows 10 and 11 it is called Windows Mobile Device Center (WMDC). Microsoft no longer develops it, so it is installed by hand, and ETSNavi fixes its settings so the connection does not drop.
+wiz.wmdc.none=Windows Mobile Device Center is missing. Instructions are behind the button below.
+wiz.wmdc.untuned=WMDC is installed but its settings need a fix (administrator rights required).
+wiz.wmdc.ok=Windows Mobile Device Center installed and fixed.
+wiz.wmdc.fix=Fix the settings
+wiz.wmdc.how=How to install WMDC
+wiz.wmdc.fixed=Settings fixed. Reconnect the navigation device.
+wiz.wmdc.fix_fail=That did not work. Was the administrator window cancelled?
+
+wiz.node.title=Node.js and Git
+wiz.node.why=Node.js plans the routes (ETSNavi uses the open project truckermudgeon/maps), and Git downloads its code. Both are free. The buttons install them with the Windows package manager (winget).
+wiz.node.ok=Node.js {0}, {1}
+wiz.node.no_node=Node.js is missing.
+wiz.node.has_node=Node.js {0}.
+wiz.node.no_git=Git is missing.
+wiz.node.install_node=Install Node.js
+wiz.node.install_git=Install Git
+wiz.node.site=Node.js website
+
+wiz.router.title=Route planning
+wiz.router.why=Downloads the route planning code from GitHub (truckermudgeon/maps, GPL licence) and applies the ETSNavi changes to it. Once, about a minute, about 400 MB.
+wiz.router.ok=Installed in third_party\maps.
+wiz.router.missing=Not downloaded yet.
+wiz.router.run=Download and prepare
+
+wiz.map.title=Map from your game
+wiz.map.why=The device map and the road network for route planning are made from the files of your copy of ETS2. They may not be shared, so everyone builds them locally. It takes 10-20 minutes and needs about 12 GB of RAM. Do it again after a map update in the game (new DLC).
+wiz.map.ok=Map and road network ready (data\map, data\parsed).
+wiz.map.no_map=No device map.
+wiz.map.no_graph=No road network for routes.
+wiz.map.need_router=Prepare route planning first (step 5).
+wiz.map.run=Build the map
+wiz.map.rerun=Build again
+
+wiz.voice.title=Voice
+wiz.voice.why=The voice is a set of recordings the navigation combines into prompts like "In three hundred metres, turn right". They belong to navigation makers, so you add them from your own files: an AutoMapa .voice file (e.g. "Kinga (pl).voice" from the AutoMapa\Voices folder on the SD card) or a folder of TomTom voices (.vif and .chk). You can skip this, the navigation then stays silent.
+wiz.voice.none=No voices. The navigation guides you without spoken prompts.
+wiz.voice.ok=Voices: {0}. Choose them on the Voice page.
+wiz.voice.more= and {0} more
+
+wiz.device.title=Program for the device
+wiz.device.why=ETSNavi on the device is a separate Windows CE program. It comes ready in the release package. If you build ETSNavi from source, you need the .NET Compact Framework libraries, which the wizard copies from the connected device.
+wiz.device.ok=Ready (bin\device).
+wiz.device.missing=Not built yet.
+wiz.device.build=Build
+
+# --- log sources ---
+src.etsnavi=program
+src.serwer=server
+src.agent=agent
+src.symulator=simulator
+src.wgrywanie=upload
+src.lektor=voice
+src.kreator=wizard
+src.wykrywanie=detect
+
+# --- setup.ps1, prepare-data.ps1 ---
+setup.step_router=Route planning (truckermudgeon/maps)
+setup.need=Program "{0}" is missing. {1}
+setup.need_git=Install Git: https://git-scm.com
+setup.need_node=Install Node.js 20 or newer: https://nodejs.org
+setup.clone_fail=Could not download the maps repository
+setup.no_commit=Version {0} is missing in the maps repository
+setup.patch_fail=Could not apply patches\maps-etsnavi.patch
+setup.patched=ETSNavi changes applied
+setup.already_patched=ETSNavi changes already applied
+setup.npm_fail=npm install failed
+setup.step_sdk=SCS SDK telemetry plugin
+setup.ok=OK
+setup.step_cf=.NET Compact Framework 3.5 libraries (for building the device program)
+setup.cf_present=Already present
+setup.cf_copied=Copied from the device to {0}
+setup.cf_fail=Could not copy the libraries from the device. Connect a device with .NET CF 3.5 in ActiveSync mode and run setup.ps1 again, or build only the PC part with build.ps1 -NoDevice.
+setup.step_voice=Voice tools
+setup.done=Done. Next: prepare-data.ps1 (map from the game), build.ps1, bin\ETSNavi.exe
+prep.need_router=Route planning is missing. Run setup.ps1 first.
+prep.no_game=Game not found. Give the folder with the .scs files: -GameDir <folder>
+prep.step1=1/5 Reading the game files: {0}
+prep.step2=2/5 Road network (graph for route planning)
+prep.step3=3/5 Roundabouts
+prep.step4=4/5 Roads (GeoJSON in game coordinates)
+prep.step5=5/5 Device map (europe.bin)
+prep.tsx_fail=Error in: tsx {0}
+prep.mkmap_fail=Error while building the device map
+prep.map_done=Map: data\map\europe.bin ({0:N1} MB)
+prep.step_am=AutoMapa voice to data\voices\{0}
+prep.am_fail=Could not unpack the voice
+prep.step_tt=TomTom voices to data\voices
+prep.tt_need=Voice tool packages are missing. Run setup.ps1.
+prep.tt_fail=Could not unpack the voices
+prep.done=Done. Copy the map and the voice to the device in ETSNavi.exe (Navigation page).

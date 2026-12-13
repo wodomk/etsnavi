@@ -1,0 +1,102 @@
+# ETSNavi на навигаторе: русский
+# ключ=текст, \n = новая строка, {0} {1} = подставляемые значения. Экран 480x272: короткие надписи, как в польской версии.
+
+menu.button=Меню
+menu.title=Меню
+menu.vehicle=Тягач
+menu.vehicle.sub=переключатели
+menu.info=Состояние
+menu.info.sub=топливо, груз
+menu.dest=Куда
+menu.dest.pick=выбрать
+menu.dest.job=заказ: {0}
+menu.settings=Настройки
+menu.settings.sub=громкость, вид
+menu.voice=Голос
+menu.map=Карта
+menu.map.sub=назад
+voice.on=вкл.
+voice.off=выкл.
+
+veh.title=Тягач
+veh.lights=Фары
+veh.lights.low=ближний
+veh.lights.park=габариты
+veh.high=Дальний
+veh.beacon=Маячок
+veh.hazard=Аварийка
+veh.wipers=Дворники
+veh.cruise=Круиз
+veh.cruise.down=Круиз -
+veh.cruise.up=Круиз +
+veh.retarder.down=Ретардер -
+veh.retarder.up=Ретардер +
+veh.parkbrake=Стояночный
+veh.engine=Двигатель
+veh.difflock=Блок. дифф.
+veh.liftaxle=Подъём оси
+veh.motorbrake=Горный тормоз
+veh.horn=Сигнал
+veh.flash=Моргнуть
+veh.quicksave=Быстрое сохр.
+veh.screenshot=Скриншот
+veh.nokey=нет клавиши
+
+info.title=Состояние тягача
+info.nodata=Нет данных из игры
+info.fuel=Топливо
+info.fuel.val={0} / {1} л   запас {2} км
+info.adblue=AdBlue
+info.adblue.val={0} / {1} л
+info.air=Воздух
+info.air.val={0} psi
+info.temps=Масло, вода
+info.temps.val={0} °C, {1} °C
+info.damage=Повреждения
+info.damage.truck=тягач {0}%
+info.damage.trailer=прицеп {0}%
+info.cargo=Груз
+info.cargo.val={0}  {1} т   повр. {2}%
+info.odo=Пробег
+
+dest.country=Куда: страна
+dest.city=Куда: город
+dest.in=Куда: {0}
+dest.center=Центр города
+dest.cancel=Отменить
+list.loading=Загрузка...
+
+set.title=Настройки
+set.vol.down=Громкость -
+set.vol.up=Громкость +
+set.view=Вид 3D
+set.view.tilt=наклон
+set.view.top=сверху
+set.fps=Счётчик FPS
+set.fps.on=показан
+set.fps.off=скрыт
+
+wait.connected=Подключено, ждём данные...
+wait.hint=Запустите ETSNavi или симулятор на ПК.
+lost.title=Нет связи с ПК
+lost.sub=Проверьте USB-кабель (режим ActiveSync). Переподключение...
+lost.nodata=Нет данных из игры
+lost.nodata.sub=Игра закрыта или сервер на ПК перезапускается.
+net.connecting=Подключение к {0}:{1}...
+net.connected=Подключено
+net.refused=Ожидание сервера ETSNavi на ПК...\nПрограмма на ПК закрыта или перезапускается.
+net.nohost=Нет связи с ПК.\nПодключите USB-кабель в режиме ActiveSync.
+net.error=Нет связи с ПК, повтор...\nОшибка сети {0}.
+net.broken=Связь с ПК потеряна, повтор...
+
+map.offmap=вне карты
+top.free=Свободная езда
+days=Пн,Вт,Ср,Чт,Пт,Сб,Вс
+num.dec=,
+unit.m={0} м
+unit.km={0} км
+unit.kmh=км/ч
+unit.speed={0} км/ч
+unit.min={0} мин
+unit.hmin={0} ч {1} мин
+unit.rpm={0} об/мин
