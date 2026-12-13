@@ -1,4 +1,4 @@
-// Miejsca, w ktorych gra prosi o Enter (aktywacje): bramki, porty promowe, stacje kolejowe (prom/pociag), stacje paliw.
+﻿// Miejsca, w ktorych gra prosi o Enter (aktywacje): bramki, porty promowe, stacje kolejowe (prom/pociag), stacje paliw.
 // Nawigacja pokazuje przycisk Enter tylko, gdy ciezarowka stoi przy jednym z nich.
 using System;
 using System.Collections.Generic;
@@ -25,7 +25,7 @@ public class ActivationSpots
         if (File.Exists(prefabs) && tollTokens.Count > 0)
             foreach (Match m in Regex.Matches(File.ReadAllText(prefabs), "\"x\":\\s*([-\\d.]+),\\s*\"y\":\\s*([-\\d.]+),\\s*\"dlcGuard\":\\s*\\d+,\\s*\"token\":\\s*\"([^\"]+)\""))
                 if (tollTokens.Contains(m.Groups[3].Value))
-                    Add(double.Parse(m.Groups[1].Value, ci), double.Parse(m.Groups[2].Value, ci), 120);
+                    Add(double.Parse(m.Groups[1].Value, ci), double.Parse(m.Groups[2].Value, ci), 500);   // punkt prefabu bywa kilkaset metrow od budek (A4: 366 m)
         // porty promowe, stacje kolejowe i stacje paliw z punktow POI
         string pois = Path.Combine(parsedDir, "europe-pois.json");
         if (File.Exists(pois))

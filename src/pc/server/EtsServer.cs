@@ -273,27 +273,15 @@ static class Program
                     if (!d.Paused && tracker.OffDist < 2000) speak(announcer.OffRoute());   // nie przy teleporcie
                     requestRoute();
                 }
-                // skala odleglosci gry (mapa ~1:19, miasta mniej): o ile spadaja km w GPS-ie gry na metr przejechany w swiecie
-                if (navDist > 0)
+                // skala odleglosci gry: ulamek pozostalej trasy jak w GPS-ie gry (gra miesza skale 19 na trasie i 3 w miastach,
+                // wiec skala chwilowa skakalaby); wygladzona, zeby liczby malaly plynnie
+                if (navDist > 0 && tracker.Remaining > 100)
                 {
-                    double rem = tracker.Remaining;
-                    if (scaleRem < 0)
-                    {
-                        scaleRem = rem; scaleNav = navDist;
-                        if (rem > 200) scale = Math.Max(1, Math.Min(40, navDist / rem));
-                    }
-                    else
-                    {
-                        double dw = scaleRem - rem, dg = scaleNav - navDist;
-                        if (dw >= 250)
-                        {
-                            double k = dg / dw;
-                            if (k >= 1 && k <= 40) scale = scale * 0.5 + k * 0.5;
-                            scaleRem = rem; scaleNav = navDist;
-                        }
-                        else if (dw < -100) scaleRem = -1;     // nowa trasa albo zawracanie: liczymy od nowa
-                    }
+                    double k = Math.Max(1, Math.Min(40, navDist / tracker.Remaining));
+                    scale = scaleRem < 0 ? k : scale + (k - scale) * 0.05;
+                    scaleRem = 1;
                 }
+                else if (d.CommonValues.Scale >= 1) scale = d.CommonValues.Scale;
                 announcer.Scale = scale;
                 if (!d.Paused) speak(announcer.Next(tracker, kmh / 3.6));
                 // cel reczny osiagniety: kasujemy go
