@@ -143,6 +143,26 @@ static class RouteTest
             if (l.StartsWith("#") || l.Trim().Length == 0) continue;
             sc.Trace.Add(l.Split(';'));
         }
+        // luki dluzsze niz 1,5 s (np. pozycje co 10 s z dziennika): punkty posrednie co sekunde
+        var full = new List<string[]>();
+        for (int i = 0; i < sc.Trace.Count; i++)
+        {
+            var a = sc.Trace[i];
+            full.Add(a);
+            if (i + 1 >= sc.Trace.Count) break;
+            var b = sc.Trace[i + 1];
+            double ta = D(a[0]), tb = D(b[0]);
+            int steps = (int)Math.Floor(tb - ta);
+            if (tb - ta <= 1.5 || tb - ta > 120) continue;
+            for (int k = 1; k < steps; k++)
+            {
+                double f = k / (tb - ta);
+                var m = (string[])a.Clone();
+                foreach (int c in new[] { 0, 1, 2, 3, 5 }) m[c] = (D(a[c]) + (D(b[c]) - D(a[c])) * f).ToString("0.0", ci);
+                full.Add(m);
+            }
+        }
+        sc.Trace = full;
         if (sc.Trace.Count > 0)
         {
             var r = sc.Trace[0];
@@ -307,7 +327,7 @@ static class RouteTest
         // ---------- raport ----------
         rep.AppendLine("Scenario: " + sc.Name + "   destination: " + sc.Dest);
         rep.AppendLine(string.Format(ci, "Start: x {0:0} z {1:0} heading {2:0}   routes: {3}   length {4:0.0} km (map), ~{5:0} km (game, scale {6:0.0})",
-            sc.StartX, sc.StartZ, sc.HeadingDeg, routeNo, route.Total / 1000, route.Total * scale / 1000, scale));
+            sc.StartX, sc.StartZ, sc.HeadingDeg, routeNo, Routes[Routes.Count - routeNo].Total / 1000, Routes[Routes.Count - routeNo].Total * scale / 1000, scale));
         rep.AppendLine();
         rep.AppendLine("Checks:");
         if (checks.Count == 0) rep.AppendLine("  (none)");

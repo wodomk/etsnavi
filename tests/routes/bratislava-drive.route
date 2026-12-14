@@ -1,0 +1,6 @@
+# The real test drive replayed from logged positions (every 10 s, filled in every second).
+# Corners cut by the filling cause a few 'off route' reroutes.
+trace traces\bratislava_log.csv
+scale 18
+expect KL 24206 -14502
+expect SR 24692 -14518
