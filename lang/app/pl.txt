@@ -344,3 +344,5 @@ srv.ev_refuel=Tankowanie: {0} l
 # --- exits ---
 man.exit_right=Zjedź w prawo
 man.exit_left=Zjedź w lewo
+hub.port_busy=Porty {0} i {1} są zajęte: działa już inny węzeł agentów (np. drugie okno ETSNavi). Ten się nie uruchomi.
+log.port_busy_retry=Port zajęty przez inny proces. Spróbuję ponownie co 30 s.

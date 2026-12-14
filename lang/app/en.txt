@@ -344,3 +344,5 @@ srv.ev_refuel=Refuelled: {0} l
 # --- exits ---
 man.exit_right=Take the exit on the right
 man.exit_left=Take the exit on the left
+hub.port_busy=Ports {0} and {1} are in use: another agent hub is already running (for example a second ETSNavi window). This one will not start.
+log.port_busy_retry=Port in use by another process. Retrying every 30 s.

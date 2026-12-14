@@ -55,11 +55,17 @@ class ProcRunner
         catch { try { p.Kill(); } catch { } }
     }
 
+    int lastCode;
+
     void OnExit(int code)
     {
         if (!wanted) return;
-        log(name, Lang.F("log.restarting", code));
-        ThreadPool.QueueUserWorkItem(_ => { Thread.Sleep(3000); if (wanted) { lock (sync) proc = null; Start(); } });
+        // kod 3: port zajety przez inny dzialajacy proces (np. drugi wezel agentow); probujemy co 30 s, bez zasmiecania dziennika
+        bool busy = code == 3;
+        if (!busy || lastCode != 3) log(name, Lang.F(busy ? "log.port_busy_retry" : "log.restarting", code));
+        lastCode = code;
+        int delay = busy ? 30000 : 3000;
+        ThreadPool.QueueUserWorkItem(_ => { Thread.Sleep(delay); if (wanted) { lock (sync) proc = null; Start(); } });
     }
 
     static readonly Encoding Oem = Encoding.GetEncoding(System.Globalization.CultureInfo.CurrentCulture.TextInfo.OEMCodePage);

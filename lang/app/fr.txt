@@ -344,3 +344,5 @@ srv.ev_refuel=Plein : {0} l
 # --- exits ---
 man.exit_right=Prenez la sortie à droite
 man.exit_left=Prenez la sortie à gauche
+hub.port_busy=Les ports {0} et {1} sont occupés : un autre nœud d'agents est déjà lancé (par exemple une deuxième fenêtre ETSNavi). Celui-ci ne démarrera pas.
+log.port_busy_retry=Port occupé par un autre processus. Nouvel essai toutes les 30 s.

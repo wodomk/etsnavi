@@ -79,8 +79,19 @@ static class Ce
     // ---------------- wezel ----------------
     static void Hub()
     {
-        var devL = new TcpListener(IPAddress.Any, DevPort); devL.Start();
-        var cliL = new TcpListener(IPAddress.Loopback, CliPort); cliL.Start();
+        // port zajety: dziala juz inny wezel (np. drugi ETSNavi albo reczne "ce.exe hub"); kod 3, ETSNavi sprobuje pozniej
+        TcpListener devL, cliL;
+        try
+        {
+            devL = new TcpListener(IPAddress.Any, DevPort); devL.Start();
+            cliL = new TcpListener(IPAddress.Loopback, CliPort); cliL.Start();
+        }
+        catch (SocketException)
+        {
+            Log(Lang.F("hub.port_busy", DevPort, CliPort));
+            Environment.Exit(3);
+            return;
+        }
         Log(Lang.F("hub.started", DevPort, CliPort));
         new Thread(() =>
         {

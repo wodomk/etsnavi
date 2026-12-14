@@ -344,3 +344,5 @@ srv.ev_refuel=Getankt: {0} l
 # --- exits ---
 man.exit_right=Rechts abfahren
 man.exit_left=Links abfahren
+hub.port_busy=Die Ports {0} und {1} sind belegt: Ein anderer Agenten-Knoten läuft bereits (zum Beispiel ein zweites ETSNavi-Fenster). Dieser wird nicht gestartet.
+log.port_busy_retry=Port von einem anderen Prozess belegt. Neuer Versuch alle 30 s.
