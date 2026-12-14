@@ -26,6 +26,14 @@ Wymaga `adb` (Android Studio albo samo SDK platform-tools).
 .\build.ps1 -Android          # z katalogu projektu: PC + aplikacja na tablet -> bin\android\etsnavi.apk
 ```
 
+Potrzebne jest Android Studio: z niego `build.ps1` bierze JDK (`C:\Program Files\Android\Android Studio\jbr`)
+i SDK (`%LOCALAPPDATA%\Android\Sdk`). Przy innych ścieżkach ustaw `JAVA_HOME` i `ANDROID_HOME` albo wpisz
+`sdk.dir=...` do `src\android\local.properties` (tego pliku nie ma w gicie). Pierwszy build pobiera Gradle
+i biblioteki, więc trwa dłużej i wymaga internetu.
+
+Bez `-Android` budowana jest tylko część PC i WinCE. Wgrywanie na tablet używa wtedy APK zbudowanego wcześniej,
+a gdy go nie ma, ETSNavi zgłasza brak pliku. W paczce z wydania APK jest już gotowy.
+
 Albo Android Studio (File > Open > `src/android`). Kreator nowego projektu w Android Studio nie pozwala wybrać API 19,
 ale Gradle nadal to buduje: `minSdk = 19` jest ustawione ręcznie. `deploy.ps1` wgrywa przez adb bez ETSNavi.exe.
 
