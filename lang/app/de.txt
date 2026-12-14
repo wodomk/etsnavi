@@ -124,7 +124,7 @@ log.error=Fehler: {0}
 
 # --- Navi (Übertragung) ---
 dev.title=Navi
-dev.lead=Kopieren Sie ETSNavi, die Karte und die Stimme auf Ihr Windows-CE-Gerät.
+dev.lead=ETSNavi, Karte und Sprachansage auf ein Navi mit Windows CE oder ein Android-Tablet übertragen.
 dev.how=Verbindungsart
 dev.m_agent=Kabel, über Agent
 dev.m_rapi=Kabel, über ActiveSync
@@ -346,3 +346,24 @@ man.exit_right=Rechts abfahren
 man.exit_left=Links abfahren
 hub.port_busy=Die Ports {0} und {1} sind belegt: Ein anderer Agenten-Knoten läuft bereits (zum Beispiel ein zweites ETSNavi-Fenster). Dieser wird nicht gestartet.
 log.port_busy_retry=Port von einem anderen Prozess belegt. Neuer Versuch alle 30 s.
+# --- tablet z Androidem ---
+dev.m_android=Android-Tablet
+dev.h_android=Ein Tablet mit Android 4.4 oder neuer am USB-Kabel mit aktiviertem USB-Debugging. Überträgt per adb; das USB-Relais läuft im Hintergrund, solange diese Option gewählt ist.
+dev.note_android=ETSNavi erscheint in der App-Liste des Tablets. Wähle dort unter Menü > Einstellungen > Verbindung das USB-Kabel oder WLAN (dann die IP-Adresse dieses PCs eingeben).
+dev.android_found=Tablet: {0}
+dev.android_none=Kein Tablet gefunden (adb). Schließe das USB-Kabel an und aktiviere USB-Debugging in den Entwickleroptionen.
+dev.android_unauth=Das Tablet hat USB-Debugging nicht erlaubt. Entsperre es und bestätige die Frage „USB-Debugging zulassen?“.
+dev.android_noadb=adb fehlt (Android SDK platform-tools). Installiere Android Studio oder nur die platform-tools.
+dev.android_noapk=Die Android-App fehlt: {0}. Erstelle sie mit .\build.ps1 -Android.
+dev.android_install=Installiere die App auf dem Tablet...
+dev.android_start=ETSNavi auf dem Tablet gestartet.
+dev.shot_fail_android=Kein Bildschirmfoto vom Tablet möglich. Ist es angeschlossen und USB-Debugging erlaubt?
+usb.start=USB-Relais für das Android-Tablet: Tablet <-> Server {0}
+usb.adb=adb: {0}
+usb.wait_tablet=Warte auf das Tablet ({0})
+usb.wait_cable=Warte auf das Tablet: USB-Kabel anschließen und USB-Debugging aktivieren
+usb.wait_app=Tablet verbunden, warte auf die ETSNavi-App (starten, Verbindung: USB-Kabel)
+usb.bad_reply=Unerwartete Antwort vom Tablet: {0}
+usb.no_server=Die App auf dem Tablet wartet, aber der ETSNavi-Server ({0}) läuft nicht
+usb.connected=Verbunden: Tablet <-> ETSNavi-Server
+usb.lost=Verbindung zum Tablet unterbrochen, verbinde neu...

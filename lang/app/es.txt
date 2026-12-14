@@ -124,7 +124,7 @@ log.error=Error: {0}
 
 # --- Navegador (copia) ---
 dev.title=Navegador
-dev.lead=Copia ETSNavi, el mapa y la voz a tu dispositivo Windows CE.
+dev.lead=Carga ETSNavi, el mapa y la voz en un navegador con Windows CE o en una tableta Android.
 dev.how=Cómo conectar
 dev.m_agent=Cable, mediante el agente
 dev.m_rapi=Cable, mediante ActiveSync
@@ -346,3 +346,24 @@ man.exit_right=Tome la salida a la derecha
 man.exit_left=Tome la salida a la izquierda
 hub.port_busy=Los puertos {0} y {1} están ocupados: ya hay otro nodo de agentes en marcha (por ejemplo, una segunda ventana de ETSNavi). Este no se iniciará.
 log.port_busy_retry=Puerto ocupado por otro proceso. Se reintentará cada 30 s.
+# --- tablet z Androidem ---
+dev.m_android=Tableta Android
+dev.h_android=Una tableta con Android 4.4 o posterior conectada por USB con la depuración USB activada. Se instala con adb; el relé USB funciona en segundo plano mientras esta opción esté elegida.
+dev.note_android=ETSNavi aparece en la lista de aplicaciones de la tableta. En su Menú > Ajustes > Conexión elige el cable USB o Wi-Fi (entonces escribe la dirección IP de este PC).
+dev.android_found=Tableta: {0}
+dev.android_none=No se encontró la tableta (adb). Conecta el cable USB y activa la depuración USB en las opciones de desarrollador.
+dev.android_unauth=La tableta no ha permitido la depuración USB. Desbloquéala y acepta el aviso «¿Permitir depuración USB?».
+dev.android_noadb=Falta adb (Android SDK platform-tools). Instala Android Studio o solo las platform-tools.
+dev.android_noapk=Falta la aplicación de Android: {0}. Compílala con .\build.ps1 -Android.
+dev.android_install=Instalando la aplicación en la tableta...
+dev.android_start=ETSNavi iniciado en la tableta.
+dev.shot_fail_android=No se pudo capturar la pantalla de la tableta. ¿Está conectada y con la depuración USB permitida?
+usb.start=Relé USB para la tableta Android: tableta <-> servidor {0}
+usb.adb=adb: {0}
+usb.wait_tablet=Esperando a la tableta ({0})
+usb.wait_cable=Esperando a la tableta: conecta el cable USB y activa la depuración USB
+usb.wait_app=Tableta conectada, esperando a la aplicación ETSNavi (iníciala, conexión: cable USB)
+usb.bad_reply=Respuesta inesperada de la tableta: {0}
+usb.no_server=La aplicación de la tableta espera, pero el servidor de ETSNavi ({0}) no está en marcha
+usb.connected=Conectado: tableta <-> servidor de ETSNavi
+usb.lost=Conexión con la tableta perdida, reconectando...

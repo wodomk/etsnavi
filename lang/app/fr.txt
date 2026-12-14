@@ -124,7 +124,7 @@ log.error=Erreur : {0}
 
 # --- Navigation (copie) ---
 dev.title=Navigation
-dev.lead=Copiez ETSNavi, la carte et la voix sur votre appareil Windows CE.
+dev.lead=Charge ETSNavi, la carte et la voix sur un GPS sous Windows CE ou une tablette Android.
 dev.how=Mode de connexion
 dev.m_agent=Câble, via l'agent
 dev.m_rapi=Câble, via ActiveSync
@@ -346,3 +346,24 @@ man.exit_right=Prenez la sortie à droite
 man.exit_left=Prenez la sortie à gauche
 hub.port_busy=Les ports {0} et {1} sont occupés : un autre nœud d'agents est déjà lancé (par exemple une deuxième fenêtre ETSNavi). Celui-ci ne démarrera pas.
 log.port_busy_retry=Port occupé par un autre processus. Nouvel essai toutes les 30 s.
+# --- tablet z Androidem ---
+dev.m_android=Tablette Android
+dev.h_android=Une tablette sous Android 4.4 ou plus récent, reliée en USB avec le débogage USB activé. Installation par adb ; le relais USB tourne en arrière-plan tant que cette option est choisie.
+dev.note_android=ETSNavi apparaît dans la liste des applications de la tablette. Dans son Menu > Réglages > Connexion, choisis le câble USB ou le Wi-Fi (saisis alors l'adresse IP de ce PC).
+dev.android_found=Tablette : {0}
+dev.android_none=Aucune tablette trouvée (adb). Branche le câble USB et active le débogage USB dans les options pour les développeurs.
+dev.android_unauth=La tablette n'a pas autorisé le débogage USB. Déverrouille-la et accepte « Autoriser le débogage USB ? ».
+dev.android_noadb=adb est absent (Android SDK platform-tools). Installe Android Studio ou seulement les platform-tools.
+dev.android_noapk=L'application Android est absente : {0}. Compile-la avec .\build.ps1 -Android.
+dev.android_install=Installation de l'application sur la tablette...
+dev.android_start=ETSNavi lancé sur la tablette.
+dev.shot_fail_android=Impossible de capturer l'écran de la tablette. Est-elle branchée, avec le débogage USB autorisé ?
+usb.start=Relais USB pour la tablette Android : tablette <-> serveur {0}
+usb.adb=adb : {0}
+usb.wait_tablet=En attente de la tablette ({0})
+usb.wait_cable=En attente de la tablette : branche le câble USB et active le débogage USB
+usb.wait_app=Tablette branchée, en attente de l'application ETSNavi (lance-la, connexion : câble USB)
+usb.bad_reply=Réponse inattendue de la tablette : {0}
+usb.no_server=L'application de la tablette attend, mais le serveur ETSNavi ({0}) ne tourne pas
+usb.connected=Connecté : tablette <-> serveur ETSNavi
+usb.lost=Connexion avec la tablette perdue, reconnexion...

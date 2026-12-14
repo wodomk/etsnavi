@@ -124,7 +124,7 @@ log.error=Błąd: {0}
 
 # --- Nawigacja (wgrywanie) ---
 dev.title=Nawigacja
-dev.lead=Wgraj ETSNavi, mapę i lektora na urządzenie z Windows CE.
+dev.lead=Wgraj ETSNavi, mapę i lektora na nawigację z Windows CE albo tablet z Androidem.
 dev.how=Jak połączyć
 dev.m_agent=Kabel, przez agenta
 dev.m_rapi=Kabel, przez ActiveSync
@@ -346,3 +346,24 @@ man.exit_right=Zjedź w prawo
 man.exit_left=Zjedź w lewo
 hub.port_busy=Porty {0} i {1} są zajęte: działa już inny węzeł agentów (np. drugie okno ETSNavi). Ten się nie uruchomi.
 log.port_busy_retry=Port zajęty przez inny proces. Spróbuję ponownie co 30 s.
+# --- tablet z Androidem ---
+dev.m_android=Tablet Android
+dev.h_android=Tablet z Androidem 4.4 lub nowszym na kablu USB z włączonym debugowaniem USB. Wgrywa przez adb, a przekaźnik USB działa w tle, dopóki ta opcja jest wybrana.
+dev.note_android=ETSNavi pojawi się na liście aplikacji tabletu. W jej Menu > Ustawienia > Połączenie wybierz kabel USB albo Wi-Fi (wtedy wpisz adres IP tego komputera).
+dev.android_found=Tablet: {0}
+dev.android_none=Nie znaleziono tabletu (adb). Podłącz kabel USB i włącz debugowanie USB w opcjach programisty.
+dev.android_unauth=Tablet nie zezwolił na debugowanie USB. Odblokuj go i zatwierdź okno „Zezwolić na debugowanie USB?”.
+dev.android_noadb=Brak adb (Android SDK platform-tools). Zainstaluj Android Studio albo samo platform-tools.
+dev.android_noapk=Brak aplikacji na Androida: {0}. Zbuduj ją poleceniem .\build.ps1 -Android.
+dev.android_install=Instaluję aplikację na tablecie...
+dev.android_start=Uruchomiono ETSNavi na tablecie.
+dev.shot_fail_android=Nie udało się zrobić zrzutu ekranu tabletu. Czy jest podłączony i zezwala na debugowanie USB?
+usb.start=Przekaźnik USB dla tabletu z Androidem: tablet <-> serwer {0}
+usb.adb=adb: {0}
+usb.wait_tablet=Czekam na tablet ({0})
+usb.wait_cable=Czekam na tablet: podłącz kabel USB i włącz debugowanie USB
+usb.wait_app=Tablet podłączony, czekam na aplikację ETSNavi (uruchom ją, połączenie: kabel USB)
+usb.bad_reply=Nieoczekiwana odpowiedź tabletu: {0}
+usb.no_server=Aplikacja na tablecie czeka, ale serwer ETSNavi ({0}) nie działa
+usb.connected=Połączono: tablet <-> serwer ETSNavi
+usb.lost=Połączenie z tabletem zerwane, łączę ponownie...

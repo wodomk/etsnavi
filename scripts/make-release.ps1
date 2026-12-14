@@ -17,10 +17,11 @@ New-Item -ItemType Directory -Force $out | Out-Null
 
 # program (bez narzedzi deweloperskich)
 New-Item -ItemType Directory -Force "$out\bin" | Out-Null
-foreach ($f in 'ETSNavi.exe', 'EtsServer.exe', 'Simulator.exe', 'ce.exe', 'cetool.exe', 'SCSSdkClient.dll') { Copy-Item "bin\$f" "$out\bin\" }
+foreach ($f in 'ETSNavi.exe', 'EtsServer.exe', 'Simulator.exe', 'ce.exe', 'cetool.exe', 'AdbRelay.exe', 'SCSSdkClient.dll') { Copy-Item "bin\$f" "$out\bin\" }
 Copy-Item bin\plugin "$out\bin\plugin" -Recurse
 Copy-Item bin\lang "$out\bin\lang" -Recurse
 Copy-Item bin\device "$out\bin\device" -Recurse
+if (Test-Path bin\android) { Copy-Item bin\android "$out\bin\android" -Recurse }   # aplikacja na tablet z Androidem
 
 # to, czego uzywa kreator: pobranie routera, mapa z gry, rozpakowanie glosow
 foreach ($f in 'setup.ps1', 'prepare-data.ps1', 'README.md', 'LICENSE', 'THIRD_PARTY.md') { Copy-Item $f "$out\" }

@@ -14,7 +14,7 @@ using System.Windows.Forms;
 class MainForm : Form
 {
     readonly Settings cfg = new Settings();
-    readonly ProcRunner server, hub, sim;
+    readonly ProcRunner server, hub, sim, usb;
     readonly Queue<string> pending = new Queue<string>();
     readonly System.Windows.Forms.Timer uiTimer = new System.Windows.Forms.Timer { Interval = 200 };
     readonly NotifyIcon tray = new NotifyIcon();
@@ -34,7 +34,7 @@ class MainForm : Form
     LogView log;
     Btn btnServer, btnSim, btnDeploy;
     Switch showStats;
-    Label agentLabel, deployHint;
+    Label agentLabel, deployHint, deployNote;
     Segmented method;
     TextBox devDir;
     Switch swApp, swMap, swVoice, swGfx;
@@ -63,6 +63,8 @@ class MainForm : Form
             () => "--root \"" + Paths.Root + "\" --voice " + Paths.VoiceMode(cfg.Voice), Log);
         hub = new ProcRunner("agent", Paths.InBin("ce.exe"), () => "hub", Log);
         sim = new ProcRunner("symulator", Paths.InBin("Simulator.exe"), () => "--nokeys", Log);
+        // przekaznik USB dla tabletu z Androidem (adb forward <-> serwer na 127.0.0.1:47001)
+        usb = new ProcRunner("usb", Paths.InBin("AdbRelay.exe"), () => AndroidDevice.Adb != null ? "--adb \"" + AndroidDevice.Adb + "\"" : "", Log);
 
         BuildUi();
         SetupTray();
@@ -73,6 +75,7 @@ class MainForm : Form
         if (!preview)
         {
             hub.Start();
+            UpdateUsbRelay();
             if (cfg.AutoStart) StartServer();
         }
         if (startInTray) { WindowState = FormWindowState.Minimized; ShowInTaskbar = false; Load += (s, e) => Hide(); }
@@ -198,8 +201,32 @@ class MainForm : Form
     }
 
     // ---------------- Nawigacja ----------------
-    static readonly string[] MethodIds = { "agent", "rapi", "disk" };
-    static readonly string[] MethodHelp = { Lang.T("dev.h_agent"), Lang.T("dev.h_rapi"), Lang.T("dev.h_disk") };
+    static readonly string[] MethodIds = { "agent", "rapi", "disk", "android" };
+    static readonly string[] MethodHelp = { Lang.T("dev.h_agent"), Lang.T("dev.h_rapi"), Lang.T("dev.h_disk"), Lang.T("dev.h_android") };
+    bool IsAndroid { get { return Method == "android"; } }
+
+    // przekaznik USB dziala w tle tylko przy metodzie "Tablet Android"
+    void UpdateUsbRelay()
+    {
+        if (preview) return;
+        bool want = cfg.DeployMethod == "android";
+        if (want && !usb.Wanted)
+        {
+            if (!File.Exists(Paths.InBin("AdbRelay.exe"))) { Log("usb", Lang.F("dep.missing", Paths.InBin("AdbRelay.exe"))); return; }
+            usb.Start();
+        }
+        else if (!want && usb.Wanted) usb.Stop();
+    }
+
+    // strona Nawigacja wg metody: tablet ma staly folder, inna notke i nie potrzebuje grafik
+    void ApplyMethodUi()
+    {
+        deployHint.Text = MethodHelp[method.Selected];
+        devDir.ReadOnly = IsAndroid;
+        if (IsAndroid) devDir.Text = AndroidDevice.Dir;
+        swGfx.Visible = !IsAndroid;
+        if (deployNote != null) deployNote.Text = Lang.T(IsAndroid ? "dev.note_android" : "dev.note");
+    }
 
     Control DevicePage()
     {
@@ -207,11 +234,11 @@ class MainForm : Form
         var body = new FlowLayoutPanel { Dock = DockStyle.Fill, FlowDirection = FlowDirection.TopDown, WrapContents = false, AutoScroll = true, BackColor = Theme.Bg };
 
         body.Controls.Add(Caption(Lang.T("dev.how")));
-        method = new Segmented(Lang.T("dev.m_agent"), Lang.T("dev.m_rapi"), Lang.T("dev.m_disk")) { Width = Theme.P(600) };
+        method = new Segmented(Lang.T("dev.m_agent"), Lang.T("dev.m_rapi"), Lang.T("dev.m_disk"), Lang.T("dev.m_android")) { Width = Theme.P(680) };
         method.Selected = Math.Max(0, Array.IndexOf(MethodIds, cfg.DeployMethod));
-        method.SelectedChanged += (s, e) => { cfg.DeployMethod = Method; devDir.Text = ""; deployHint.Text = MethodHelp[method.Selected]; };
+        method.SelectedChanged += (s, e) => { cfg.DeployMethod = Method; devDir.Text = ""; ApplyMethodUi(); UpdateUsbRelay(); };
         body.Controls.Add(method);
-        deployHint = new Label { Text = MethodHelp[method.Selected], ForeColor = Theme.Muted, Font = Theme.Body, AutoSize = false, Width = Theme.P(600), Height = Theme.P(42), Margin = new Padding(0, Theme.P(8), 0, Theme.P(14)) };
+        deployHint = new Label { Text = MethodHelp[method.Selected], ForeColor = Theme.Muted, Font = Theme.Body, AutoSize = false, Width = Theme.P(680), Height = Theme.P(48), Margin = new Padding(0, Theme.P(8), 0, Theme.P(14)) };
         body.Controls.Add(deployHint);
 
         body.Controls.Add(Caption(Lang.T("dev.folder")));
@@ -221,6 +248,12 @@ class MainForm : Form
         var detect = new Btn(Lang.T("dev.detect")) { Glyph = "\uE721" }; detect.AutoWidth();
         detect.Click += (s, e) => Background("wykrywanie", () =>
         {
+            if (IsAndroid)
+            {
+                string tab = AndroidDevice.Detect(Log);
+                if (tab != null) Log("wgrywanie", Lang.F("dev.android_found", tab));
+                return;
+            }
             string d = Deploy.DetectDir(Method == "agent" && !AgentConnected() && RapiConnected() ? "rapi" : Method, Log);
             Invoke(new Action(() => { if (d != null) devDir.Text = d; }));
             Log("wgrywanie", d == null ? Lang.T("dev.not_found") : Lang.F("dev.found", d));
@@ -249,11 +282,13 @@ class MainForm : Form
         deployRow.Controls.Add(shot);
         body.Controls.Add(deployRow);
 
-        body.Controls.Add(new Label
+        deployNote = new Label
         {
             AutoSize = false, Width = Theme.P(600), Height = Theme.P(70), Margin = new Padding(0, Theme.P(22), 0, 0), ForeColor = Theme.Muted, Font = Theme.Body,
             Text = Lang.T("dev.note")
-        });
+        };
+        body.Controls.Add(deployNote);
+        ApplyMethodUi();
 
         page.Controls.Add(body);
         page.Controls.Add(Header(Lang.T("dev.title"), Lang.T("dev.lead")));
@@ -481,7 +516,7 @@ class MainForm : Form
             tray.ShowBalloonTip(3000, Lang.T("app.tray_bg_title"), Lang.T("app.tray_bg_text"), ToolTipIcon.Info);
             return;
         }
-        if (!preview) { server.Stop(); sim.Stop(); hub.Stop(); }
+        if (!preview) { server.Stop(); sim.Stop(); hub.Stop(); usb.Stop(); }
         tray.Visible = false;
         if (logFile != null) logFile.Dispose();
         base.OnFormClosing(e);
@@ -567,6 +602,17 @@ class MainForm : Form
         };
         bool restart = false, restartSim = false;
         ShowPage(0);
+        if (IsAndroid)
+        {
+            Background("wgrywanie", () =>
+            {
+                bool okA = AndroidDevice.Deploy(o, Log);
+                BeginInvoke(new Action(() => MessageBox.Show(this,
+                    okA ? Lang.F("dev.ok_box", AndroidDevice.Dir) : Lang.T("dev.fail_box"),
+                    "ETSNavi", MessageBoxButtons.OK, okA ? MessageBoxIcon.Information : MessageBoxIcon.Warning)));
+            });
+            return;
+        }
         Background("wgrywanie", () =>
         {
             // agent jeszcze nie wgrany (pierwszy raz): jesli dziala ActiveSync, wgrywamy przez niego
@@ -609,11 +655,17 @@ class MainForm : Form
     void TakeDeviceShot()
     {
         string dir = devDir.Text.Trim();
+        bool android = IsAndroid;
         Background("wgrywanie", () =>
         {
-            if (dir.Length == 0) dir = Deploy.DetectDir("agent", Log) ?? "";
-            string png = dir.Length > 0 ? Deploy.Screenshot(dir, Path.Combine(Paths.Root, "screenshots"), Log) : null;
-            Log("wgrywanie", png != null ? Lang.F("dev.shot_saved", png) : Lang.T("dev.shot_fail"));
+            string png;
+            if (android) png = AndroidDevice.Screenshot(Path.Combine(Paths.Root, "screenshots"), Log);
+            else
+            {
+                if (dir.Length == 0) dir = Deploy.DetectDir("agent", Log) ?? "";
+                png = dir.Length > 0 ? Deploy.Screenshot(dir, Path.Combine(Paths.Root, "screenshots"), Log) : null;
+            }
+            Log("wgrywanie", png != null ? Lang.F("dev.shot_saved", png) : Lang.T(android ? "dev.shot_fail_android" : "dev.shot_fail"));
             if (png != null) BeginInvoke(new Action(() => { try { Process.Start("explorer.exe", "/select,\"" + png + "\""); } catch { } }));
         });
     }

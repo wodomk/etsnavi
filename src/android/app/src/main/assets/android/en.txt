@@ -1,0 +1,27 @@
+# ETSNavi on Android: additions to lang/device/en.txt (replace the ActiveSync texts)
+and.hint_usb=USB: in ETSNavi on the PC choose Navigation > Android tablet (the USB relay starts by itself).
+and.hint_wifi=Wi-Fi: start ETSNavi on the PC; tablet and PC on the same network.
+and.usb.wait=Waiting for the USB cable...\nIn ETSNavi on the PC choose Navigation > Android tablet.
+and.wifi.nohost=Enter the PC's IP address:\nMenu > Settings > Connection.
+and.wifi.badhost=Invalid PC address.\nFix it in Menu > Settings > Connection.
+and.wifi.timeout=The PC {0} does not answer.\nCheck Wi-Fi and the Windows firewall (port 47001).
+and.lost.usb=Check the USB cable and ETSNavi on the PC. Reconnecting...
+and.lost.wifi=Check Wi-Fi and the PC address. Reconnecting...
+and.missing=Missing data in {0}: {1}. Upload it in ETSNavi: Navigation > Android tablet.
+and.conn=Connection
+and.conn.usb=USB cable
+and.conn.wifi=Wi-Fi {0}
+and.conn.wifi.btn=Wi-Fi
+and.conn.info=USB cable: in ETSNavi on the PC choose Navigation > Android tablet.\nWi-Fi: enter the PC IP address (ipconfig).
+and.cancel=Cancel
+and.exit.q=Close ETSNavi?
+and.yes=Yes
+and.no=No
+and.eta.arrive=arrival
+and.eta.dist=to go
+and.eta.time=drive time
+and.set.vol=Volume
+and.menu.exit=Close
+and.menu.exit.sub=quit ETSNavi
+and.ov.title=Route
+and.ov.hint=Tap the map to drive

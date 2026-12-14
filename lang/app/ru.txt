@@ -124,7 +124,7 @@ log.error=Ошибка: {0}
 
 # --- Навигатор (копирование) ---
 dev.title=Навигатор
-dev.lead=Скопируйте ETSNavi, карту и голос на устройство с Windows CE.
+dev.lead=Загрузите ETSNavi, карту и голос на навигатор с Windows CE или на планшет Android.
 dev.how=Способ подключения
 dev.m_agent=Кабель, через агента
 dev.m_rapi=Кабель, через ActiveSync
@@ -346,3 +346,24 @@ man.exit_right=Съезд направо
 man.exit_left=Съезд налево
 hub.port_busy=Порты {0} и {1} заняты: уже работает другой узел агентов (например, второе окно ETSNavi). Этот не будет запущен.
 log.port_busy_retry=Порт занят другим процессом. Повтор каждые 30 с.
+# --- tablet z Androidem ---
+dev.m_android=Планшет Android
+dev.h_android=Планшет с Android 4.4 или новее на USB-кабеле с включённой отладкой по USB. Загрузка через adb; USB-ретранслятор работает в фоне, пока выбран этот вариант.
+dev.note_android=ETSNavi появится в списке приложений планшета. В его Меню > Настройки > Подключение выберите USB-кабель или Wi-Fi (тогда введите IP-адрес этого компьютера).
+dev.android_found=Планшет: {0}
+dev.android_none=Планшет не найден (adb). Подключите USB-кабель и включите отладку по USB в параметрах разработчика.
+dev.android_unauth=Планшет не разрешил отладку по USB. Разблокируйте его и подтвердите запрос «Разрешить отладку по USB?».
+dev.android_noadb=Нет adb (Android SDK platform-tools). Установите Android Studio или только platform-tools.
+dev.android_noapk=Нет приложения для Android: {0}. Соберите его командой .\build.ps1 -Android.
+dev.android_install=Устанавливаю приложение на планшет...
+dev.android_start=ETSNavi запущен на планшете.
+dev.shot_fail_android=Не удалось сделать снимок экрана планшета. Он подключён и разрешает отладку по USB?
+usb.start=USB-ретранслятор для планшета Android: планшет <-> сервер {0}
+usb.adb=adb: {0}
+usb.wait_tablet=Жду планшет ({0})
+usb.wait_cable=Жду планшет: подключите USB-кабель и включите отладку по USB
+usb.wait_app=Планшет подключён, жду приложение ETSNavi (запустите его, подключение: USB-кабель)
+usb.bad_reply=Неожиданный ответ планшета: {0}
+usb.no_server=Приложение на планшете ждёт, но сервер ETSNavi ({0}) не запущен
+usb.connected=Подключено: планшет <-> сервер ETSNavi
+usb.lost=Связь с планшетом потеряна, переподключаюсь...

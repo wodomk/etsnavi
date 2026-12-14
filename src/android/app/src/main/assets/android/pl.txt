@@ -1,0 +1,27 @@
+# ETSNavi na Androidzie: dodatki do lang/device/pl.txt (zastepuja teksty o ActiveSync)
+and.hint_usb=USB: w ETSNavi na komputerze wybierz Nawigacja > Tablet Android (przekaźnik USB uruchomi się sam).
+and.hint_wifi=Wi-Fi: na komputerze uruchom ETSNavi; tablet i PC w tej samej sieci.
+and.usb.wait=Czekam na kabel USB...\nW ETSNavi na komputerze wybierz Nawigacja > Tablet Android.
+and.wifi.nohost=Wpisz adres IP komputera:\nMenu > Ustawienia > Połączenie.
+and.wifi.badhost=Nieprawidłowy adres komputera.\nPopraw go w Menu > Ustawienia > Połączenie.
+and.wifi.timeout=Komputer {0} nie odpowiada.\nSprawdź Wi-Fi i zaporę Windows (port 47001).
+and.lost.usb=Sprawdź kabel USB i ETSNavi na komputerze. Łączę ponownie...
+and.lost.wifi=Sprawdź Wi-Fi i adres komputera. Łączę ponownie...
+and.missing=Brak danych w {0}: {1}. Wgraj je w ETSNavi: Nawigacja > Tablet Android.
+and.conn=Połączenie
+and.conn.usb=kabel USB
+and.conn.wifi=Wi-Fi {0}
+and.conn.wifi.btn=Wi-Fi
+and.conn.info=Kabel USB: w ETSNavi na komputerze wybierz Nawigacja > Tablet Android.\nWi-Fi: wpisz adres IP komputera (ipconfig).
+and.cancel=Anuluj
+and.exit.q=Zamknąć ETSNavi?
+and.yes=Tak
+and.no=Nie
+and.eta.arrive=przyjazd
+and.eta.dist=do celu
+and.eta.time=czas jazdy
+and.set.vol=Głośność
+and.menu.exit=Zamknij
+and.menu.exit.sub=wyjdź z ETSNavi
+and.ov.title=Trasa
+and.ov.hint=Dotknij mapy, aby jechać

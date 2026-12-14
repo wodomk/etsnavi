@@ -124,7 +124,7 @@ log.error=Error: {0}
 
 # --- Navigation (upload) ---
 dev.title=Navigation
-dev.lead=Copy ETSNavi, the map and the voice to your Windows CE device.
+dev.lead=Upload ETSNavi, the map and the voice to a Windows CE navigation device or an Android tablet.
 dev.how=How to connect
 dev.m_agent=Cable, via agent
 dev.m_rapi=Cable, via ActiveSync
@@ -346,3 +346,24 @@ man.exit_right=Take the exit on the right
 man.exit_left=Take the exit on the left
 hub.port_busy=Ports {0} and {1} are in use: another agent hub is already running (for example a second ETSNavi window). This one will not start.
 log.port_busy_retry=Port in use by another process. Retrying every 30 s.
+# --- tablet z Androidem ---
+dev.m_android=Android tablet
+dev.h_android=A tablet with Android 4.4 or newer on a USB cable with USB debugging enabled. Uploads with adb; the USB relay runs in the background while this option is selected.
+dev.note_android=ETSNavi appears in the tablet's app list. In its Menu > Settings > Connection choose the USB cable or Wi-Fi (then enter this PC's IP address).
+dev.android_found=Tablet: {0}
+dev.android_none=No tablet found (adb). Connect the USB cable and enable USB debugging in the developer options.
+dev.android_unauth=The tablet has not allowed USB debugging. Unlock it and accept the "Allow USB debugging?" prompt.
+dev.android_noadb=adb is missing (Android SDK platform-tools). Install Android Studio or just the platform-tools.
+dev.android_noapk=The Android app is missing: {0}. Build it with .\build.ps1 -Android.
+dev.android_install=Installing the app on the tablet...
+dev.android_start=ETSNavi started on the tablet.
+dev.shot_fail_android=Could not take a tablet screenshot. Is it connected, with USB debugging allowed?
+usb.start=USB relay for the Android tablet: tablet <-> server {0}
+usb.adb=adb: {0}
+usb.wait_tablet=Waiting for the tablet ({0})
+usb.wait_cable=Waiting for the tablet: connect the USB cable and enable USB debugging
+usb.wait_app=Tablet connected, waiting for the ETSNavi app (start it, connection: USB cable)
+usb.bad_reply=Unexpected reply from the tablet: {0}
+usb.no_server=The tablet app is waiting, but the ETSNavi server ({0}) is not running
+usb.connected=Connected: tablet <-> ETSNavi server
+usb.lost=Connection to the tablet lost, reconnecting...

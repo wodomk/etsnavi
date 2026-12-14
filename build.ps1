@@ -1,7 +1,8 @@
 # Builds everything into bin\. No Visual Studio needed: it uses the C# compilers that come with Windows.
 #   .\build.ps1            PC part (ETSNavi.exe, server, tools), device program and graphics
 #   .\build.ps1 -NoDevice  PC part only (e.g. when ref\cf35 is missing)
-param([switch]$NoDevice)
+#   .\build.ps1 -Android   also the Android tablet app (src\android, needs Android Studio / its JDK and SDK)
+param([switch]$NoDevice, [switch]$Android)
 $ErrorActionPreference = 'Stop'
 Set-Location $PSScriptRoot
 
@@ -31,6 +32,7 @@ Compile 'Simulator.exe' @('/out:bin\Simulator.exe', 'src\pc\simulator\Simulator.
 Compile 'ETSNavi.exe' @('/platform:x64', '/target:winexe', '/win32icon:src\pc\app\etsnavi.ico', '/r:System.Windows.Forms.dll',
     '/r:System.Drawing.dll', '/r:System.Web.Extensions.dll', '/out:bin\ETSNavi.exe', 'src\pc\app\*.cs', 'src\common\Lang.cs')
 Compile 'ce.exe (agent hub)' @('/out:bin\ce.exe', 'src\tools\ce\ce.cs', 'src\common\Lang.cs')
+Compile 'AdbRelay.exe (USB, Android tablet)' @('/out:bin\AdbRelay.exe', 'src\tools\adbrelay\AdbRelay.cs', 'src\common\Lang.cs')
 Compile 'cetool.exe (RAPI)' @('/platform:x86', '/out:bin\cetool.exe', 'src\tools\cetool\cetool.cs')
 Compile 'MakeGfx.exe' @('/r:System.Drawing.dll', '/out:bin\MakeGfx.exe', 'src\tools\gfx\MakeGfx.cs')
 Compile 'MapPreview.exe' @('/r:System.Drawing.dll', '/out:bin\MapPreview.exe', 'src\tools\mappreview\MapPreview.cs')
@@ -54,5 +56,18 @@ if (-not $NoDevice) {
     & bin\MakeGfx.exe bin\device\gfx | Out-Null
     if ($LASTEXITCODE) { throw 'graphics generation failed' }
     Write-Output ('  ok  graphics: {0} files' -f (Get-ChildItem bin\device\gfx -Filter *.bmp).Count)
+}
+# Android tablet app: built with -Android, otherwise an already built APK is picked up
+$apk = 'src\android\app\build\outputs\apk\debug\app-debug.apk'
+if ($Android) {
+    Write-Output 'Android tablet:'
+    if (-not $env:JAVA_HOME -and (Test-Path 'C:\Program Files\Android\Android Studio\jbr')) { $env:JAVA_HOME = 'C:\Program Files\Android\Android Studio\jbr' }
+    Push-Location src\android
+    try { & .\gradlew.bat assembleDebug -q; if ($LASTEXITCODE) { throw 'build failed: Android app' } } finally { Pop-Location }
+}
+if (Test-Path $apk) {
+    New-Item -ItemType Directory -Force bin\android | Out-Null
+    Copy-Item $apk bin\android\etsnavi.apk -Force
+    Write-Output '  ok  bin\android\etsnavi.apk'
 }
 Write-Output 'Done: bin\ETSNavi.exe'
