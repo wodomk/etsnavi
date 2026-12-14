@@ -185,7 +185,7 @@ public static class VehicleState
 // Kraje / miasta / firmy z wyjscia parsera: do wyboru celu na nawigacji
 public class Catalog
 {
-    class City { public string Token, Name, Country; }
+    class City { public string Token, Name, Country; public double X, Y; }
     readonly List<KeyValuePair<string, string>> countries = new List<KeyValuePair<string, string>>();
     readonly List<City> cities = new List<City>();
     readonly Dictionary<string, List<KeyValuePair<string, string>>> companies = new Dictionary<string, List<KeyValuePair<string, string>>>();
@@ -199,7 +199,8 @@ public class Catalog
         var withCities = new HashSet<string>();
         foreach (Dictionary<string, object> c in read("europe-cities.json"))
         {
-            var city = new City { Token = (string)c["token"], Name = (string)c["name"], Country = (string)c["countryToken"] };
+            var city = new City { Token = (string)c["token"], Name = (string)c["name"], Country = (string)c["countryToken"],
+                X = Convert.ToDouble(c["x"]), Y = -Convert.ToDouble(c["y"]) };
             cities.Add(city); CityNames[city.Token] = city.Name; withCities.Add(city.Country);
         }
         foreach (Dictionary<string, object> c in read("europe-countries.json"))
@@ -216,6 +217,14 @@ public class Catalog
             if (l.All(x => x.Key != tok)) l.Add(new KeyValuePair<string, string>(tok, defs.ContainsKey(tok) ? defs[tok] : tok));
         }
         foreach (var l in companies.Values) l.Sort((a, b) => string.Compare(a.Value, b.Value, StringComparison.CurrentCulture));
+    }
+
+    // ruch lewostronny: najblizsze miasto lezy w Wielkiej Brytanii (wspolrzedne nawigacji: y = -z)
+    public bool LeftHand(double x, double y)
+    {
+        City best = null; double bd = double.MaxValue;
+        foreach (var c in cities) { double d = (c.X - x) * (c.X - x) + (c.Y - y) * (c.Y - y); if (d < bd) { bd = d; best = c; } }
+        return best != null && best.Country == "uk";
     }
 
     public string CompanyName(string city, string token)

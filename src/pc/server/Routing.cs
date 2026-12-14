@@ -148,7 +148,14 @@ public class RouterClient
         }
         foreach (var s in r.Steps)
         {
-            if (s.Keep) s.TakeExit = RouteTracker.ActiveLanes(s.Lanes) < 2;       // jeden pas albo brak danych: zjazd; kilka pasow: rozjazd
+            if (s.Keep)
+            {
+                // zjazdy sa po stronie ruchu (prawej, w UK lewej). Odbicie w druga strone to jazda dalej obok zjazdu: "trzymaj sie".
+                // Odbicie w strone zjazdu jednym pasem (albo bez danych o pasach) to zjazd; kilkoma pasami to rozjazd autostrad.
+                bool left = RouteTracker.LeftHandAt != null && RouteTracker.LeftHandAt(s.X, s.Y);
+                int exitDir = left ? 1 : 11;
+                s.TakeExit = s.Dir == exitDir && RouteTracker.ActiveLanes(s.Lanes) < 2;
+            }
             if (s.Dir == 0) s.StaySide = RouteTracker.LaneSide(s.Lanes);          // prosto, a obok odchodzi zjazd: trzymaj sie strony przeciwnej
         }
         var sb = new StringBuilder("kroki:");
@@ -295,6 +302,8 @@ public class RouteTracker
     // Kroki bez komunikatu: start, "prosto" bez wyboru pasa, "lekko w lewo/prawo" bez wyboru pasa
     // (router oznacza tak miejsca, gdzie glowna droga tylko lagodnie skreca obok bocznego wjazdu).
     // liczba pasow, ktorymi jedzie trasa (pasy "a.b:c", wlasciwy kierunek po dwukropku)
+    public static Func<double, double, bool> LeftHandAt;     // ruch lewostronny w tym miejscu (UK), ustawia serwer z katalogu miast
+
     public static int ActiveLanes(string lanes)
     {
         if (string.IsNullOrEmpty(lanes)) return 0;

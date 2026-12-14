@@ -112,7 +112,7 @@ static class Program
         ActivationSpots spots = null;
         try { spots = new ActivationSpots(System.IO.Path.Combine(root, "data\\parsed")); } catch (Exception) { }
         bool enterHint = false;
-        try { catalog = new Catalog(System.IO.Path.Combine(root, "data\\parsed")); } catch (Exception e) { Server.Log(Lang.F("srv.no_catalog", e.Message)); }
+        try { catalog = new Catalog(System.IO.Path.Combine(root, "data\\parsed")); var cat = catalog; RouteTracker.LeftHandAt = (x, y) => cat.LeftHand(x, y); } catch (Exception e) { Server.Log(Lang.F("srv.no_catalog", e.Message)); }
         srv.SetWelcome(new System.Collections.Generic.List<string> { "W|ets2", "L|" + Lang.Code, KbLine });
         srv.OnLine = line =>
         {
