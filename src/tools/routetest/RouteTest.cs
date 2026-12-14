@@ -310,6 +310,17 @@ static class RouteTest
                 checks.Add(Warn("distance to step " + Id(l) + " went up by " + FmtDist(l.MaxJump)));
             prev = l;
         }
+        // dwa manewry w jednym miejscu (np. zawracanie rozbite na dwa "ostro w lewo") i zawracanie na trasie
+        for (int i = 1; i < shownSteps.Count; i++)
+        {
+            var a = shownSteps[i - 1]; var b = shownSteps[i];
+            if (a.Route != b.Route || b.S.Dir == -3) continue;
+            if (b.At - a.At < 25)
+                checks.Add(Fail(ref fails, string.Format(ci, "two manoeuvres {0:0} m apart: {1} {2} and {3} {4}", b.At - a.At, Id(a), a.Text, Id(b), b.Text)));
+        }
+        foreach (var l in shownSteps)
+            if (l.S.Dir == 4 || l.S.Dir == 14 || Math.Abs(l.S.Angle) > 150)
+                checks.Add(Fail(ref fails, "U-turn on the route at step " + Id(l) + " " + l.Text));
         foreach (var e in sc.Expects)
         {
             var near = shownSteps.Where(l => Dist(l.S.X, l.S.Y, e.X, e.Y) <= e.R).OrderBy(l => Dist(l.S.X, l.S.Y, e.X, e.Y)).FirstOrDefault();

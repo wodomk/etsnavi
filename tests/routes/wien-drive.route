@@ -1,0 +1,7 @@
+# Test drive 2026-12-14 in Vienna to Stokes (Wiener Neudorf).
+# Near the end the router planned a U-turn (two sharp lefts at one point) where the right way is to turn right,
+# and three 'take the exit' prompts in 300 m on one ramp.
+trace traces\wien_2026-12-14.csv
+scale 3
+expect none 20886 -16384 40   # U-turn of the first route
+expect none 20910 -16243 40   # U-turn of the route after leaving it

@@ -196,6 +196,14 @@ public class RouterClient
             }
             if (s.Dir == 0) s.StaySide = RouteTracker.LaneSide(s.Lanes);          // prosto, a obok odchodzi zjazd: trzymaj sie strony przeciwnej
         }
+        // po zjezdzie kolejne rozwidlenia na lacznicy (do 400 m) to juz "trzymaj sie", nie kolejne "zjedz"
+        RouteStep lastExit = null;
+        foreach (var s in r.Steps)
+        {
+            if (!s.TakeExit) continue;
+            if (lastExit != null && s.At - lastExit.At < 400) s.TakeExit = false;
+            else lastExit = s;
+        }
         var sb = new StringBuilder("kroki:");
         foreach (var s in r.Steps)
             if (s.Dir != 0 && s.Dir != -2)

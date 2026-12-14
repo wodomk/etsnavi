@@ -739,3 +739,44 @@ index 3188ae4..9707671 100644
  
  const FileHeader = new r.Struct({
    magic: new r.String(4),
+diff --git a/packages/libs/map/routing.ts b/packages/libs/map/routing.ts
+index de34e50..b271c94 100644
+--- a/packages/libs/map/routing.ts
++++ b/packages/libs/map/routing.ts
+@@ -195,6 +195,18 @@ export function findRoute(
+     numIters++;
+     const current = openSet.pop();
+     if (current.nodeUid === endNodeUid) {
++      if (process.env.ETSNAVI_DUMP) {
++        const p = reconstructPath(cameFrom, current).route;
++        require('fs').appendFileSync(
++          process.env.ETSNAVI_DUMP,
++          p
++            .map(n => {
++              const q = nodeLUT.get(n.nodeUid);
++              return `${n.nodeUid.toString(16)} ${n.direction} ${q?.x.toFixed(0)} ${q?.y.toFixed(0)} d=${n.distance.toFixed(0)}`;
++            })
++            .join('\n') + '\n----\n',
++        );
++      }
+       return {
+         success: true,
+         key,
+@@ -221,8 +233,16 @@ export function findRoute(
+       if (!context.enabledDlcGuards.has(neighbor.dlcGuard)) {
+         continue;
+       }
++      // etsnavi: zawracanie w prefabie (wezel do tego samego wezla) tylko gdy nie ma innej drogi;
++      // ciezarowka z naczepa w praktyce tam nie zawroci
++      // oraz powrot do wezla, z ktorego sie przyjechalo (A -> B -> A: zawracanie na krotkim odcinku przy skrzyzowaniu)
++      const prev = cameFrom.get(current);
++      const reversed =
++        neighbor.nodeUid === current.nodeUid ||
++        (prev != null && neighbor.nodeUid === prev.nodeUid);
++      const uTurnPenalty = reversed ? (mode === 'fastest' ? 600 : 10000) : 0;
+       const tentativeScore =
+-        (gScore.get(current) ?? Infinity) + d(current, neighbor);
++        (gScore.get(current) ?? Infinity) + d(current, neighbor) + uTurnPenalty;
+       if (tentativeScore < (gScore.get(neighbor) ?? Infinity)) {
+         cameFrom.set(neighbor, current);
+         gScore.set(neighbor, tentativeScore);
