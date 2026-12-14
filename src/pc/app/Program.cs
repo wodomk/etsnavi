@@ -7,7 +7,7 @@ using System.Windows.Forms;
 
 static class Program
 {
-    public const string Version = "0.9";
+    public const string Version = "1.0";
     public static bool RestartRequested;
 
     [STAThread]
