@@ -9,6 +9,8 @@ bin\RouteTest.exe tests\routes\bratislava.route
 bin\RouteTest.exe bin\traces\trace_20261214_133128.csv
 ```
 
+To watch a test route on the navigation device, close ETSNavi.exe (it keeps the game server on port 47001), connect the device and run `bin\RouteTest.exe --live tests\routes\wien-drive.route`. The device gets the route, position, manoeuvres and voice prompts in real time (`--speed 2` for twice as fast). Truck data such as fuel and the arrival time are not part of a recorded drive and are only approximate.
+
 Options: `--lang <code>` (texts in the report), `--voice automapa|tomtom`, `--out <folder>` (default `out\routetest`). The exit code is the number of failed checks.
 
 ## Scenarios

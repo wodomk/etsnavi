@@ -47,6 +47,25 @@ static class RouteTest
     static MapTiles map;
     static string outRoot;
     static string voiceKind = "automapa";
+    // odtwarzanie na nawigacji: serwer na porcie jak EtsServer, tempo czasu rzeczywistego razy liveSpeed
+    static Server live;
+    static double liveSpeed = 1;
+    static double liveGameMin = 1440 + 600;     // wtorek 10:00
+
+    static void LiveRoute(RouteData r)
+    {
+        var lines = new List<string> { "W|ets2", "L|" + Lang.Code, "R0" };
+        var sb = new StringBuilder();
+        for (int i = 0; i < r.X.Length; i++)
+        {
+            if (sb.Length == 0) sb.Append("R+|"); else sb.Append(';');
+            sb.Append(r.X[i].ToString("0.0", ci)).Append(',').Append(r.Y[i].ToString("0.0", ci));
+            if ((i + 1) % 1000 == 0) { lines.Add(sb.ToString()); sb.Length = 0; }
+        }
+        if (sb.Length > 0) lines.Add(sb.ToString());
+        live.SetWelcome(lines);
+        foreach (var l in lines) live.Broadcast(l);
+    }
 
     static int Main(string[] args)
     {
@@ -59,6 +78,8 @@ static class RouteTest
             else if (args[i] == "--out") outRoot = args[++i];
             else if (args[i] == "--lang") lang = args[++i];
             else if (args[i] == "--voice") voiceKind = args[++i];
+            else if (args[i] == "--live") live = new Server(47001, new List<string> { "W|ets2" });
+            else if (args[i] == "--speed") liveSpeed = double.Parse(args[++i], ci);
             else files.Add(args[i]);
         }
         Console.OutputEncoding = new UTF8Encoding(false);
@@ -215,6 +236,13 @@ static class RouteTest
         };
         addRoute(route);
         var tracker = new RouteTracker(route);
+        if (live != null)
+        {
+            Console.WriteLine("Waiting for the navigation device...");
+            for (int w = 0; w < 600 && live.Count == 0; w++) Thread.Sleep(100);
+            LiveRoute(route);
+        }
+        double liveLast = simNow;
         double scale = sc.Scale;
         ann.Scale = scale;
         string lastShown = null;
@@ -257,7 +285,7 @@ static class RouteTest
                 lastReroute = simNow;
                 timeline.AppendLine(string.Format(ci, "{0,7:0.0} km  OFF ROUTE {1:0} m, new route", tracker.Along / 1000, tracker.OffDist));
                 var nr = RequestRoute(sc, x, sc.Trace[ti - 1].Length > 2 ? D(sc.Trace[ti - 1][2]) : 0, z, heading);
-                if (nr != null) { route = nr; routeNo++; addRoute(route); tracker = new RouteTracker(route); tracker.Update(x, y, simNow); }
+                if (nr != null) { route = nr; routeNo++; addRoute(route); tracker = new RouteTracker(route); tracker.Update(x, y, simNow); if (live != null) LiveRoute(route); }
             }
             ann.Scale = scale;
             double dn; RouteStep step = tracker.NextStep(out dn);
@@ -287,6 +315,19 @@ static class RouteTest
                 var vs = tracker.Upcoming(1);
                 var target = vs.Count > 0 ? logs.LastOrDefault(l => l.S == vs[0].Key) : null;
                 if (target != null) target.Voices.Add(w + " @" + FmtDist(vs[0].Value * scale));
+            }
+            if (live != null)
+            {
+                double rem = Math.Max(0, route.Total - tracker.Along);
+                live.Broadcast(string.Join("|", new[] { "T", kmh.ToString("0.0", ci), "0", "6", "1200", "300", "600",
+                    x.ToString("0.0", ci), y.ToString("0.0", ci), (((heading % 360) + 360) % 360).ToString("0.0", ci),
+                    (rem * scale).ToString("0", ci), (rem / Math.Max(v, 5) * 19).ToString("0", ci),
+                    (step == null ? rem : dn).ToString("0", ci), type, text, sc.Dest, tracker.Segment.ToString(ci),
+                    ((int)(liveGameMin + (simNow - 1000) * 19 / 60)).ToString(ci), step == null ? "" : step.Lanes, scale.ToString("0.00", ci) }));
+                if (words != null && words.Count > 0) live.Broadcast("V|" + string.Join(".", words.ToArray()));
+                int ms = (int)((simNow - liveLast) * 1000 / liveSpeed);
+                liveLast = simNow;
+                if (ms > 0) Thread.Sleep(Math.Min(ms, 3000));
             }
             if (ticks > 200000) break;
         }
