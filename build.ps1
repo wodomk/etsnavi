@@ -62,6 +62,7 @@ $apk = 'src\android\app\build\outputs\apk\debug\app-debug.apk'
 if ($Android) {
     Write-Output 'Android tablet:'
     if (-not $env:JAVA_HOME -and (Test-Path 'C:\Program Files\Android\Android Studio\jbr')) { $env:JAVA_HOME = 'C:\Program Files\Android\Android Studio\jbr' }
+    if (-not $env:ANDROID_HOME -and -not (Test-Path 'src\android\local.properties') -and (Test-Path "$env:LOCALAPPDATA\Android\Sdk")) { $env:ANDROID_HOME = "$env:LOCALAPPDATA\Android\Sdk" }
     Push-Location src\android
     try { & .\gradlew.bat assembleDebug -q; if ($LASTEXITCODE) { throw 'build failed: Android app' } } finally { Pop-Location }
 }
