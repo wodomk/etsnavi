@@ -210,7 +210,7 @@ static class RouteTest
             for (int i = 0; i < r.Steps.Count; i++)
             {
                 var s = r.Steps[i]; string ty, tx; RouteTracker.Describe(s, out ty, out tx);
-                logs.Add(new StepLog { Route = routeNo, Index = i, S = s, Skipped = IsSkipped(s), Type = ty, Text = tx, At = r.Cum[s.PointIndex] });
+                logs.Add(new StepLog { Route = routeNo, Index = i, S = s, Skipped = IsSkipped(s), Type = ty, Text = tx, At = s.At });
             }
         };
         addRoute(route);
@@ -429,13 +429,16 @@ static class RouteTest
         {
             g.SmoothingMode = SmoothingMode.AntiAlias;
             g.Clear(Color.FromArgb(22, 36, 74));
-            double cx = l.S.X, cy = l.S.Y, hd = 0;
+            double cx = l.S.X, cy = l.S.Y, hd = 0, ex = 0, ey = 0;
             if (rd != null)
             {
-                int pi = l.S.PointIndex, k = pi;
-                while (k > 0 && rd.Cum[pi] - rd.Cum[k] < 60) k--;
-                hd = Math.Atan2(rd.X[pi] - rd.X[k], rd.Y[pi] - rd.Y[k]) * 180 / Math.PI;
-                cx = rd.X[pi]; cy = rd.Y[pi];      // srodek karty: punkt trasy, od ktorego liczona jest odleglosc do manewru
+                // srodek karty: miejsce manewru na trasie (rozejscie pasow), od ktorego liczona jest odleglosc
+                double h0;
+                PointAt(rd, l.S.At, out cx, out cy, out h0);
+                double bx, by;
+                PointAt(rd, l.S.At - 60, out bx, out by, out h0);
+                hd = Math.Atan2(cx - bx, cy - by) * 180 / Math.PI;
+                ex = rd.X[l.S.PointIndex]; ey = rd.Y[l.S.PointIndex];
             }
             float sc = 0.55f;   // piksele na metr
             var st = g.Save();
@@ -446,11 +449,13 @@ static class RouteTest
             {
                 var pts = new List<PointF>();
                 for (int i = 0; i < rd.X.Length; i++)
-                    if (Math.Abs(rd.Cum[i] - rd.Cum[l.S.PointIndex]) < 700)
+                    if (Math.Abs(rd.Cum[i] - l.S.At) < 700)
                         pts.Add(new PointF((float)(rd.X[i] - cx) * sc, (float)-(rd.Y[i] - cy) * sc));
                 if (pts.Count > 1) using (var pen = new Pen(Color.FromArgb(30, 80, 220), 7) { LineJoin = LineJoin.Round, StartCap = LineCap.Round, EndCap = LineCap.Round }) g.DrawLines(pen, pts.ToArray());
+                // wjazd na wezel (szara kropka)
+                g.FillEllipse(Brushes.LightGray, (float)(ex - cx) * sc - 4, (float)-(ey - cy) * sc - 4, 8, 8);
             }
-            // punkt manewru wg routera (srodek wezla z gry), jesli lezy obok punktu trasy
+            // srodek wezla wg routera (czerwone kolko)
             float mx = (float)(l.S.X - cx) * sc, my = (float)-(l.S.Y - cy) * sc;
             using (var pen = new Pen(Color.FromArgb(240, 90, 90), 2)) g.DrawEllipse(pen, mx - 7, my - 7, 14, 14);
             g.FillEllipse(Brushes.White, -6, -6, 12, 12);
@@ -464,7 +469,7 @@ static class RouteTest
                 g.DrawString(l.Type + "   " + l.Text, f1, Brushes.White, 6, 4);
                 string v = l.Voices.Count > 0 ? string.Join("  |  ", l.Voices.ToArray()) : "(no voice)";
                 g.DrawString(v, f2, new SolidBrush(Color.FromArgb(150, 230, 150)), 7, 32);
-                string info = string.Format(ci, "step {0}  dir {1} {2} angle {3:0}  lanes [{4}]  at {5:0} {6:0}  node {7:0} m away", Id(l), l.S.Dir, l.S.Keep ? "keep" : "", l.S.Angle, l.S.Lanes, l.S.X, l.S.Y, rd == null ? 0 : Dist(l.S.X, l.S.Y, rd.X[l.S.PointIndex], rd.Y[l.S.PointIndex]));
+                string info = string.Format(ci, "step {0}  dir {1} {2} angle {3:0}  lanes [{4}]  at {5:0} {6:0}  {7}", Id(l), l.S.Dir, l.S.Keep ? "keep" : "", l.S.Angle, l.S.Lanes, l.S.X, l.S.Y, l.S.HasFork ? string.Format(ci, "split {0:0} m after entry, others {1}", rd == null ? 0 : l.S.At - rd.Cum[l.S.PointIndex], l.S.ForkSide) : "no split data");
                 g.FillRectangle(new SolidBrush(Color.FromArgb(160, 0, 0, 0)), 0, H - 18, W, 18);
                 g.DrawString(info, f2, Brushes.Silver, 4, H - 16);
                 if (l.Recorded.Length > 0 && l.Recorded != l.Type + " " + l.Text)

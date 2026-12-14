@@ -19,6 +19,9 @@ public class RouteStep
     public double Angle;       // zmiana kierunku trasy w manewrze [stopnie], + = w prawo
     public bool TakeExit;      // rozwidlenie, na ktorym trasa schodzi pojedynczym pasem (zjazd): "zjedz w prawo/lewo"
     public int StaySide;       // jazda prosto obok zjazdu: -1 trzymaj sie lewej, +1 prawej (z pasow), 0 brak
+    public double At;          // miejsce manewru na trasie [m od startu]: rozejscie pasow w wezle albo wjazd na wezel
+    public string ForkSide = "";   // po ktorej stronie zostaja inne galezie w miejscu rozejscia: L, R, B (obie)
+    public bool HasFork; public double ForkX, ForkY;
     // pasy dla nawigacji: pasy od lewej rozdzielone ',', w pasie kierunki rozdzielone '.', po ':' kierunek wlasciwy
     // np. "2:2,12:" = lewy pas w lewo (wlasciwy), prawy w prawo
     public string Lanes = "";
@@ -118,10 +121,34 @@ public class RouterClient
                 PointIndex = Math.Min(pts.Count - 1, Convert.ToInt32(s["pointIndex"])),
                 Lanes = string.Join(",", lanes.ToArray()),
             });
+            var fk = s.ContainsKey("fork") ? s["fork"] as Dictionary<string, object> : null;
+            var st = r.Steps[r.Steps.Count - 1];
+            st.At = r.Cum[st.PointIndex];
+            if (fk != null)
+            {
+                st.HasFork = true; st.ForkX = Convert.ToDouble(fk["x"]); st.ForkY = -Convert.ToDouble(fk["z"]); st.ForkSide = (string)fk["side"];
+                // na rondzie manewr zapowiada sie przy wjezdzie, nie przy zjezdzie z ronda
+                if (!(st.Dir >= 21 && st.Dir <= 29)) st.At = ProjectAhead(r, st.PointIndex, st.ForkX, st.ForkY, st.At);
+            }
         }
         r.Duration = Convert.ToDouble(res["duration"]);
         Classify(r);
         return r;
+    }
+
+    // miejsce na trasie najblizsze punktowi (x, y), szukane od punktu pi do 1,5 km dalej; gdy daleko od trasy: dotychczasowe
+    static double ProjectAhead(RouteData r, int pi, double x, double y, double fallback)
+    {
+        double best = double.MaxValue, at = fallback;
+        for (int i = Math.Max(0, pi - 3); i + 1 < r.X.Length && r.Cum[i] - r.Cum[pi] < 1500; i++)
+        {
+            double ax = r.X[i], ay = r.Y[i], dx = r.X[i + 1] - ax, dy = r.Y[i + 1] - ay, l2 = dx * dx + dy * dy;
+            double t = l2 > 0 ? ((x - ax) * dx + (y - ay) * dy) / l2 : 0;
+            if (t < 0) t = 0; else if (t > 1) t = 1;
+            double d = Sq(ax + t * dx - x) + Sq(ay + t * dy - y);
+            if (d < best) { best = d; at = r.Cum[i] + t * Math.Sqrt(l2); }
+        }
+        return best < 30 * 30 ? at : fallback;
     }
 
     // Rodzaj skretu z geometrii trasy (router liczy go z kata calej krzywej w prefabie, przez co
@@ -132,7 +159,8 @@ public class RouterClient
         {
             bool left = s.Dir >= 1 && s.Dir <= 3, right = s.Dir >= 11 && s.Dir <= 13;
             if (!left && !right) continue;
-            double at = r.Cum[s.PointIndex];
+            // kat tuz przy miejscu rozejscia pasow (s.At; bez danych o wezle to wjazd na wezel): dalej droga moze juz skrecac
+            double entry = r.Cum[s.PointIndex], at = Math.Max(entry, s.At);
             double hIn = Heading(r, at - 50, at), hOut = Heading(r, at, at + 40);
             double a = hOut - hIn;
             while (a > 180) a -= 360;
@@ -140,6 +168,16 @@ public class RouterClient
             s.Angle = a;
             double abs = Math.Abs(a);
             bool toRight = abs >= 12 ? a > 0 : right;            // przy malym kacie znak z routera
+            // rozwidlenie: strona wynika z tego, gdzie zostaja inne galezie (inne po prawej = trzymaj sie lewej)
+            if (abs < 25 && (s.ForkSide == "L" || s.ForkSide == "R")) toRight = s.ForkSide == "L";
+            // pasy jada razem ponad 22 m za wjazdem na wezel: to rozwidlenie albo zjazd (na skrzyzowaniu rozchodza sie po 10-16 m),
+            // nawet gdy galaz zaraz potem mocno skreca. Strona: przeciwna do pozostalych galezi.
+            if (s.HasFork && at - entry > 22 && (s.ForkSide == "L" || s.ForkSide == "R") && abs < 135)
+            {
+                s.Keep = true; s.Dir = s.ForkSide == "L" ? 11 : 1;
+                s.Lanes = SoftenLanes(s.Lanes);
+                continue;
+            }
             if (abs < 25) { s.Keep = true; s.Dir = toRight ? 11 : 1; }
             else if (abs < 50) s.Dir = toRight ? 11 : 1;
             else if (abs < 135) s.Dir = toRight ? 12 : 2;
@@ -161,7 +199,7 @@ public class RouterClient
         var sb = new StringBuilder("kroki:");
         foreach (var s in r.Steps)
             if (s.Dir != 0 && s.Dir != -2)
-                sb.AppendFormat(CultureInfo.InvariantCulture, " {0}{1}({2:0})[{3}]", s.Dir, s.Keep ? "k" : "", s.Angle, s.Lanes);
+                sb.AppendFormat(CultureInfo.InvariantCulture, " {0}{1}({2:0})[{3}]{4}", s.Dir, s.Keep ? "k" : "", s.Angle, s.Lanes, s.HasFork ? "f" + s.ForkSide + (s.At - r.Cum[s.PointIndex]).ToString("0", CultureInfo.InvariantCulture) : "");
         Server.Log(sb.ToString());
     }
 
@@ -281,7 +319,7 @@ public class RouteTracker
         foreach (var s in Route.Steps)
         {
             if (Skip(s)) continue;
-            double at = Route.Cum[s.PointIndex];
+            double at = s.At;
             if (at > Along + 3) { r.Add(new KeyValuePair<RouteStep, double>(s, at - Along)); if (r.Count >= max) break; }
         }
         return r;
@@ -292,7 +330,7 @@ public class RouteTracker
         foreach (var s in Route.Steps)
         {
             if (Skip(s)) continue;
-            double at = Route.Cum[s.PointIndex];
+            double at = s.At;
             if (at > Along + 3) { dist = at - Along; return s; }
         }
         dist = Math.Max(0, Route.Total - Along);

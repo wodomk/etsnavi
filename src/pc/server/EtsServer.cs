@@ -251,7 +251,7 @@ static class Program
                 {
                     var sbd = new System.Text.StringBuilder();
                     sbd.AppendLine(string.Format(ci, "truck {0:0.0} {1:0.0} heading {2:0.0}", x, y, heading));
-                    foreach (var st in got.Steps) sbd.AppendLine(string.Format(ci, "step dir {0} keep {1} angle {2:0} pi {3} at {4:0.0} xy {5:0.0} {6:0.0} text {7}", st.Dir, st.Keep, st.Angle, st.PointIndex, got.Cum[st.PointIndex], got.X[st.PointIndex], got.Y[st.PointIndex], st.Text));
+                    foreach (var st in got.Steps) sbd.AppendLine(string.Format(ci, "step dir {0} keep {1} angle {2:0} pi {3} at {4:0.0} xy {5:0.0} {6:0.0} text {7}", st.Dir, st.Keep, st.Angle, st.PointIndex, st.At, got.X[st.PointIndex], got.Y[st.PointIndex], st.Text));
                     for (int i = 0; i < got.X.Length && i < 400; i++) sbd.AppendLine(string.Format(ci, "pt {0} {1:0.0} {2:0.0} {3:0.0}", i, got.X[i], got.Y[i], got.Cum[i]));
                     System.IO.File.WriteAllText(System.IO.Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "last_route.txt"), sbd.ToString());
                 }

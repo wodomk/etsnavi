@@ -1,4 +1,4 @@
-﻿diff --git a/packages/apis/navigation/domain/actor/generate-routes.ts b/packages/apis/navigation/domain/actor/generate-routes.ts
+diff --git a/packages/apis/navigation/domain/actor/generate-routes.ts b/packages/apis/navigation/domain/actor/generate-routes.ts
 index 78afac5..f5327ff 100644
 --- a/packages/apis/navigation/domain/actor/generate-routes.ts
 +++ b/packages/apis/navigation/domain/actor/generate-routes.ts
@@ -108,10 +108,24 @@ index 78afac5..f5327ff 100644
    const roadStartPoint = toLngLat([roadStartNode.x, roadStartNode.y]);
    const roadEndPoint = toLngLat([roadEndNode.x, roadEndNode.y]);
 diff --git a/packages/apis/navigation/domain/actor/route-step-builder.ts b/packages/apis/navigation/domain/actor/route-step-builder.ts
-index 59133c1..39402a9 100644
+index 59133c1..76814bc 100644
 --- a/packages/apis/navigation/domain/actor/route-step-builder.ts
 +++ b/packages/apis/navigation/domain/actor/route-step-builder.ts
-@@ -705,11 +705,14 @@ function calculatePrefabManeuver(
+@@ -370,6 +370,13 @@ export class RouteStepBuilder {
+         });
+         // TODO make this part of calculateManeuver; make that a method.
+         maneuver.lonLat = this.toLonLat(center(getExtent(geometry)));
++        // etsnavi: where the route's lanes split from the other branches (game x, z) and on which side the other branches stay
++        (maneuver as { etsFork?: EtsFork }).etsFork = computeEtsFork(
++          startNode,
++          endNode,
++          item,
++          this.tsMapData,
++        );
+         arrowPoints = geometry.length;
+         trafficIcons.push(
+           ...toTrafficIcons(
+@@ -705,11 +712,14 @@ function calculatePrefabManeuver(
                  const branches = lane.branches.map(({ angle }) =>
                    toBranchType(angle),
                  );
@@ -129,12 +143,134 @@ index 59133c1..39402a9 100644
                  };
                }),
              }
+@@ -868,3 +878,120 @@ function toTrafficIcons(
+ 
+   return trafficIcons;
+ }
++
++// ---- etsnavi: fork point of a prefab maneuver ----
++
++export interface EtsFork {
++  /** game x, z of the point where the route's lanes have split from the other branches */
++  x: number;
++  z: number;
++  /** side the other branches stay on, seen in the driving direction: L, R, B (both) */
++  side: 'L' | 'R' | 'B';
++}
++
++function computeEtsFork(
++  startNode: Node,
++  endNode: Node,
++  prefab: Prefab,
++  tsMapData: {
++    nodes: ReadonlyMap<bigint, Node>;
++    prefabDescriptions: ReadonlyMap<string, PrefabDescription>;
++  },
++): EtsFork | undefined {
++  try {
++    if (prefab.ferryLinkUid != null) return undefined;
++    const prefabDesc = tsMapData.prefabDescriptions.get(prefab.token);
++    if (!prefabDesc || prefabDesc.navCurves.length === 0) return undefined;
++    const targetNodeUids = rotateRight(prefab.nodeUids, prefab.originNodeIndex);
++    const startIdx = targetNodeUids.findIndex(id => id === startNode.uid);
++    const endIdx = targetNodeUids.findIndex(id => id === endNode.uid);
++    if (startIdx < 0 || endIdx < 0) return undefined;
++    const lanes = calculateLaneInfo(prefabDesc).get(startIdx) ?? [];
++    const branches = lanes.flatMap(l => l.branches);
++    const ours = branches.filter(b => b.targetNodeIndex === endIdx);
++    const others = branches.filter(
++      b => b.targetNodeIndex !== endIdx && b.targetNodeIndex !== startIdx,
++    );
++    if (ours.length === 0 || others.length === 0) return undefined;
++
++    const segDist = (p: Position, a: Position, b: Position) => {
++      const dx = b[0] - a[0],
++        dy = b[1] - a[1];
++      const l2 = dx * dx + dy * dy;
++      let t = l2 > 0 ? ((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / l2 : 0;
++      t = Math.max(0, Math.min(1, t));
++      const qx = a[0] + t * dx,
++        qy = a[1] + t * dy;
++      return { d: Math.hypot(p[0] - qx, p[1] - qy), q: [qx, qy] as Position };
++    };
++    const nearestOther = (p: Position) => {
++      let best = { d: Infinity, q: p };
++      for (const o of others) {
++        const pts = o.curvePoints;
++        for (let i = 0; i + 1 < pts.length; i++) {
++          const r = segDist(p, pts[i], pts[i + 1]);
++          if (r.d < best.d) best = r;
++        }
++      }
++      return best;
++    };
++
++    // for each of our lanes: the first point (sampled every 2 m) more than 6 m away from every other branch
++    const LANE_GAP = 6;
++    let split: { p: Position; dir: Position; along: number } | undefined;
++    for (const b of ours) {
++      const pts = b.curvePoints;
++      let along = 0;
++      let found: { p: Position; dir: Position; along: number } | undefined;
++      let last: { p: Position; dir: Position; along: number } | undefined;
++      for (let i = 0; i + 1 < pts.length && !found; i++) {
++        const a = pts[i],
++          c = pts[i + 1];
++        const len = Math.hypot(c[0] - a[0], c[1] - a[1]);
++        if (len <= 0) continue;
++        const dir: Position = [(c[0] - a[0]) / len, (c[1] - a[1]) / len];
++        for (let s = 0; s < len; s += 2) {
++          const p: Position = [a[0] + dir[0] * s, a[1] + dir[1] * s];
++          last = { p, dir, along: along + s };
++          if (nearestOther(p).d > LANE_GAP) {
++            found = last;
++            break;
++          }
++        }
++        along += len;
++      }
++      const res = found ?? last;
++      if (res && (!split || res.along > split.along)) split = res;
++    }
++    if (!split) return undefined;
++
++    // side of the other branches, in map space (y = north)
++    const toMap = (p: Position) =>
++      toMapPosition(p, prefab, prefabDesc, tsMapData.nodes);
++    const P = toMap(split.p);
++    const P2 = toMap([split.p[0] + split.dir[0] * 3, split.p[1] + split.dir[1] * 3]);
++    let left = 0,
++      right = 0;
++    for (const o of others) {
++      // nearest point of this branch to the split point
++      let best = { d: Infinity, q: split.p };
++      const pts = o.curvePoints;
++      for (let i = 0; i + 1 < pts.length; i++) {
++        const r = segDist(split.p, pts[i], pts[i + 1]);
++        if (r.d < best.d) best = r;
++      }
++      const Q = toMap(best.q);
++      const cross =
++        (P2[0] - P[0]) * (-Q[1] - -P[1]) - (-P2[1] - -P[1]) * (Q[0] - P[0]);
++      if (cross > 0) left++;
++      else right++;
++    }
++    return {
++      x: P[0],
++      z: P[1],
++      side: left > 0 && right > 0 ? 'B' : left > 0 ? 'L' : 'R',
++    };
++  } catch {
++    return undefined;
++  }
++}
+\ No newline at end of file
 diff --git a/packages/clis/etsnavi-router/index.ts b/packages/clis/etsnavi-router/index.ts
 new file mode 100644
-index 0000000..c8a3e89
+index 0000000..ea96405
 --- /dev/null
 +++ b/packages/clis/etsnavi-router/index.ts
-@@ -0,0 +1,245 @@
+@@ -0,0 +1,247 @@
 +// etsnavi-router: proces routingu dla serwera ETSNavi (pc/server/EtsServer.cs).
 +// Korzysta z wyznaczania tras i manewrow z apis/navigation (truckermudgeon/maps).
 +//
@@ -326,6 +462,8 @@ index 0000000..c8a3e89
 +        dist: Math.round(step.distanceMeters),
 +        text: m.banner?.text ?? '',
 +        exit: 'roundaboutExitNumber' in m ? m.roundaboutExitNumber : 0,
++        // miejsce rozejscia pasow w wezle (gra x, z) i strona, po ktorej zostaja inne galezie
++        fork: (m as { etsFork?: { x: number; z: number; side: string } }).etsFork ?? null,
 +        pointIndex: points.length,
 +        // pasy: dla kazdego pasa (od lewej) mozliwe kierunki i kierunek wlasciwy (lub null)
 +        lanes: m.laneHint
