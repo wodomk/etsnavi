@@ -68,7 +68,7 @@ public class TomTomAnnouncer : IAnnouncer
         }
 
         List<int> seq = null;
-        double now = Environment.TickCount / 1000.0;
+        double now = AnnounceClock.Now;
         bool quiet = now - lastSpoken < MinGap;             // poprzedni komunikat jeszcze trwa
         if (d <= nowD)
         {

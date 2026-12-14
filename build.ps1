@@ -34,6 +34,9 @@ Compile 'ce.exe (agent hub)' @('/out:bin\ce.exe', 'src\tools\ce\ce.cs', 'src\com
 Compile 'cetool.exe (RAPI)' @('/platform:x86', '/out:bin\cetool.exe', 'src\tools\cetool\cetool.cs')
 Compile 'MakeGfx.exe' @('/r:System.Drawing.dll', '/out:bin\MakeGfx.exe', 'src\tools\gfx\MakeGfx.cs')
 Compile 'MapPreview.exe' @('/r:System.Drawing.dll', '/out:bin\MapPreview.exe', 'src\tools\mappreview\MapPreview.cs')
+Compile 'RouteTest.exe (route tests)' @('/platform:x64', "/r:$sdk", '/r:System.Web.Extensions.dll', '/r:System.Drawing.dll', '/out:bin\RouteTest.exe',
+    'src\tools\routetest\RouteTest.cs', 'src\pc\server\Routing.cs', 'src\pc\server\Voice.cs', 'src\pc\server\VoiceAutomapa.cs',
+    'src\pc\server\Vehicle.cs', 'src\pc\common\NavServer.cs', 'src\common\Lang.cs')
 
 if (-not $NoDevice) {
     Write-Output 'Device (WinCE, .NET CF 3.5):'

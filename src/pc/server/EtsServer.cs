@@ -138,6 +138,8 @@ static class Program
 
         var ci = CultureInfo.InvariantCulture;
         bool wasActive = false;
+        var trace = new TraceWriter(System.IO.Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "traces"));
+        double lastTrace = -1;
         int tick = 0;
         long lastLog = 0, lastKeepAlive = 0;
         var sw = System.Diagnostics.Stopwatch.StartNew();
@@ -231,6 +233,7 @@ static class Program
             if (key != jobKey)
             {
                 jobKey = key; tracker = null; announcer.Reset();
+                trace.Start(key == null ? null : comp + "|" + city + "|" + cityName, dest);
                 Server.Log(key == null ? Lang.T("srv.no_job") : Lang.F("srv.job", dest));
                 srv.SetWelcome(new System.Collections.Generic.List<string> { "W|ets2", KbLine, "R0" });
                 srv.Broadcast("R0");
@@ -326,6 +329,17 @@ static class Program
                 lanes,                                             // pasy nastepnego manewru (Routing.cs: RouteStep.Lanes)
                 scale.ToString("0.00", ci) });                     // skala odleglosci gry: odleglosc do manewru razy skala = km jak w GPS-ie gry                                          // pasy nastepnego manewru (Routing.cs: RouteStep.Lanes)
             srv.Broadcast(line);
+
+            // zapis jazdy co sekunde (bin\traces): test tras odtwarza go bez gry (src/tools/routetest)
+            if (now - lastTrace >= 1 && !d.Paused)
+            {
+                lastTrace = now;
+                trace.Write(string.Join(";", new[] {
+                    now.ToString("0.0", ci), pos.X.ToString("0.0", ci), pos.Y.ToString("0.0", ci), pos.Z.ToString("0.0", ci),
+                    cur.PositionValue.Orientation.Heading.ToString("0.00000", ci), kmh.ToString("0.0", ci),
+                    d.NavigationValues.NavigationDistance.ToString("0", ci), d.CommonValues.Scale.ToString("0.0", ci), scale.ToString("0.00", ci),
+                    nextType, nextText, nextDist.ToString("0", ci), lanes }));
+            }
 
             if (sw.ElapsedMilliseconds - lastLog > 10000)
             {

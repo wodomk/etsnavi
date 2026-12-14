@@ -1,0 +1,4 @@
+# Long motorway route across Germany and Poland.
+start 1600 7700 0
+dest trameri wroclaw Wroclaw
+scale 19

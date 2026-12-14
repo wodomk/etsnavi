@@ -1,0 +1,8 @@
+# Test drive 2026-12-14: from a company near Brno to Bratislava (Posped).
+# Before Bratislava the route stays on the motorway while an exit leaves to the right:
+# the device said "take the exit on the left", it must say "keep left".
+start 22037 1362 90
+dest posped bratislava Bratislava
+scale 18
+expect KL 24206 -14502      # staying on the motorway past the exit
+expect SR 24692 -14518      # exit into Bratislava

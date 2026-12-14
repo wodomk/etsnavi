@@ -1,0 +1,4 @@
+# Left-hand traffic: exits are on the left.
+start -46451 -20943 90
+dest posped london London
+scale 19

@@ -12,6 +12,13 @@ public interface IAnnouncer
     double Scale { get; set; }                           // skala odleglosci gry: mowiona odleglosc = metry swiata razy skala
 }
 
+// zegar lektora w sekundach; test tras (src/tools/routetest) podstawia czas symulacji
+public static class AnnounceClock
+{
+    public static Func<double> Source = () => Environment.TickCount / 1000.0;
+    public static double Now { get { return Source(); } }
+}
+
 public class AutomapaAnnouncer : IAnnouncer
 {
     readonly HashSet<string> done = new HashSet<string>();
@@ -20,7 +27,7 @@ public class AutomapaAnnouncer : IAnnouncer
     double lastSpoken = -100, speedingSince = -1, lastSpeedWarn = -100, lastOffRoute = -100;
     const double Lead = 1.2, MinGap = 4.0;
 
-    static double Now { get { return Environment.TickCount / 1000.0; } }
+    static double Now { get { return AnnounceClock.Now; } }
 
     public void Reset() { done.Clear(); route = null; greeted = false; }
     public double Scale { get; set; }
